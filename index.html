@@ -400,6 +400,108 @@ footer .sources a{color:#b8c0c8}
 @media (max-width:700px){footer .wrap{grid-template-columns:1fr}}
 .toast{position:fixed;left:50%;bottom:calc(24px + env(safe-area-inset-bottom,0px));transform:translateX(-50%);z-index:99;background:var(--bone);color:var(--ink);font:700 15px/1 var(--f-display);letter-spacing:.1em;text-transform:uppercase;padding:14px 20px;opacity:0;pointer-events:none;transition:opacity .2s}
 .toast.on{opacity:1}
+
+/* ---------- v3 : plateforme, lineups, lecteur, console ---------- */
+body[data-platform="console"] .pc-only{display:none!important}
+body[data-platform="pc"] .console-only{display:none!important}
+.platseg button{padding:9px 14px}
+.platseg button[aria-pressed="true"]{background:var(--gold);color:var(--ink)}
+.nav .platslot{flex:none}
+.maptab:disabled{opacity:.35;cursor:not-allowed}
+.chip:disabled{opacity:.35;cursor:not-allowed}
+.lvagents{display:flex;gap:8px;overflow-x:auto;padding:2px 0 12px;margin-bottom:6px;scrollbar-width:thin;scroll-snap-type:x proximity}
+.lva{flex:0 0 auto;scroll-snap-align:start;display:grid;justify-items:center;gap:6px;width:82px;padding:10px 6px;background:var(--panel);border:1px solid var(--line);cursor:pointer;transition:all .15s}
+.lva:hover{border-color:var(--mute)}
+.lva[aria-pressed="true"]{border-color:var(--red);background:var(--panel2);box-shadow:inset 0 -3px 0 var(--red)}
+.lva .av{width:44px;height:44px;display:grid;place-items:center;background:var(--panel2);overflow:hidden}
+.lva .av img{width:100%;height:100%;object-fit:cover}
+.lva .av.all{font:800 12px/1 var(--f-display);letter-spacing:.08em;color:var(--mute)}
+.lva b{font:700 13px/1 var(--f-display);letter-spacing:.06em;text-transform:uppercase;max-width:100%;overflow:hidden;text-overflow:ellipsis;white-space:nowrap}
+.lva small{font:600 10px/1 var(--f-mono);color:var(--mute)}
+.lv .slist{max-height:calc(100vh - var(--navh) - 40px);overflow:auto;padding-right:4px;scrollbar-width:thin}
+.lv .board{top:calc(var(--navh) + 16px)}
+.setview.one{grid-template-columns:1fr}
+.setview.one .board{position:relative;top:0}
+.setview.one .slist{max-height:520px}
+.lv-drawer .board{width:min(100%,440px);margin-inline:auto}
+.xh .who{flex-direction:column;align-items:flex-start;gap:6px}
+.lv-drawer .maptab{min-width:96px;padding:12px 14px;font-size:16px}
+.mk img.round{width:26px;height:26px;border-radius:50%}
+.sc .ic img.round{border-radius:50%}
+.arw{position:absolute;inset:0;width:100%;height:100%;z-index:2;pointer-events:none;overflow:visible}
+.fromdot{position:absolute;z-index:3;width:12px;height:12px;margin:-6px 0 0 -6px;border-radius:50%;background:var(--bone);box-shadow:0 0 0 3px rgba(13,19,25,.8);pointer-events:none}
+.fromdot i{position:absolute;left:16px;top:-4px;font:600 10px/1 var(--f-mono);font-style:normal;white-space:nowrap;background:var(--bone);color:var(--ink);padding:3px 5px}
+.sc .act{align-items:center}
+.cred{font:500 10.5px/1.3 var(--f-mono);color:var(--mute);letter-spacing:.04em}
+.vm-meta{font:500 11px/1.4 var(--f-mono);color:var(--mute);letter-spacing:.04em;margin-top:4px}
+.vm-bar .tt{margin-right:auto;min-width:0}
+.vm-bar .tt b{display:block;font:800 20px/1.1 var(--f-display);text-transform:uppercase}
+.vm-nav{display:flex;align-items:center;gap:6px}
+.vm-nav span{font:600 11px/1 var(--f-mono);color:var(--mute);min-width:56px;text-align:center}
+.vm-bar button{width:auto;min-width:40px;padding:0 12px;height:40px;background:var(--panel);border:1px solid var(--line);cursor:pointer;font:700 13px/1 var(--f-display);letter-spacing:.1em;text-transform:uppercase}
+.vm-bar button:hover{border-color:var(--bone)}
+.vc .vn{position:absolute;right:12px;bottom:12px;z-index:2;font:700 10px/1 var(--f-mono);letter-spacing:.08em;background:var(--bone);color:var(--ink);padding:5px 6px}
+.vc .bd .ch{color:#b9c1c9;margin-top:4px}
+.xtag{position:absolute;left:10px;top:10px;font:700 10px/1 var(--f-mono);letter-spacing:.1em;text-transform:uppercase;background:var(--gold);color:var(--ink);padding:5px 6px}
+.cnote{margin:0;font:500 12px/1.5 var(--f-mono);color:var(--mute)}
+.cnote b{color:var(--bone)}
+.cset{list-style:none;margin:0;padding:0;font:500 12.5px/1.3 var(--f-mono);border:1px solid var(--line)}
+.cset li{display:flex;justify-content:space-between;gap:12px;padding:7px 10px;border-bottom:1px solid var(--line);color:#5f6b78}
+.cset li:last-child{border-bottom:0}
+.cset li b{font-weight:600;text-align:right}
+.cset li.chg{color:var(--bone);background:rgba(232,194,107,.06)}
+.cset li.chg b{color:var(--gold)}
+.cset li.grp{background:var(--panel2);color:var(--mute);font:700 11px/1 var(--f-display);letter-spacing:.16em;text-transform:uppercase;padding:8px 10px}
+.xh .act{display:flex;flex-wrap:wrap;gap:8px;margin-top:auto}
+.copy.ghost{color:var(--mute)}
+.copy.ghost:hover{color:var(--bone)}
+.bld{display:grid;grid-template-columns:minmax(0,1fr) minmax(0,1.1fr);gap:0;margin-top:16px;padding:0}
+.bld .xprev{height:auto;min-height:340px}
+.bld .xprev .loupe{width:150px;height:150px}
+.bld .xprev .zl{top:166px;width:150px}
+.bld .in{padding:20px;border-left:1px solid var(--line);min-width:0;display:grid;gap:16px}
+.bld .ctl{display:grid;grid-template-columns:repeat(2,minmax(0,1fr));gap:10px}
+.bld fieldset{margin:0;border:1px solid var(--line);padding:10px 12px 12px;min-width:0;background:var(--ink)}
+.bld legend{padding:0 6px;font:700 13px/1 var(--f-display);letter-spacing:.12em;text-transform:uppercase}
+.rg{display:grid;grid-template-columns:72px 1fr 34px;align-items:center;gap:8px;font:500 11px/1 var(--f-mono);color:var(--mute);margin-top:8px}
+.rg input{width:100%;accent-color:var(--red)}
+.rg output{color:var(--bone);text-align:right}
+.tg2{display:inline-flex;align-items:center;gap:8px;cursor:pointer}
+.tg2 input{accent-color:var(--red);width:16px;height:16px}
+.sws{display:flex;flex-wrap:wrap;gap:6px}
+.swb{width:28px;height:28px;border:2px solid var(--line);cursor:pointer;padding:0;position:relative}
+.swb[aria-pressed="true"]{outline:2px solid var(--bone);outline-offset:2px}
+.swb.cust{background:conic-gradient(red,yellow,lime,cyan,blue,magenta,red);overflow:hidden}
+.swb.cust input{position:absolute;inset:0;opacity:0;cursor:pointer;width:100%;height:100%}
+.bld textarea{width:100%;min-height:56px;resize:vertical;background:var(--ink);border:1px solid var(--line);color:var(--bone);font:500 12px/1.5 var(--f-mono);padding:10px}
+@media (max-width:980px){.bld{grid-template-columns:1fr}.bld .in{border-left:0;border-top:1px solid var(--line)}}
+@media (max-width:560px){.bld .ctl{grid-template-columns:1fr}}
+.cgrid{display:grid;grid-template-columns:repeat(3,minmax(0,1fr));gap:16px}
+.cgrid .wide{grid-column:span 2}
+.ctab{width:100%;border-collapse:collapse}
+.ctab th,.ctab td{padding:11px 10px;border-bottom:1px solid var(--line);text-align:left}
+.ctab td b{font:800 22px/1 var(--f-display)}
+.ctab td small{display:block;font:500 11px/1.3 var(--f-mono);color:var(--mute);margin-top:3px}
+.klist{list-style:none;margin:0;padding:0;display:grid;gap:0}
+.klist li{display:flex;justify-content:space-between;gap:12px;padding:10px 0;border-bottom:1px solid var(--line);font-size:14.5px;color:#d3d8dc}
+.klist li:last-child{border-bottom:0}
+.klist li b{font:600 13px/1.3 var(--f-mono);color:var(--gold);text-align:right;white-space:nowrap}
+.btns{width:100%;border-collapse:collapse;font:500 13px/1.3 var(--f-mono)}
+.btns th,.btns td{padding:9px 8px;border-bottom:1px solid var(--line);text-align:left}
+.btns td:first-child{font-family:var(--f-body);font-size:14px;color:#d3d8dc}
+.kbd{display:inline-block;min-width:30px;padding:3px 6px;border:1px solid var(--line);background:var(--ink);color:var(--bone);text-align:center}
+.focusbox{background:linear-gradient(135deg,rgba(232,194,107,.12),transparent 60%),var(--panel);border:1px solid rgba(232,194,107,.35);padding:22px}
+.focusbox h3{margin:6px 0 10px;font:800 30px/1 var(--f-display);text-transform:uppercase}
+.focusbox p{margin:0 0 10px;color:#d3d8dc;font-size:15px}
+.ratio{display:grid;grid-template-columns:1fr 1fr 1fr;gap:1px;background:var(--line);border:1px solid var(--line);margin-top:12px}
+.ratio div{background:var(--panel2);padding:14px}
+.ratio input{width:100%;background:var(--ink);border:1px solid var(--line);color:var(--bone);font:600 20px/1 var(--f-mono);padding:10px}
+.ratio b{display:block;font:800 26px/1 var(--f-display)}
+.ratio span{font:600 10px/1.3 var(--f-mono);letter-spacing:.12em;text-transform:uppercase;color:var(--mute)}
+@media (max-width:980px){.cgrid{grid-template-columns:1fr}.cgrid .wide{grid-column:auto}}
+@media (max-width:520px){.ratio{grid-template-columns:1fr}}
+.sec-head .platslot{align-self:end}
+@media (max-width:960px){.nav .platslot{display:none}.lv .board{top:0}.lv .slist{max-height:none;overflow:visible}}
 </style>
 </head>
 <body>
@@ -416,10 +518,11 @@ footer .sources a{color:#b8c0c8}
       <li><a href="#setups" class="hot">Setups</a></li>
       <li><a href="#videos">Vidéos</a></li>
       <li><a href="#crosshairs">Crosshairs</a></li>
-      <li><a href="#sensi">Sensi</a></li>
+      <li><a href="#sensi">Réglages</a></li>
       <li><a href="#economie">Économie</a></li>
       <li><a href="#conseils">Conseils</a></li>
     </ul>
+    <div class="platslot" data-platslot></div>
     <div class="patch">MÉTA <i>PATCH 13.10</i></div>
   </div>
 </nav>
@@ -428,13 +531,13 @@ footer .sources a{color:#b8c0c8}
   <div class="hero-bg" id="heroBg"></div>
   <div class="wrap">
     <div>
-      <div class="eyebrow">Guide Valorant · V26 Acte 6</div>
+      <div class="eyebrow">Guide Valorant · Console &amp; PC</div>
       <h1>Gagne tes<br>rounds <em>avant</em><br>le premier tir.</h1>
-      <p>Les setups et lineups de chaque map sur les minimaps officielles, les vidéos pour les apprendre, les agents à jouer, les crosshairs des pros et la méthode pour passer de Platine à Immortel.</p>
+      <p>Plus de 300 lineups découpés au moment exact dans les vidéos, placés sur les minimaps officielles. Choisis ta map, ton agent, et apprends le lineup en 20 secondes. Réglages manette et viseurs à recopier pour la console.</p>
       <div class="hero-ctas">
         <a class="btn btn-red cut" href="#setups">Setups &amp; lineups →</a>
         <a class="btn btn-ghost" href="#videos">Vidéos</a>
-        <a class="btn btn-ghost" href="#crosshairs">Crosshairs</a>
+        <a class="btn btn-ghost" href="#sensi">Réglages console</a>
       </div>
     </div>
     <div class="hero-agent" id="heroAgent">
@@ -449,8 +552,8 @@ footer .sources a{color:#b8c0c8}
   <div class="statbar wrap" style="padding-left:0;padding-right:0">
     <div><b>7</b><span>Maps en ranked</span></div>
     <div><b id="statAgents">27</b><span>Agents jouables</span></div>
-    <div><b id="statSetups">0</b><span>Setups sur minimap</span></div>
-    <div><b id="statVideos">0</b><span>Vidéos de lineups</span></div>
+    <div><b id="statSetups">0</b><span>Lineups découpés</span></div>
+    <div><b id="statVideos">0</b><span>Vidéos sources</span></div>
   </div>
 </header>
 
@@ -492,25 +595,11 @@ footer .sources a{color:#b8c0c8}
       <div>
         <div class="eyebrow">03 · Utilitaires</div>
         <h2 class="h2">Setups &amp; lineups</h2>
-        <p class="lead">Où poser tes pièges en défense, où lancer tes smokes et tes mollies en attaque. Chaque marqueur sur la minimap officielle montre où l'utilitaire doit atterrir ; l'endroit exact d'où le lancer est dans la vidéo du lineup.</p>
+        <p class="lead">Choisis ta map puis ton agent. Chaque marqueur est un vrai lineup tiré d'une vidéo de créateur. Clique dessus : l'extrait se lance pile au bon moment et s'arrête à la fin du lineup. Quand le point de lancer est connu, une flèche le relie à la cible.</p>
       </div>
     </div>
-    <div class="maptabs" id="sMapTabs" role="tablist" aria-label="Map des setups"></div>
-    <div class="stools">
-      <div class="seg" role="group" aria-label="Côté" id="sSide">
-        <button data-side="all" aria-pressed="true">Tout</button>
-        <button data-side="atk" aria-pressed="false">Attaque</button>
-        <button data-side="def" aria-pressed="false">Défense</button>
-      </div>
-      <div class="filters" id="sKinds" role="group" aria-label="Type d'utilitaire"></div>
-    </div>
-    <div class="setview">
-      <div class="board" id="board"></div>
-      <div>
-        <div class="slist" id="sList"></div>
-        <p class="snote">Astuce : avant ta ranked, lance une partie personnalisée sur la map, active « Utilitaires infinis » et répète chaque lineup 5 fois.</p>
-      </div>
-    </div>
+    <div id="lvSetups" class="lv"></div>
+    <p class="snote">Pour les apprendre : partie personnalisée → ta map → « Utilitaires infinis », et répète chaque lineup 5 fois. Sur console, ralentis : le Focus (L2 / LT) aide à viser le point exact.</p>
   </div>
 </section>
 
@@ -521,7 +610,7 @@ footer .sources a{color:#b8c0c8}
       <div>
         <div class="eyebrow">04 · Gameplay</div>
         <h2 class="h2">Vidéos</h2>
-        <p class="lead">Le meilleur niveau du monde pour comprendre les timings, puis les guides de lineups map par map. Les vidéos se lancent directement ici.</p>
+        <p class="lead">La finale des Champions pour voir les timings du plus haut niveau, puis tous les guides complets d'où viennent les lineups, classés par map.</p>
       </div>
     </div>
     <div class="vfeat" id="vFeat"></div>
@@ -536,36 +625,120 @@ footer .sources a{color:#b8c0c8}
     <div class="sec-head">
       <div>
         <div class="eyebrow">05 · Viseur</div>
-        <h2 class="h2">Crosshairs des pros</h2>
-        <p class="lead">Chaque aperçu est dessiné pixel par pixel à partir du code, comme dans le jeu : au centre en taille réelle (1080p), dans la loupe agrandi. Change le fond pour vérifier la visibilité.</p>
+        <h2 class="h2">Crosshairs</h2>
+        <p class="lead console-only">Sur console, tu règles ton viseur à la main. Chaque fiche te donne les valeurs dans l'ordre du menu. Les lignes en blanc sont celles à changer, le reste est déjà réglé par défaut.</p>
+        <p class="lead pc-only">Copie un code et importe-le dans le jeu. Chaque aperçu est dessiné pixel par pixel à partir du code : en taille réelle au centre, agrandi dans la loupe.</p>
       </div>
-      <div class="xtools"><span class="lbl">Fond</span><div class="filters" id="xBg" role="group" aria-label="Fond de l'aperçu"></div></div>
+      <div style="display:grid;gap:10px;justify-items:end">
+        <div class="platslot" data-platslot></div>
+        <div class="xtools"><span class="lbl">Fond</span><div class="filters" id="xBg" role="group" aria-label="Fond de l'aperçu"></div></div>
+      </div>
     </div>
     <div class="xgrid" id="xGrid"></div>
-    <div class="box xtest" id="xTest">
-      <div class="xprev" id="xtPrev"><canvas class="real" id="xtReal"></canvas><canvas class="loupe" id="xtZoom"></canvas><div class="zl" id="xtZl"></div><div class="rl">Taille réelle</div></div>
+    <div class="box bld" id="xTest">
+      <div class="xprev" id="xtPrev"><canvas class="real" id="xtReal"></canvas><canvas class="loupe" id="xtZoom"></canvas><div class="zl" id="xtZl"></div><div class="rl">Taille réelle ×2</div></div>
       <div class="in">
-        <h4 style="margin:0">Teste ton propre code</h4>
-        <textarea id="xtCode" spellcheck="false" aria-label="Code de crosshair"></textarea>
-        <div class="msg" id="xtMsg"></div>
-        <dl class="params" id="xtParams"></dl>
+        <div><h4 style="margin:0 0 6px">Construis ton viseur</h4><p class="cnote">Bouge les curseurs, regarde le rendu, puis recopie les valeurs dans le jeu.</p></div>
+        <div class="ctl" id="bxCtl"></div>
+        <div id="bxOut"></div>
+        <label class="pc-only" style="display:grid;gap:6px"><span class="cnote">Ou colle un code pour le modifier</span><textarea id="bxImport" spellcheck="false" placeholder="0;P;c;5;…"></textarea></label>
       </div>
     </div>
-    <p class="howto">Dans Valorant : <b>Paramètres → Viseur → Profil → icône d'import</b> → colle le code → <b>Importer</b>.</p>
+    <p class="howto console-only">Console : <b>Paramètres → Viseur → Principal</b>. Sur TV, prends une épaisseur d'au moins 2 et un contour à 1 si ton viseur se perd sur les murs clairs.</p>
+    <p class="howto pc-only">PC : <b>Paramètres → Viseur → Profil → icône d'import</b> → colle le code → <b>Importer</b>.</p>
   </div>
 </section>
 
-<!-- ===================== SENSI ===================== -->
+<!-- ===================== RÉGLAGES ===================== -->
 <section id="sensi">
   <div class="wrap">
     <div class="sec-head">
       <div>
-        <div class="eyebrow">06 · Souris</div>
-        <h2 class="h2">Trouve ta sensi</h2>
-        <p class="lead">La plupart des pros jouent entre 160 et 330 d'eDPI. Une sensi basse aide à viser la tête avec précision ; trop basse, tu perds les duels serrés à côté de toi.</p>
+        <div class="eyebrow">06 · Manette &amp; souris</div>
+        <h2 class="h2">Réglages</h2>
+        <p class="lead console-only">Les réglages PC ne se convertissent pas sur console : la visée à la manette a ses propres états (Base, Focus, ADS, Sniper). Voici un profil de départ et la méthode pour l'ajuster à ta main.</p>
+        <p class="lead pc-only">La plupart des pros jouent entre 160 et 330 d'eDPI. Une sensi basse aide à viser la tête avec précision ; trop basse, tu perds les duels serrés à côté de toi.</p>
+      </div>
+      <div class="platslot" data-platslot></div>
+    </div>
+
+    <div class="console-only">
+      <div class="cgrid">
+        <div class="box wide">
+          <h4>Sensibilité · les 4 états de visée</h4>
+          <div class="tblwrap"><table class="ctab">
+            <thead><tr><th>État</th><th>Horizontale</th><th>Verticale</th><th>Courbe</th></tr></thead>
+            <tbody>
+              <tr><td><b>Base</b><small>Visée normale au stick</small></td><td class="mono">5</td><td class="mono">5</td><td class="mono">Légère</td></tr>
+              <tr><td><b>Focus</b><small>L2 / LT maintenu</small></td><td class="mono">20</td><td class="mono">20</td><td class="mono">Légère</td></tr>
+              <tr><td><b>ADS</b><small>Viser avec l'arme</small></td><td class="mono">5</td><td class="mono">5</td><td class="mono">Légère</td></tr>
+              <tr><td><b>Sniper</b><small>Lunette</small></td><td class="mono">5</td><td class="mono">5</td><td class="mono">Légère</td></tr>
+            </tbody></table></div>
+          <p class="src">Profil de départ repris des guides CharlieINTEL et TalkEsport. Le Focus est sur une autre échelle et les guides ne sont pas tous d'accord : si ta visée en Focus te paraît trop rapide au champ de tir, baisse-la de 2 en 2. Mets la même courbe sur les 4 états pour garder la même sensation.</p>
+        </div>
+        <div class="focusbox">
+          <div class="eyebrow" style="color:var(--gold)">Spécial console</div>
+          <h3>Le Focus</h3>
+          <p>Maintiens <span class="kbd">L2</span> / <span class="kbd">LT</span> : ta sensibilité baisse pour ajuster finement, comme un petit mouvement de souris. La précision est proche de l'ADS, mais sans ralentir l'entrée en visée.</p>
+          <p><b>La méthode :</b> pré-vise à hauteur de tête au stick, appuie sur Focus juste avant de sortir de l'angle, corrige de quelques millimètres, tire.</p>
+        </div>
+        <div class="box">
+          <h4>Zones mortes</h4>
+          <ul class="klist">
+            <li>Zone morte de visée<b>Le plus bas sans dérive</b></li>
+            <li>Gâchette gauche<b>0,01</b></li>
+            <li>Gâchette droite<b>0,01</b></li>
+          </ul>
+          <p class="src">Test de dérive : au champ de tir, lâche le stick droit. Si le viseur bouge seul, remonte la zone morte d'un cran.</p>
+        </div>
+        <div class="box">
+          <h4>Avancé</h4>
+          <ul class="klist">
+            <li>Marcher en Focus<b>Désactivé</b></li>
+            <li>Vibrations<b>Désactivées</b></li>
+            <li>Mode précision<b>Pour régler par 0,1</b></li>
+            <li>Disposition<b>Traditionnel</b></li>
+          </ul>
+          <p class="src">Traditionnel met s'accroupir sur ◯ / B, comme dans la plupart des FPS.</p>
+        </div>
+        <div class="box">
+          <h4>Image</h4>
+          <ul class="klist">
+            <li>Mode d'image<b>120 i/s</b></li>
+            <li>VRR<b>Activée si dispo</b></li>
+            <li>TV<b>Mode Jeu</b></li>
+          </ul>
+          <p class="src">Le mode 120 i/s demande une TV ou un écran compatible 120 Hz. Le mode Jeu de la TV réduit le retard d'affichage.</p>
+        </div>
+        <div class="box wide">
+          <h4>Ajuster ADS et Sniper à partir de ta Base</h4>
+          <div class="ratio">
+            <div><label for="cBase"><span>Ta sensi Base</span></label><input id="cBase" type="number" inputmode="decimal" value="5" min="0.1" step="0.1"></div>
+            <div><b id="cAds">3,5 à 5</b><span>ADS conseillée (×0,7 à ×1)</span></div>
+            <div><b id="cSnip">2,5 à 4</b><span>Sniper conseillée (×0,5 à ×0,8)</span></div>
+          </div>
+          <p class="src">Méthode THESPIKE.GG : une base entre 4 et 6, puis l'ADS et le Sniper un peu plus lents pour les tirs de loin.</p>
+        </div>
+        <div class="box">
+          <h4>Disposition par défaut</h4>
+          <div class="tblwrap"><table class="btns">
+            <thead><tr><th>Action</th><th>PS5</th><th>Xbox</th></tr></thead>
+            <tbody>
+              <tr><td>Tirer</td><td><span class="kbd">R2</span></td><td><span class="kbd">RT</span></td></tr>
+              <tr><td>Focus / lunette</td><td><span class="kbd">L2</span></td><td><span class="kbd">LT</span></td></tr>
+              <tr><td>Compétence 1</td><td><span class="kbd">L1</span></td><td><span class="kbd">LB</span></td></tr>
+              <tr><td>Compétence 2</td><td><span class="kbd">R1</span></td><td><span class="kbd">RB</span></td></tr>
+              <tr><td>Compétence 3</td><td><span class="kbd">R3</span></td><td><span class="kbd">RS</span></td></tr>
+              <tr><td>Ultime</td><td><span class="kbd">L1+R1</span></td><td><span class="kbd">LB+RB</span></td></tr>
+              <tr><td>Spike</td><td><span class="kbd">↓</span></td><td><span class="kbd">↓</span></td></tr>
+              <tr><td>Recharger / utiliser</td><td><span class="kbd">□</span></td><td><span class="kbd">X</span></td></tr>
+            </tbody></table></div>
+          <p class="src">Preset « VALORANT ». Tout se remappe dans Paramètres → Commandes.</p>
+        </div>
       </div>
     </div>
-    <div class="sensgrid">
+
+    <div class="sensgrid pc-only">
       <div class="box calc">
         <h4>Calculateur</h4>
         <div class="row">
@@ -599,6 +772,7 @@ footer .sources a{color:#b8c0c8}
         <p class="src">Les pros changent souvent de réglages. Relevés : TenZ (prosettings.net, 30/11/2026), Chronicle (sept. 2026), Demon1, Derke, aspas (relevés 2026). Sources en bas de page.</p>
       </div>
     </div>
+  
   </div>
 </section>
 
@@ -661,6 +835,12 @@ footer .sources a{color:#b8c0c8}
         <li><b>Tais-toi quand tu es mort</b> pendant un clutch, sauf info décisive.</li>
         <li><b>Mute dès le premier message toxique.</b> Ta concentration vaut plus qu'un débat.</li>
       </ul></article>
+      <article class="tip"><div class="tg">Console</div><h3>Viser à la manette</h3><ul>
+        <li><b>Le Focus avant le duel,</b> pas pendant : appuie dessus juste avant de sortir de l'angle.</li>
+        <li><b>Relâche le stick gauche pour tirer.</b> Même à la manette, tirer en marchant envoie les balles à côté.</li>
+        <li><b>Si tu dépasses souvent la tête,</b> baisse ta sensi Base d'un point, pas plus.</li>
+        <li><b>Joue les angles serrés</b> : à la manette, les duels de près se gagnent au placement du viseur, pas au réflexe.</li>
+      </ul></article>
       <article class="tip"><div class="tg">Mental</div><h3>Jouer sur la durée</h3><ul>
         <li><b>Stoppe après deux défaites d'affilée.</b> Le tilt coûte plus de RR qu'il n'en rapporte.</li>
         <li><b>Maîtrise 2 ou 3 agents</b> plutôt que tout le roster. Un main par rôle suffit.</li>
@@ -681,7 +861,11 @@ footer .sources a{color:#b8c0c8}
         <a href="https://unplayed.gg/blog/best-valorant-agents-each-map" target="_blank" rel="noopener">Unplayed (agents par map, patch 13.10)</a> ·
         <a href="https://wecoach.gg/blog/article/best-valorant-crosshair-codes-used-by-pros-in-2026" target="_blank" rel="noopener">WeCoach (crosshairs)</a> ·
         <a href="https://prosettings.net/players/tenz" target="_blank" rel="noopener">ProSettings</a> ·
-        <a href="https://www.switchbladegaming.com/valorant/chronicle-settings-2026/" target="_blank" rel="noopener">Switchblade Gaming</a>
+        <a href="https://www.switchbladegaming.com/valorant/chronicle-settings-2026/" target="_blank" rel="noopener">Switchblade Gaming</a> ·
+        <a href="https://charlieintel.com/valorant/best-valorant-console-controller-settings-329370" target="_blank" rel="noopener">CharlieINTEL (console)</a> ·
+        <a href="https://www.switchbladegaming.com/game-settings/valorant-console-settings/" target="_blank" rel="noopener">Switchblade (console)</a> ·
+        <a href="https://www.thespike.gg/valorant/console/best-controller-settings" target="_blank" rel="noopener">THESPIKE.GG</a> ·
+        <a href="https://www.esports.net/news/valorant/best-crosshair-codes-valorant-console/" target="_blank" rel="noopener">esports.net (viseurs console)</a>. Lineups : chapitres des vidéos de Tseeky, Yolzy, Reco, Ryvlex, Snapiex, CoachCow, maxWELL Lineup-Larry et d'autres créateurs, crédités sur chaque extrait.
       </div>
     </div>
     <div class="patch">MAJ <i>DÉC. 2026</i></div>
@@ -694,12 +878,15 @@ footer .sources a{color:#b8c0c8}
 <div class="vmodal" id="vmodal" hidden role="dialog" aria-modal="true" aria-label="Lecteur vidéo">
   <div class="vm-in">
     <div class="vm-frame" id="vmFrame"></div>
-    <div class="vm-bar"><b id="vmTitle"></b><a class="sbtn" id="vmYt" href="#" target="_blank" rel="noopener">Ouvrir sur YouTube ↗</a><button id="vmClose" aria-label="Fermer la vidéo">✕</button></div>
+    <div class="vm-bar"><div class="tt"><b id="vmTitle"></b><div class="vm-meta" id="vmMeta"></div></div>
+      <div class="vm-nav" id="vmNav" hidden><button id="vmPrev" aria-label="Lineup précédent">◀</button><span id="vmPos"></span><button id="vmNext" aria-label="Lineup suivant">▶</button></div>
+      <button id="vmReplay">Revoir</button><a class="sbtn" id="vmYt" href="#" target="_blank" rel="noopener">YouTube ↗</a><button id="vmClose" aria-label="Fermer la vidéo">✕</button></div>
   </div>
 </div>
 <div class="toast" id="toast" role="status" aria-live="polite"></div>
 
 <script>
+
 /* ================================================================
    DONNÉES ÉDITORIALES (écrites pour Clutch Lab)
    Images, minimaps, callouts et compétences officielles : valorant-api.com
@@ -809,119 +996,16 @@ const MAPS = [
     tips:["Le contrôle du mid décide la plupart des rounds.","Omen et Fade sont les picks les plus joués en pro.","Avantage défense : prends ton temps en attaque."] },
 ];
 
-/* ---------- SETUPS ----------
-   m map · a agent · s slot de la compétence (Grenade=C, Ability1=Q, Ability2=E, Ultimate=X)
-   k smoke|molly|trap|recon · sd atk|def · w zone affichée
-   at callouts candidats [superRegion, region] (le premier trouvé dans l'API sert de position)
-   t titre · d explication · v vidéo YouTube liée (ou null : lien de recherche) */
-const SETUPS = [
-  // ABYSS
-  {m:'Abyss',a:'Sova',s:'Ability2',k:'recon',sd:'atk',w:'A Site',at:[['A','Site'],['A','Main']],t:"Flèche de reco sur A avant l'exécution",d:"Tire-la depuis A Main juste avant d'entrer : elle révèle les défenseurs collés au site et ceux de Tower. Ton duelliste entre dès que la flèche scanne.",v:'liTRXcUDWus'},
-  {m:'Abyss',a:'Sova',s:'Ability1',k:'molly',sd:'atk',w:'A Site',at:[['A','Site']],t:"Double flèche électrique sur le spike",d:"Après un plant par défaut sur A, garde tes deux flèches électriques : deux impacts sur le spike suffisent à tuer le défenseur qui désamorce.",v:'liTRXcUDWus'},
-  {m:'Abyss',a:'Sova',s:'Ability2',k:'recon',sd:'atk',w:'B Site',at:[['B','Site'],['B','Main']],t:"Reco sur B depuis B Main",d:"Une flèche qui rebondit au fond du site révèle B et l'angle de Danger. Enchaîne avec le drone si la flèche est détruite.",v:'fmob29RR0CM'},
-  {m:'Abyss',a:'Omen',s:'Ability2',k:'smoke',sd:'atk',w:'A Tower',at:[['A','Tower'],['A','Site']],t:"Smokes Tower + Secret sur A",d:"Deux smokes sur les deux angles défensifs du site A : ton équipe n'a plus qu'un angle à nettoyer en entrant.",v:null},
-  {m:'Abyss',a:'Harbor',s:null,k:'smoke',sd:'atk',w:'B Main',at:[['B','Main'],['B','Site']],t:"Mur d'eau qui coupe B",d:"Lance ton mur depuis B Main pour couper le site en deux : Danger et le fond du site sont bloqués d'un seul coup. Harbor est le contrôleur de référence sur Abyss.",v:null},
-  {m:'Abyss',a:'Cypher',s:'Grenade',k:'trap',sd:'def',w:'Mid',at:[['Mid','Bottom'],['Mid','']],t:"Fil au mid contre les rotations",d:"Un fil en mid bas : tu sais tout de suite si l'attaque passe par le mid pour tourner vers A ou B, et ton équipe tourne en avance.",v:null},
-  {m:'Abyss',a:'Cypher',s:'Ability2',k:'trap',sd:'def',w:'B Main',at:[['B','Main']],t:"Caméra + cage sur l'entrée B",d:"Caméra qui regarde la sortie de B Main, cage prête à couper la vision au moment du rush. Change l'angle de ta caméra chaque round.",v:null},
-
-  // BIND
-  {m:'Bind',a:'Viper',s:'Ability2',k:'smoke',sd:'atk',w:'A Site',at:[['A','Site'],['A','Lobby']],t:"Mur toxique sur A depuis le Lobby",d:"Le mur coupe Tower (Heaven) et Lamps (U-Hall) en une seule ligne : ton équipe entre par Short et le Lobby sans être vue des angles arrière.",v:'vA9nMB8iqcA'},
-  {m:'Bind',a:'Brimstone',s:'Ability2',k:'smoke',sd:'atk',w:'A Lamps',at:[['A','Lamps'],['A','Tower']],t:"Smokes Tower + Lamps sur A",d:"Les deux smokes classiques de l'exécution A. Pose-les au moment où ton duelliste sort de Short, pas avant.",v:null},
-  {m:'Bind',a:'Viper',s:'Grenade',k:'molly',sd:'atk',w:'B Site',at:[['B','Site']],t:"Morsure de serpent sur le spike en B",d:"Plante par défaut, recule dans Hookah ou B Long, et lance ta morsure dès que tu entends le désamorçage.",v:'WxPBZOIL7jo'},
-  {m:'Bind',a:'Brimstone',s:'Ability1',k:'molly',sd:'atk',w:'A Site',at:[['A','Site']],t:"Incendiaire post-plant sur A",d:"Plante derrière la boîte par défaut, puis lance l'incendiaire depuis Short : le défenseur doit attendre qu'elle s'éteigne pour désamorcer.",v:null},
-  {m:'Bind',a:'Viper',s:'Ability1',k:'smoke',sd:'def',w:'B Long',at:[['B','Long']],t:"Orbe en défense sur B Long",d:"Ton orbe posé dans B Long te laisse couper la ligne au premier bruit et gagner les secondes dont ton équipe a besoin pour tourner.",v:'ea_C_wW0opU'},
-  {m:'Bind',a:'Cypher',s:'Grenade',k:'trap',sd:'def',w:'B Hookah',at:[['B','Window'],['B','Hall']],t:"Fil dans Hookah",d:"Le fil à la sortie de Hookah prévient d'un rush B et la cage derrière permet de le stopper. Joue en retrait, pas collé à ton fil.",v:null},
-  {m:'Bind',a:'Cypher',s:'Ability2',k:'trap',sd:'def',w:'A Short',at:[['A','Bath'],['A','Short']],t:"Caméra sur Showers",d:"Une caméra qui voit la sortie de Showers (A Short) : tu as l'info dès qu'ils montent et ton équipe peut tourner tôt.",v:null},
-  {m:'Bind',a:'Fade',s:'Grenade',k:'recon',sd:'atk',w:'B Hookah',at:[['B','Window'],['B','Site']],t:"Rôdeur dans Hookah",d:"Envoie ton rôdeur dans Hookah avant de sortir : il aveugle le défenseur caché dans le coin et ton duelliste entre derrière.",v:null},
-
-  // CORRODE
-  {m:'Corrode',a:'Killjoy',s:'Ability2',k:'trap',sd:'def',w:'A Site',at:[['A','Site']],t:"Setup Killjoy sur A",d:"Tourelle orientée vers l'entrée principale, alarmbot sur la seconde entrée : tu joues en retrait et ce sont eux qui déclenchent tes gadgets.",v:'2MWvn4_XH34'},
-  {m:'Corrode',a:'Killjoy',s:'Grenade',k:'trap',sd:'def',w:'B Site',at:[['B','Site']],t:"Nanoessaims cachés sur B",d:"Deux nanoessaims cachés sur le spot de plant par défaut : active-les au moment du plant pour forcer l'attaque à reculer.",v:'2MWvn4_XH34'},
-  {m:'Corrode',a:'Vyse',s:'Grenade',k:'trap',sd:'def',w:'B Main',at:[['B','Main']],t:"Lianes à la sortie de B Main",d:"Tes lianes ralentissent et blessent le rush. Vyse est un des deux picks phares des pros sur Corrode.",v:null},
-  {m:'Corrode',a:'Fade',s:'Ability2',k:'recon',sd:'atk',w:'A Site',at:[['A','Site'],['A','Main']],t:"Hantise sur A",d:"Lance ta hantise sur le site depuis A Main : elle révèle et marque les défenseurs pendant que ton équipe sort.",v:'5JIjjXbnUBk'},
-  {m:'Corrode',a:'Brimstone',s:'Ability2',k:'smoke',sd:'atk',w:'B Site',at:[['B','Site']],t:"Smokes d'exécution sur B",d:"Trois smokes posées d'un coup sur les angles défensifs de B, Stim Beacon pour l'entrée.",v:'XsxuWI6rmpc'},
-  {m:'Corrode',a:'Brimstone',s:'Ability1',k:'molly',sd:'atk',w:'A Site',at:[['A','Site']],t:"Incendiaire post-plant sur A",d:"Lance l'incendiaire sur le spike posé par défaut, depuis une position sûre hors de vue du site.",v:'9hBz0cEP9QY'},
-  {m:'Corrode',a:'Viper',s:'Ability2',k:'smoke',sd:'atk',w:'Mid',at:[['Mid','']],t:"Mur au mid",d:"Le double contrôleur Omen + Viper domine Corrode : le mur de Viper coupe le mid pendant qu'Omen fume le site.",v:null},
-
-  // HAVEN
-  {m:'Haven',a:'Killjoy',s:'Ability2',k:'trap',sd:'def',w:'C Long',at:[['C','Long'],['C','Site']],t:"Tourelle sur C Long",d:"La tourelle regarde C Long, l'alarmbot couvre Cubby. Tu joues au fond du site et tu tires quand la tourelle touche.",v:'5kCieu20GUs'},
-  {m:'Haven',a:'Killjoy',s:'Grenade',k:'trap',sd:'def',w:'A Site',at:[['A','Site']],t:"Nanoessaims cachés sur A",d:"Deux nanoessaims cachés sur le spot de plant par défaut de A : active-les au moment du plant ou du désamorçage.",v:'0QleJfK4KnE'},
-  {m:'Haven',a:'Killjoy',s:'Grenade',k:'molly',sd:'atk',w:'C Site',at:[['C','Site']],t:"Nanoessaim post-plant sur C",d:"Lance ton nanoessaim sur le spike posé par défaut depuis une position sûre ; il reste invisible jusqu'à l'activation.",v:'LURxbQiC7nE'},
-  {m:'Haven',a:'Sova',s:'Ability2',k:'recon',sd:'atk',w:'C Site',at:[['C','Site'],['C','Long']],t:"Reco sur C depuis C Lobby",d:"Une flèche sur C révèle Cubby et le fond du site. Synchronise-la avec l'entrée par C Long.",v:null},
-  {m:'Haven',a:'Omen',s:'Ability2',k:'smoke',sd:'atk',w:'A Tower',at:[['A','Tower'],['A','Site']],t:"Smokes Heaven + Short sur A",d:"Smoke la tour (Heaven) et A Short : ton équipe entre par A Long et Sewer face à un seul angle.",v:null},
-  {m:'Haven',a:'Omen',s:'Ability2',k:'smoke',sd:'atk',w:'C Link',at:[['C','Link'],['C','Site']],t:"Smokes C Link + Cubby",d:"Coupe la rotation des défenseurs par C Link et l'angle de Cubby avant d'entrer sur C.",v:null},
-  {m:'Haven',a:'Chamber',s:'Grenade',k:'trap',sd:'def',w:'Garage',at:[['Mid','Garage'],['C','Garage'],['Mid','']],t:"Trademark dans Garage",d:"Ton piège ralentit et révèle le flanc par Garage, le passage préféré de l'attaque pour tourner vers C.",v:null},
-
-  // LOTUS
-  {m:'Lotus',a:'Viper',s:'Ability2',k:'smoke',sd:'atk',w:'A Site',at:[['A','Tree'],['A','Site']],t:"Mur sur A depuis A Main",d:"Le mur coupe Tree et Top : ton équipe pose le spike sans être vue du fond du site.",v:'8y0nxcFsrqc'},
-  {m:'Lotus',a:'Viper',s:'Ultimate',k:'smoke',sd:'atk',w:'C Site',at:[['C','Site']],t:"Fosse de Viper pour le post-plant C",d:"Pose le spike puis lance ton ultime : les défenseurs doivent entrer dans le nuage pour désamorcer, et toi tu les vois.",v:'We8Ql3nBbYY'},
-  {m:'Lotus',a:'Omen',s:'Ability2',k:'smoke',sd:'atk',w:'C Hall',at:[['C','Hall'],['C','Site']],t:"Smokes d'exécution sur C",d:"Une smoke sur Hall et une sur le fond du site : ton équipe sort de C Main face à un seul angle.",v:null},
-  {m:'Lotus',a:'Chamber',s:'Grenade',k:'trap',sd:'def',w:'A Rubble',at:[['A','Rubble'],['A','Main']],t:"Trademark sur A Rubble",d:"Ton piège sur Rubble révèle le flanc et ralentit le rush vers A. Écoute aussi la porte rotative.",v:null},
-  {m:'Lotus',a:'Fade',s:'Ability2',k:'recon',sd:'atk',w:'B Site',at:[['B','Site'],['B','Main']],t:"Hantise sur B",d:"B est petit : une seule hantise révèle tout le site avant l'entrée par B Main.",v:null},
-  {m:'Lotus',a:'Sova',s:'Ability2',k:'recon',sd:'atk',w:'A Site',at:[['A','Site']],t:"Reco sur A depuis A Main",d:"Lineup simple sur le fond du site A, à lancer pendant que ton équipe se regroupe en A Main.",v:'iGA1BeLmEqU'},
-  {m:'Lotus',a:'Viper',s:'Ability1',k:'smoke',sd:'def',w:'C Mound',at:[['C','Mound'],['C','Site']],t:"Orbe en défense sur C",d:"Pose ton orbe sur l'entrée de C pour couper la vision au premier bruit de pas.",v:null},
-
-  // SUMMIT
-  {m:'Summit',a:'Viper',s:'Ability2',k:'smoke',sd:'def',w:'A Site',at:[['A','Site']],t:"Setup défensif Viper sur A",d:"Mur placé à l'avance, prêt à couper l'entrée principale de A au premier bruit. Tu tiens le site presque seul pendant la rotation.",v:'DoFq0TyLJrU'},
-  {m:'Summit',a:'Fade',s:'Ability2',k:'recon',sd:'atk',w:'B Site',at:[['B','Site']],t:"Hantise sur B",d:"Révèle le site B juste avant l'entrée. Fade est l'initiatrice la plus jouée sur Summit en pro.",v:'zwwwAiHOpu4'},
-  {m:'Summit',a:'Brimstone',s:'Ability2',k:'smoke',sd:'atk',w:'A Site',at:[['A','Site'],['A','Main']],t:"Smokes d'exécution sur A",d:"Trois smokes sur les angles défensifs de A, posées pendant que ton équipe sort de A Main.",v:'rGuaYFkE6PM'},
-  {m:'Summit',a:'KAY/O',s:'Grenade',k:'molly',sd:'atk',w:'B Site',at:[['B','Site']],t:"Fragment post-plant sur B",d:"Le fragment explose plusieurs fois : lancé sur le spike, il interdit le désamorçage pendant plusieurs secondes.",v:'6mbgwMBnO_s'},
-  {m:'Summit',a:'Gekko',s:'Grenade',k:'molly',sd:'atk',w:'A Site',at:[['A','Site']],t:"Mosh Pit sur le spike",d:"Plante avec Wingman, puis lance ton Mosh Pit sur le spike dès que l'ennemi commence à désamorcer.",v:'iDc90HVufj0'},
-  {m:'Summit',a:'Sova',s:'Ability2',k:'recon',sd:'atk',w:'A Site',at:[['A','Site']],t:"Flèche de reco sur A",d:"Une flèche qui scanne le site avant l'exécution : ton équipe sait combien de défenseurs l'attendent.",v:'ej8mSinpIs4'},
-  {m:'Summit',a:'Chamber',s:'Grenade',k:'trap',sd:'def',w:'Mid',at:[['Mid','']],t:"Trademark au mid",d:"Ton piège au mid ralentit et révèle tout passage. Chamber est un pick majeur des pros sur Summit.",v:null},
-
-  // SUNSET
-  {m:'Sunset',a:'Fade',s:'Ability2',k:'recon',sd:'atk',w:'B Site',at:[['B','Site']],t:"Hantise sur B",d:"Lance ta hantise sur le fond du site B depuis B Main : elle marque les défenseurs pour ton entrée.",v:'ftRFbSVJg3s'},
-  {m:'Sunset',a:'Brimstone',s:'Ability2',k:'smoke',sd:'atk',w:'A Site',at:[['A','Link'],['A','Site']],t:"Smokes d'exécution sur A",d:"Deux smokes sur les entrées défensives du site A, Stim Beacon pour l'entrée de ton duelliste.",v:'_VRT37oV590'},
-  {m:'Sunset',a:'Brimstone',s:'Ability1',k:'molly',sd:'atk',w:'B Site',at:[['B','Site']],t:"Incendiaire post-plant sur B",d:"Lance l'incendiaire sur le spike posé par défaut depuis une position couverte.",v:'_VRT37oV590'},
-  {m:'Sunset',a:'KAY/O',s:'Grenade',k:'molly',sd:'atk',w:'A Site',at:[['A','Site']],t:"Fragment sur le spike en A",d:"Le fragment explose plusieurs fois : lancé sur le spike, il interdit le désamorçage pendant plusieurs secondes.",v:'zL9ZP3JjR5Q'},
-  {m:'Sunset',a:'Viper',s:'Ability2',k:'smoke',sd:'atk',w:'B Market',at:[['B','Market'],['Mid','Market'],['B','Site']],t:"Mur qui coupe Market",d:"Ton mur coupe la rotation par Market : tu entres sur B en ne combattant que le site.",v:'V5212_RxPYQ'},
-  {m:'Sunset',a:'Sova',s:'Ability2',k:'recon',sd:'atk',w:'B Site',at:[['B','Site'],['B','Main']],t:"Reco sur B",d:"Flèche sur B pour savoir si le site est tenu avant d'engager.",v:'QOjR5pcfAd8'},
-  {m:'Sunset',a:'Cypher',s:'Grenade',k:'trap',sd:'def',w:'Mid',at:[['Mid','Bottom'],['Mid','']],t:"Fil sur Mid Bottom",d:"Le contrôle du mid décide les rounds sur Sunset : un fil en mid bas te prévient de chaque passage.",v:null},
-  {m:'Sunset',a:'Sage',s:'Grenade',k:'trap',sd:'def',w:'B Main',at:[['B','Main']],t:"Mur Sage sur B Main",d:"Bloque B Main au premier rush : ton équipe a le temps de tourner avant que le spike soit posé.",v:null},
-];
-const KINDS = { smoke:{l:'Smokes',one:'Smoke'}, molly:{l:'Mollies',one:'Molly'}, trap:{l:'Pièges',one:'Piège'}, recon:{l:'Info',one:'Info'} };
-
 // Vidéos YouTube (titres rédigés par Clutch Lab, vidéos propriété de leurs créateurs)
 const FEATURED = [
   {id:'AuGgLRT_4H8', t:'Grande finale Champions 2026', s:'LOUD vs Vitality · Temps forts', tag:'Champions 2026'},
   {id:'85DHX5iZRug', t:'Finale Champions · autres temps forts', s:'LOUD vs Vitality'},
   {id:'l9VxSMFMlKI', t:'Finale Champions · match complet', s:'LOUD vs Vitality'},
 ];
-const VIDEOS = [
-  {id:'liTRXcUDWus', map:'Abyss',  agent:'Sova',      t:'Lineups Sova'},
-  {id:'fmob29RR0CM', map:'Abyss',  agent:'Sova',      t:'Sova en attaque'},
-  {id:'s9fq4CR9fJA', map:'Abyss',  agent:'Sova',      t:'Lineups Sova · vidéo 3'},
-  {id:'WxPBZOIL7jo', map:'Bind',   agent:'Viper',     t:'Lineups Viper'},
-  {id:'vA9nMB8iqcA', map:'Bind',   agent:'Viper',     t:'Viper en attaque'},
-  {id:'ea_C_wW0opU', map:'Bind',   agent:'Viper',     t:'Setups Viper'},
-  {id:'2MWvn4_XH34', map:'Corrode',agent:'Killjoy',   t:'Setups + lineups Killjoy'},
-  {id:'5JIjjXbnUBk', map:'Corrode',agent:'Fade',      t:'Lineups Fade'},
-  {id:'XsxuWI6rmpc', map:'Corrode',agent:'Brimstone', t:'Lineups Brimstone 2026'},
-  {id:'9hBz0cEP9QY', map:'Corrode',agent:'Brimstone', t:'Post-plant Brimstone'},
-  {id:'r3s88EPAQpU', map:'Corrode',agent:'Waylay',    t:'Gameplay Waylay ft. aspas'},
-  {id:'5kCieu20GUs', map:'Haven',  agent:'Killjoy',   t:'Setups défensifs Killjoy'},
-  {id:'0QleJfK4KnE', map:'Haven',  agent:'Killjoy',   t:'Setups Killjoy'},
-  {id:'LURxbQiC7nE', map:'Haven',  agent:'Killjoy',   t:'Lineups Killjoy'},
-  {id:'8y0nxcFsrqc', map:'Lotus',  agent:'Viper',     t:'Lineups Viper'},
-  {id:'We8Ql3nBbYY', map:'Lotus',  agent:'Viper',     t:"Guide de l'ultime de Viper"},
-  {id:'iGA1BeLmEqU', map:'Lotus',  agent:'Sova',      t:'Lineups Sova'},
-  {id:'K8b5qR-bTek', map:'Lotus',  agent:'Sova',      t:'30 lineups Sova'},
-  {id:'ej8mSinpIs4', map:'Summit', agent:'Sova',      t:'Lineups Sova'},
-  {id:'rGuaYFkE6PM', map:'Summit', agent:'Brimstone', t:'Lineups Brimstone'},
-  {id:'DoFq0TyLJrU', map:'Summit', agent:'Viper',     t:'Setups Viper'},
-  {id:'zwwwAiHOpu4', map:'Summit', agent:'Fade',      t:'Lineups Fade'},
-  {id:'6mbgwMBnO_s', map:'Summit', agent:'KAY/O',     t:'Lineups KAY/O'},
-  {id:'iDc90HVufj0', map:'Summit', agent:'Gekko',     t:'Lineups Gekko'},
-  {id:'rfEYg_5YvoQ', map:'Sunset', agent:'Sova',      t:'Lineups Sova'},
-  {id:'QOjR5pcfAd8', map:'Sunset', agent:'Sova',      t:'32 lineups Sova'},
-  {id:'_VRT37oV590', map:'Sunset', agent:'Brimstone', t:'Lineups Brimstone 2026'},
-  {id:'ftRFbSVJg3s', map:'Sunset', agent:'Fade',      t:'Lineups Fade 2026'},
-  {id:'V5212_RxPYQ', map:'Sunset', agent:'Viper',     t:'Lineups Viper'},
-  {id:'zL9ZP3JjR5Q', map:'Sunset', agent:'KAY/O',     t:'Lineups KAY/O'},
-];
-
 const CROSSHAIRS = [
+  { who:'Console · Cyan net',   note:'Recommandé TV', console:true, code:'0;s;1;P;c;5;h;0;m;1;0l;4;0o;2;0a;1;0f;0;1b;0' },
+  { who:'Console · Point vert', note:'Point + contour', console:true, code:'0;P;c;1;o;1;d;1;0b;0;1b;0' },
+  { who:'Console · Croix blanche', note:'Croix simple', console:true, code:'0;p;0;P;h;0;f;0;0l;3;0o;2;0a;1;0f;0;1b;0' },
   { who:'TenZ',    note:'Lignes fines cyan',          code:'0;s;1;P;c;5;o;0;f;0;0l;2;0v;2;0g;1;0o;1;0a;1;0f;0;1b;0' },
   { who:'aspas',   note:'Point central',              code:'0;s;1;P;o;1;d;1;0b;0;1b;0;S;c;0' },
   { who:'Demon1',  note:'Croix compacte',             code:'0;p;0;s;1;P;o;1;f;0;0t;1;0l;3;0o;2;0a;1;0f;0;1b;0;A;o;1;0t;1;0l;3;0o;2;0a;1;0f;0;1b;0;S;c;1;o;1' },
@@ -932,6 +1016,399 @@ const CROSSHAIRS = [
 ];
 const PROS = [['TenZ',1600,0.204],['aspas',800,0.4],['Derke',400,0.74],['Chronicle',1600,0.125],['Demon1',1600,0.1]];
 
+
+/* ---------- LINEUPS & SETUPS ----------
+   Chaque entrée = un chapitre d'une vidéo YouTube (horodatage de la description de la vidéo).
+   SRC : vidéo source (map, agent, chaîne, titre original)
+   L   : [vidéo, slot (Grenade=C, Ability1=Q, Ability2=E, Ultimate=X), type, côté, cible, lanceur, titre, début, fin] */
+const SRC = {
+  'liTRXcUDWus':{map:'Abyss',a:'Sova',ch:'Yolzy',t:'NEW Sova Lineups on ABYSS (2026)'},
+  'fmob29RR0CM':{map:'Abyss',a:'Sova',ch:'maxWELL Lineup-Larry',t:'BEST Sova Lineups on Abyss (Attack)'},
+  '2p8YLCxkY74':{map:'Abyss',a:'Killjoy',ch:'CoachCow',t:'Killjoy Abyss Guide (Lineups and Setups Made EASY)'},
+  'mLtLqWULAqQ':{map:'Abyss',a:'Cypher',ch:'ItsFlameBTW',t:'Best Cypher Setups for Abyss'},
+  'yfSeROybHpg':{map:'Abyss',a:'Brimstone',ch:'TheLegendXXVII',t:'ULTIMATE ABYSS BRIMSTONE LINEUP GUIDE'},
+  'UMiwhp-FQpk':{map:'Abyss',a:'Omen',ch:'Kanga',t:'Omen Guide for Abyss'},
+  '2ljfL2Zv7kY':{map:'Abyss',a:'Viper',ch:'CoachCow',t:'The 5 BEST Viper One Way Lineups on Abyss'},
+  'WxPBZOIL7jo':{map:'Bind',a:'Viper',ch:'Snapiex',t:'VIPER LINEUPS BIND'},
+  'PUQZ-mY8d1Y':{map:'Bind',a:'Brimstone',ch:'Ryvlex',t:'Brimstone LINEUPS for BIND (Updated 2026)'},
+  'bwgOsUZcgq8':{map:'Bind',a:'Sova',ch:'Tseeky',t:'Sova Lineups Bind - Valorant Guide'},
+  'sJRtxSIvmtI':{map:'Bind',a:'Fade',ch:'Tseeky',t:'Fade Lineups Bind - Valorant Guide'},
+  'cTmTey6FCgI':{map:'Bind',a:'Killjoy',ch:'Reco',t:'Radiant Killjoy Guide On BIND (Setups + Lineups)'},
+  'VZlCGqhtbYc':{map:'Bind',a:'Cypher',ch:'Letebra',t:'The BEST Cypher Setups on Bind (Complete Guide 2026)'},
+  'jvgURbtK1Jo':{map:'Bind',a:'Omen',ch:'eggwick',t:'How to Play Omen on Bind (One-Way Smokes)'},
+  '2MWvn4_XH34':{map:'Corrode',a:'Killjoy',ch:'Reco',t:'Radiant Killjoy Guide On CORRODE (Setups + Lineups)'},
+  '5JIjjXbnUBk':{map:'Corrode',a:'Fade',ch:'Tseeky',t:'Fade Lineups Corrode - VALORANT Guide'},
+  '9hBz0cEP9QY':{map:'Corrode',a:'Brimstone',ch:'Tseeky',t:'Brimstone Lineups Corrode - VALORANT Guide'},
+  'XsxuWI6rmpc':{map:'Corrode',a:'Brimstone',ch:'Ryvlex',t:'NEW Brimstone LINEUPS for CORRODE (2026)'},
+  'C75Ek_3aNxQ':{map:'Corrode',a:'Viper',ch:'Medro',t:'Corrode Viper Lineups/Setups'},
+  'V0K6kacM-Fk':{map:'Corrode',a:'Vyse',ch:'CoachCow',t:'Vyse CORRODE Guide (Lineups and Setups Made EASY)'},
+  'NwvoiVDlzBw':{map:'Corrode',a:'Omen',ch:'LotharHS',t:'CORRODE SMOKES GUIDE (Omen, Clove, Brimstone, Astra, Viper)'},
+  'oE3_-qGb8vY':{map:'Corrode',a:'Sova',ch:'Tseeky',t:'Sova Lineups Corrode - VALORANT Guide'},
+  '0QleJfK4KnE':{map:'Haven',a:'Killjoy',ch:'Bjorlulu',t:'BEST KILLJOY SETUPS on HAVEN'},
+  'LURxbQiC7nE':{map:'Haven',a:'Killjoy',ch:'Esports Driven',t:'The Best Killjoy Setups for Haven'},
+  'WhRQ3e-gBMk':{map:'Haven',a:'Sova',ch:'ItsDANYGEN',t:'BEST SOVA REVEAL LINEUPS FOR HAVEN [2026]'},
+  'LzvESrh0mjE':{map:'Haven',a:'Brimstone',ch:'Ryvlex',t:'Brimstone LINEUPS for HAVEN (Updated 2026)'},
+  'g1WZEOVUxM4':{map:'Haven',a:'Omen',ch:'B3ast plays YT',t:'Top 15 Omen One Way Smokes on Haven'},
+  '8y0nxcFsrqc':{map:'Lotus',a:'Viper',ch:'Snapiex',t:'VIPER LINEUPS LOTUS'},
+  'We8Ql3nBbYY':{map:'Lotus',a:'Viper',ch:'Brush',t:'ULTIMATE Viper Lineups Guide for LOTUS'},
+  'iGA1BeLmEqU':{map:'Lotus',a:'Sova',ch:'Tseeky',t:'Sova Lineups Lotus - Valorant Guide'},
+  'qV3b3x0OY54':{map:'Lotus',a:'Killjoy',ch:'Reco',t:'Radiant Killjoy Guide On LOTUS (Setups + Lineups)'},
+  'ED-_Ctu_T_A':{map:'Lotus',a:'Omen',ch:'Rajdeep Valorant',t:'Best OMEN Smokes You Need for LOTUS'},
+  'ej8mSinpIs4':{map:'Summit',a:'Sova',ch:'Tseeky',t:'Sova Lineups Summit - VALORANT Guide'},
+  'rGuaYFkE6PM':{map:'Summit',a:'Brimstone',ch:'Tseeky',t:'Brimstone Lineups Summit - VALORANT Guide'},
+  'DoFq0TyLJrU':{map:'Summit',a:'Viper',ch:'Tseeky',t:'Viper Summit Lineups & Setups - VALORANT Guide'},
+  'zwwwAiHOpu4':{map:'Summit',a:'Fade',ch:'Tseeky',t:'Fade Lineups Summit - VALORANT Guide'},
+  'iDc90HVufj0':{map:'Summit',a:'Gekko',ch:'MKYwh0',t:'EVERY Gekko Summit Lineup You ACTUALLY Need'},
+  'Sa1JTXfaBFY':{map:'Summit',a:'Killjoy',ch:'Reco',t:'Radiant Killjoy Guide On SUMMIT (Setups + Lineups)'},
+  'y8XT-7jCBLA':{map:'Summit',a:'Cypher',ch:'ItsFlameBTW',t:'Best Cypher Setups for Summit'},
+  'rfEYg_5YvoQ':{map:'Sunset',a:'Sova',ch:'Yolzy',t:'Sunset Sova Lineups – VALORANT 2026'},
+  'ftRFbSVJg3s':{map:'Sunset',a:'Fade',ch:'Yolzy',t:'NEW Fade Lineups on SUNSET (2026)'},
+  '_VRT37oV590':{map:'Sunset',a:'Brimstone',ch:'Ryvlex',t:'Brimstone LINEUPS for SUNSET (Updated 2026)'},
+  'V5212_RxPYQ':{map:'Sunset',a:'Viper',ch:'Snapiex',t:'VIPER LINEUPS SUNSET'},
+  'shvDHsAXn9g':{map:'Sunset',a:'Killjoy',ch:'Reco',t:'Radiant Killjoy Guide On SUNSET (Setups + Lineups)'},
+  '7dIGnKjgRXY':{map:'Sunset',a:'Cypher',ch:'maxWELL Lineup-Larry',t:'Sunset - Cypher Setups'},
+  'zL9ZP3JjR5Q':{map:'Sunset',a:'KAY/O',ch:'maxWELL Lineup-Larry',t:'Sunset - KAY/O Lineups'},
+};
+const L = [
+  // ===== ABYSS
+  ['liTRXcUDWus','Ability2','recon','atk','A Site','A Lobby',"Reco A Site cassée depuis A Lobby",'0:07','0:32'],
+  ['liTRXcUDWus','Ability2','recon','atk','A Site','',"Reco A Site rapide",'0:59','1:23'],
+  ['liTRXcUDWus','Ability1','molly','atk','A Site','',"Flèches électriques post-plant sur A",'1:37','2:10'],
+  ['liTRXcUDWus','Ability1','molly','atk','A Bridge','',"Flèches post-plant sur A Bridge",'2:10','2:26'],
+  ['liTRXcUDWus','Ability2','recon','atk','Mid','',"Reco Mid simple",'2:26','2:49'],
+  ['liTRXcUDWus','Ability2','recon','atk','B Site','',"Meilleure reco sur B Site",'2:49','3:14'],
+  ['liTRXcUDWus','Ability1','molly','atk','B Site','',"Flèche électrique qui casse les fils de Cypher sur B",'3:14','3:33'],
+  ['liTRXcUDWus','Ability2','recon','def','A Main','',"Reco A Main simple",'4:57','5:23'],
+  ['liTRXcUDWus','Ability2','recon','def','A Main','A Tower',"Reco A Main depuis Tower",'5:38','5:58'],
+  ['liTRXcUDWus','Ability1','molly','def','A Site','',"Flèches anti-plant sur A",'6:18','6:33'],
+  ['liTRXcUDWus','Ability2','recon','def','Mid','',"Info Mid en début de round",'7:00','7:27'],
+  ['liTRXcUDWus','Ability2','recon','def','B Main','',"Reco B Main + Nest",'8:10','8:31'],
+  ['liTRXcUDWus','Ability2','recon','def','B Site','',"Reco retake B simple",'8:57','9:15'],
+  ['fmob29RR0CM','Ability2','recon','atk','A Main','A Lobby',"Reco A Main depuis A Lobby",'0:08','0:27'],
+  ['fmob29RR0CM','Ability2','recon','atk','B Site','B Main',"Reco B Site depuis B Main",'6:33','6:58'],
+  ['fmob29RR0CM','Ability1','molly','atk','A Site','A Main',"Flèches post-plant A default depuis A Main",'9:49','10:09'],
+  ['fmob29RR0CM','Ability1','molly','atk','B Site','B Lobby',"Flèches post-plant B default depuis B Lobby",'11:15','11:35'],
+  ['2p8YLCxkY74','Ability2','trap','def','B Site','',"Setup B Ramp",'0:07','0:20'],
+  ['2p8YLCxkY74','Ability2','trap','def','B Danger','',"Setup B Danger",'0:20','0:35'],
+  ['2p8YLCxkY74','Ability2','trap','def','A Site','',"Setup site A",'0:41','0:57'],
+  ['2p8YLCxkY74','Grenade','molly','atk','A Site','',"Nanoessaim A default",'1:02','1:13'],
+  ['2p8YLCxkY74','Grenade','molly','atk','B Site','',"Nanoessaim B default",'1:25','1:38'],
+  ['2p8YLCxkY74','Grenade','trap','def','A Site','',"Nanoessaim caché sur A",'1:38','1:52'],
+  ['mLtLqWULAqQ','Ability2','trap','def','A Site','',"Caméras pour A",'0:17','0:59'],
+  ['mLtLqWULAqQ','Grenade','trap','def','A Site','',"Fils pièges sur A",'0:59','3:33'],
+  ['mLtLqWULAqQ','Ability1','smoke','def','A Site','',"Cage one-way sur A",'3:33','4:30'],
+  ['mLtLqWULAqQ','Grenade','trap','def','Mid','',"Fils pièges au Mid",'6:29','7:04'],
+  ['mLtLqWULAqQ','Grenade','trap','def','B Site','',"Fils pièges sur B",'8:59','12:24'],
+  ['mLtLqWULAqQ','Ability1','smoke','def','B Site','',"Cage one-way sur B",'12:24','13:11'],
+  ['mLtLqWULAqQ','Grenade','trap','atk','Spawn ATK','',"Fils en attaque (anti-flanc)",'16:48','17:45'],
+  ['yfSeROybHpg','Ability1','molly','atk','A Site','A Lobby',"Incendiaire A default depuis A Lobby",'0:00','0:52'],
+  ['yfSeROybHpg','Ability1','molly','atk','A Bridge','A Lobby',"Incendiaire A Bridge depuis A Lobby",'0:52','1:28'],
+  ['yfSeROybHpg','Ability1','molly','atk','B Site','B Lobby',"Incendiaire B default depuis B Lobby",'2:43','3:14'],
+  ['yfSeROybHpg','Ability1','molly','atk','B Site','B Link',"Incendiaire B default depuis B Link",'3:40','4:06'],
+  ['yfSeROybHpg','Ability1','molly','def','B Site','Spawn DEF',"Incendiaire B default depuis le spawn défense",'5:04',''],
+  ['UMiwhp-FQpk','Ability2','smoke','atk','A Site','',"Smokes d'attaque sur A",'1:19','6:44'],
+  ['UMiwhp-FQpk','Ability2','smoke','atk','B Site','',"Smokes d'attaque sur B",'6:44','11:34'],
+  ['UMiwhp-FQpk','Ability2','smoke','atk','Mid','',"Smokes du Mid en attaque",'11:34','12:34'],
+  ['UMiwhp-FQpk','Ability2','smoke','def','A Site','',"Smokes de défense sur A",'13:29','16:05'],
+  ['UMiwhp-FQpk','Ability2','smoke','def','B Site','',"Smokes de défense sur B",'16:05','18:51'],
+  ['2ljfL2Zv7kY','Ability1','smoke','def','A Main','',"Orbe one-way sur A Main",'0:10','0:21'],
+  ['2ljfL2Zv7kY','Ability1','smoke','atk','A Site','',"Orbe one-way post-plant sur A",'0:21','0:36'],
+  ['2ljfL2Zv7kY','Ability1','smoke','atk','B Site','',"Orbe one-way post-plant sur B",'0:36','0:53'],
+  ['2ljfL2Zv7kY','Ability1','smoke','def','B Main','',"Orbe one-way sur B Main",'0:53','1:05'],
+  ['2ljfL2Zv7kY','Ability1','smoke','def','Mid','',"Orbe one-way au Mid",'1:05','1:15'],
+
+  // ===== BIND
+  ['WxPBZOIL7jo','Grenade','molly','atk','A Site','',"Morsure A default",'0:03','0:16'],
+  ['WxPBZOIL7jo','Grenade','molly','atk','A Site','',"Morsure sur les boxes de A",'0:31','0:52'],
+  ['WxPBZOIL7jo','Grenade','molly','atk','B Site','',"Morsure B default",'1:07','1:25'],
+  ['WxPBZOIL7jo','Grenade','molly','atk','B Site','B Long',"Morsure B default, en sécurité depuis B Long",'1:25','1:44'],
+  ['WxPBZOIL7jo','Ability1','smoke','def','A Short','',"Orbe one-way sur A Short",'2:01','2:28'],
+  ['WxPBZOIL7jo','Ability1','smoke','def','A Bath','',"Orbe one-way sur Showers",'2:28','2:45'],
+  ['WxPBZOIL7jo','Ability1','smoke','def','B Garden','',"Orbe one-way sur B Garden",'2:45','3:09'],
+  ['WxPBZOIL7jo','Ability2','smoke','atk','A Site','A Short',"Mur + orbe sur A depuis Short",'3:09','3:38'],
+  ['WxPBZOIL7jo','Ability2','smoke','atk','A Site','A Bath',"Mur + orbe sur A depuis Showers",'3:38','4:12'],
+  ['WxPBZOIL7jo','Ability2','smoke','atk','B Site','',"Mur + orbe sur B",'4:12','4:48'],
+  ['PUQZ-mY8d1Y','Ability1','molly','atk','A Site','A Lobby',"Incendiaire A default depuis A Lobby",'0:00','0:34'],
+  ['PUQZ-mY8d1Y','Ability1','molly','atk','A Site','A Link',"Incendiaire A default depuis A Link",'0:34','1:02'],
+  ['PUQZ-mY8d1Y','Ability1','molly','atk','A Site','A Lobby',"Incendiaire triple A depuis A Lobby",'1:29','1:57'],
+  ['PUQZ-mY8d1Y','Ability1','molly','def','A Site','Spawn DEF',"Incendiaire triple A depuis le spawn défense",'2:26','2:54'],
+  ['PUQZ-mY8d1Y','Ability1','molly','atk','B Site','B Fountain',"Incendiaire B default depuis Fountain",'2:54','3:21'],
+  ['PUQZ-mY8d1Y','Ability1','molly','def','B Site','Spawn DEF',"Incendiaire B default depuis le spawn défense",'3:21','3:41'],
+  ['PUQZ-mY8d1Y','Ability1','molly','atk','B Site','B Elbow',"Incendiaire B default depuis B Elbow",'4:09',''],
+  ['bwgOsUZcgq8','Ability2','recon','atk','A Site','',"God arrow sur A Site",'0:08','0:34'],
+  ['bwgOsUZcgq8','Ability2','recon','atk','A Bath','',"Reco sur Showers",'1:33','1:55'],
+  ['bwgOsUZcgq8','Ability2','recon','atk','A Site','',"Reco A après le plant",'1:55','2:18'],
+  ['bwgOsUZcgq8','Ability2','recon','atk','B Hookah','',"God arrow sur Hookah",'3:11','3:41'],
+  ['bwgOsUZcgq8','Ability2','recon','atk','B Site','',"God arrow sur B Site",'3:41','4:03'],
+  ['bwgOsUZcgq8','Ability2','recon','def','A Short','',"God arrow sur A Short",'4:38','5:02'],
+  ['bwgOsUZcgq8','Ability2','recon','def','B Long','',"God arrow sur B Long",'5:53','6:16'],
+  ['bwgOsUZcgq8','Ability2','recon','def','A Site','',"Reco retake A",'8:18','8:38'],
+  ['bwgOsUZcgq8','Ability2','recon','def','B Site','',"Reco retake B",'8:59','9:20'],
+  ['sJRtxSIvmtI','Ability2','recon','atk','A Site','',"Hantise God Reveal sur A",'0:26','0:47'],
+  ['sJRtxSIvmtI','Ability2','recon','atk','A Bath','',"Hantise sur Showers",'1:25','1:43'],
+  ['sJRtxSIvmtI','Ability2','recon','atk','B Site','',"Hantise God Reveal sur B",'2:01','2:23'],
+  ['sJRtxSIvmtI','Ability2','recon','atk','B Hookah','',"Hantise sur Hookah",'3:28','3:47'],
+  ['sJRtxSIvmtI','Ability2','recon','def','A Short','',"Info sur A Short",'4:08','4:26'],
+  ['sJRtxSIvmtI','Ability2','recon','def','B Long','',"Info sur B Long",'5:18','5:34'],
+  ['sJRtxSIvmtI','Ability2','recon','def','A Site','',"Hantise de retake A",'5:52','6:10'],
+  ['sJRtxSIvmtI','Ability2','recon','def','B Site','',"Hantise de retake B",'7:46','8:04'],
+  ['cTmTey6FCgI','Ability2','trap','def','A Short','',"Setup A Short",'0:00','1:45'],
+  ['cTmTey6FCgI','Ability2','trap','def','A Lamps','',"Setup A Lamps",'1:45','5:30'],
+  ['cTmTey6FCgI','Ability2','trap','def','A Site','',"Setup A default",'6:22','7:56'],
+  ['cTmTey6FCgI','Ability2','trap','def','B Hookah','',"Setup B Hookah",'9:42','14:17'],
+  ['cTmTey6FCgI','Ability2','trap','def','B Site','',"Setup B default",'14:17','15:39'],
+  ['cTmTey6FCgI','Grenade','molly','atk','A Site','',"Lineups de nanoessaim sur A",'15:39','17:37'],
+  ['cTmTey6FCgI','Grenade','molly','atk','B Site','',"Lineups de nanoessaim sur B",'17:37','19:23'],
+  ['VZlCGqhtbYc','Grenade','trap','def','A Bath','',"Setup Showers (Bathrooms)",'0:30','2:03'],
+  ['VZlCGqhtbYc','Grenade','trap','def','A Lamps','',"Setup Lamps",'2:03','3:00'],
+  ['VZlCGqhtbYc','Grenade','trap','def','B Hookah','',"Setup Hookah",'3:46','6:24'],
+  ['VZlCGqhtbYc','Grenade','trap','def','B Long','',"Setup B Long",'6:24','7:48'],
+  ['VZlCGqhtbYc','Grenade','trap','atk','Spawn ATK','',"Setups en attaque",'9:01','9:48'],
+  ['jvgURbtK1Jo','Ability2','smoke','def','B Site','',"Smokes one-way sur B",'0:25','2:27'],
+  ['jvgURbtK1Jo','Ability2','smoke','def','A Site','',"Smokes one-way sur A",'2:27','4:54'],
+
+  // ===== CORRODE
+  ['2MWvn4_XH34','Ability2','trap','def','B Site','',"Setups sur B",'0:20','4:35'],
+  ['2MWvn4_XH34','Ability2','trap','def','A Site','',"Setups sur A",'4:35','8:23'],
+  ['2MWvn4_XH34','Grenade','trap','def','A Site','',"Nanoessaims cachés sur A",'8:23','9:17'],
+  ['2MWvn4_XH34','Grenade','molly','atk','B Site','',"Lineups de nanoessaim sur B",'10:47','13:38'],
+  ['2MWvn4_XH34','Grenade','molly','atk','A Site','',"Lineups de nanoessaim sur A",'13:38','15:08'],
+  ['5JIjjXbnUBk','Ability2','recon','def','A Main','',"Info sur A Main",'0:06','0:24'],
+  ['5JIjjXbnUBk','Ability2','recon','def','A Yard','',"Info sur A Yard",'1:07','1:29'],
+  ['5JIjjXbnUBk','Ability2','recon','def','A Site','',"Hantise de retake A",'2:12','2:34'],
+  ['5JIjjXbnUBk','Ability2','recon','def','B Main','',"Info sur B Main",'2:53','3:13'],
+  ['5JIjjXbnUBk','Ability2','recon','def','B Site','B Heaven',"Retake B depuis Heaven",'4:15','4:37'],
+  ['5JIjjXbnUBk','Ability2','recon','def','Mid','',"Info au Mid",'5:20','5:41'],
+  ['5JIjjXbnUBk','Ability2','recon','atk','A Yard','',"Hantise sur A Yard",'6:26','6:46'],
+  ['5JIjjXbnUBk','Ability2','recon','atk','A Site','',"Hantise sur A Site",'7:11','7:32'],
+  ['5JIjjXbnUBk','Ability2','recon','atk','B Site','',"Meilleure hantise sur B",'8:57','9:18'],
+  ['5JIjjXbnUBk','Ability2','recon','atk','Mid','',"Hantise Mid en milieu de round",'9:18','9:38'],
+  ['9hBz0cEP9QY','Ability1','molly','atk','A Site','A Pocket',"Incendiaire A default rapide depuis Pocket",'0:06','0:19'],
+  ['9hBz0cEP9QY','Ability1','molly','atk','A Site','A Lobby',"Incendiaire A default depuis A Lobby",'0:37','0:58'],
+  ['9hBz0cEP9QY','Ability1','molly','atk','B Site','B Main',"Incendiaire B default rapide depuis B Main",'1:21','1:35'],
+  ['9hBz0cEP9QY','Ability1','molly','atk','B Site','B Lobby',"Incendiaire B default depuis B Lobby",'1:35','1:55'],
+  ['9hBz0cEP9QY','Ability1','molly','atk','B Site','B Main',"Plant B sûr (pas de wallbang possible)",'2:18','2:32'],
+  ['9hBz0cEP9QY','Ability1','molly','def','A Site','A Link',"Incendiaire A default depuis A Link",'3:47','4:09'],
+  ['9hBz0cEP9QY','Ability1','molly','def','B Site','B Heaven',"Incendiaire B default depuis Heaven",'6:54','7:07'],
+  ['XsxuWI6rmpc','Ability1','molly','atk','A Site','Mid Stairs',"Incendiaire A default depuis Mid Stairs",'1:03','1:30'],
+  ['XsxuWI6rmpc','Ability1','molly','atk','B Site','Mid Window',"Incendiaire B default depuis Mid Window",'2:59','3:27'],
+  ['XsxuWI6rmpc','Ability1','molly','atk','B Hut','B Lobby',"Incendiaire B Hut depuis B Lobby",'3:54','4:19'],
+  ['C75Ek_3aNxQ','Ability2','smoke','atk','Mid','',"Mur au Mid",'0:00','0:35'],
+  ['C75Ek_3aNxQ','Ability2','smoke','atk','A Site','',"Mur sur A",'0:35','1:12'],
+  ['C75Ek_3aNxQ','Ability1','smoke','atk','A Yard','',"Orbe sur A Yard",'1:12','1:34'],
+  ['C75Ek_3aNxQ','Ability1','smoke','atk','B Tower','',"Orbe sur B Tower",'2:24','2:41'],
+  ['C75Ek_3aNxQ','Grenade','molly','atk','B Site','',"Morsures post-plant sur B",'3:09','3:39'],
+  ['C75Ek_3aNxQ','Grenade','molly','atk','A Site','',"Morsures post-plant sur A",'3:39','4:08'],
+  ['C75Ek_3aNxQ','Ability2','smoke','def','B Site','',"Setups de défense sur B",'4:08','5:09'],
+  ['C75Ek_3aNxQ','Ability2','smoke','def','A Site','',"Setups de défense sur A",'5:09',''],
+  ['V0K6kacM-Fk',null,'trap','def','B Site','',"Setups Vyse sur B",'0:07','0:43'],
+  ['V0K6kacM-Fk',null,'trap','def','A Site','',"Setups Vyse sur A",'0:43','1:19'],
+  ['V0K6kacM-Fk',null,'trap','atk','B Site','',"Lineups Vyse sur B",'1:19','1:54'],
+  ['V0K6kacM-Fk',null,'trap','atk','Mid','',"Lineup Vyse au Mid",'1:54','2:05'],
+  ['NwvoiVDlzBw','Ability2','smoke','atk','B Site','',"Smokes d'attaque sur B",'0:23','1:47'],
+  ['NwvoiVDlzBw','Ability2','smoke','atk','B Tower','',"Bien smoker B Tower (et erreurs à éviter)",'1:47','2:55'],
+  ['NwvoiVDlzBw','Ability2','smoke','atk','Mid','',"Smokes du Mid en attaque",'2:55','5:01'],
+  ['NwvoiVDlzBw','Ability2','smoke','atk','A Site','',"Smokes d'attaque sur A",'6:09','8:52'],
+  ['NwvoiVDlzBw','Ability2','smoke','atk','A Site','',"Smoke one-way sur A",'8:52','9:59'],
+  ['NwvoiVDlzBw','Ability2','smoke','def','A Site','',"Smokes de défense sur A",'10:12','13:03'],
+  ['NwvoiVDlzBw','Ability2','smoke','def','B Site','',"Smokes de défense sur B",'13:03','13:41'],
+  ['NwvoiVDlzBw','Ability2','smoke','def','Mid','',"Smoke one-way au Mid en défense",'17:17',''],
+  ['oE3_-qGb8vY','Ability2','recon','atk','A Main','',"Reco A Main rapide",'0:06','0:27'],
+  ['oE3_-qGb8vY','Ability2','recon','atk','A Yard','',"God arrow sur A Yard",'0:27','0:52'],
+  ['oE3_-qGb8vY','Ability2','recon','atk','A Site','',"Reco sur A Site",'0:52','1:14'],
+  ['oE3_-qGb8vY','Ability2','recon','atk','B Site','',"Reco sur B Site",'1:52','2:14'],
+  ['oE3_-qGb8vY','Ability2','recon','atk','Mid','',"God arrow au Mid",'2:35','2:59'],
+  ['oE3_-qGb8vY','Ability2','recon','def','A Main','',"God arrow A Main (wallbang)",'5:16','5:40'],
+  ['oE3_-qGb8vY','Ability2','recon','def','A Site','',"Reco retake A simple",'6:05','6:24'],
+  ['oE3_-qGb8vY','Ability2','recon','def','B Main','',"Reco sur B Main",'6:51','7:11'],
+  ['oE3_-qGb8vY','Ability2','recon','def','B Site','',"Reco retake B",'7:57','8:20'],
+  ['oE3_-qGb8vY','Ability1','molly','atk','A Site','A Main',"Flèches électriques A default depuis A Main",'9:02','9:20'],
+  ['oE3_-qGb8vY','Ability1','molly','atk','B Site','B Main',"Flèches électriques B default depuis B Main",'9:57','10:16'],
+
+  // ===== HAVEN
+  ['0QleJfK4KnE','Ability2','trap','def','A Site','',"Setups sur A",'0:17','5:29'],
+  ['0QleJfK4KnE','Ability2','trap','def','B Site','',"Setups sur B",'5:29','7:16'],
+  ['0QleJfK4KnE','Ability2','trap','def','C Site','',"Setups sur C",'7:16','10:49'],
+  ['LURxbQiC7nE','Ability2','trap','atk','Spawn ATK','',"Setups en attaque (flanc + post-plant)",'3:02','5:22'],
+  ['WhRQ3e-gBMk','Ability2','recon','def','A Site','',"Lineups de défense sur A",'0:00','1:11'],
+  ['WhRQ3e-gBMk','Ability2','recon','def','B Site','',"Lineups de défense sur B",'1:11','2:01'],
+  ['WhRQ3e-gBMk','Ability2','recon','def','C Site','',"Lineups de défense sur C",'2:01','2:26'],
+  ['WhRQ3e-gBMk','Ability2','recon','atk','A Site','',"Lineups d'attaque sur A",'2:26','4:23'],
+  ['WhRQ3e-gBMk','Ability2','recon','atk','B Site','',"Lineups d'attaque sur B",'4:23','4:55'],
+  ['WhRQ3e-gBMk','Ability2','recon','atk','C Site','',"Lineups d'attaque sur C",'4:55',''],
+  ['LzvESrh0mjE','Ability1','molly','atk','A Site','A Long',"Incendiaire A default depuis A Long",'0:00','0:33'],
+  ['LzvESrh0mjE','Ability1','molly','atk','A Site','A Link',"Incendiaire A default depuis A Link",'0:33','0:57'],
+  ['LzvESrh0mjE','Ability1','molly','atk','A Site','A Sewer',"Incendiaire A default depuis Sewer",'1:22','1:41'],
+  ['LzvESrh0mjE','Ability1','molly','atk','B Site','Mid Garden',"Incendiaire B default depuis Garden",'2:05','2:36'],
+  ['LzvESrh0mjE','Ability1','molly','atk','C Site','C Long',"Incendiaire C default depuis C Long",'3:02','3:30'],
+  ['LzvESrh0mjE','Ability1','molly','atk','C Site','C Lobby',"Incendiaire C (plant ouvert) depuis C Lobby",'3:30','3:58'],
+  ['LzvESrh0mjE','Ability1','molly','atk','C Site','C Cubby',"Incendiaire C box depuis Cubby",'4:25','4:49'],
+  ['g1WZEOVUxM4','Ability2','smoke','def','A Site','',"Smokes one-way sur A",'0:00','1:22'],
+  ['g1WZEOVUxM4','Ability2','smoke','def','C Site','',"Smokes one-way sur C",'1:22','2:37'],
+  ['g1WZEOVUxM4','Ability2','smoke','def','Mid Garage','',"Smokes one-way sur Garage",'2:37','3:08'],
+  ['g1WZEOVUxM4','Ability2','smoke','def','B Site','',"Smokes one-way sur B",'3:08','3:43'],
+  ['g1WZEOVUxM4','Ability2','smoke','atk','A Site','',"Smokes one-way post-plant",'3:43',''],
+
+  // ===== LOTUS
+  ['8y0nxcFsrqc','Grenade','molly','atk','A Site','',"Morsure A default (gauche)",'0:04','0:26'],
+  ['8y0nxcFsrqc','Grenade','molly','atk','B Site','',"Morsure B default",'0:51','1:14'],
+  ['8y0nxcFsrqc','Grenade','molly','atk','C Site','',"Morsures C default",'1:36','2:02'],
+  ['8y0nxcFsrqc','Grenade','molly','atk','C Site','',"Morsure pour le plant sûr sur C",'2:02','2:33'],
+  ['8y0nxcFsrqc','Ability1','smoke','def','C Site','',"Orbe one-way sur C",'2:33','3:00'],
+  ['8y0nxcFsrqc','Ability2','smoke','atk','A Site','',"Mur sur A",'3:10','3:30'],
+  ['8y0nxcFsrqc','Ability2','smoke','atk','B Site','',"Mur sur B",'3:30','3:47'],
+  ['8y0nxcFsrqc','Ability2','smoke','atk','C Site','',"Mur sur C",'4:13','4:36'],
+  ['We8Ql3nBbYY','Ability2','smoke','atk','A Site','',"Mur d'exécution sur A",'0:57','1:33'],
+  ['We8Ql3nBbYY','Ability2','smoke','atk','B Site','',"Exécution complète sur B",'3:09','3:32'],
+  ['We8Ql3nBbYY','Ability2','smoke','atk','C Site','',"Mur d'exécution sur C",'3:32','4:23'],
+  ['We8Ql3nBbYY','Grenade','molly','atk','A Site','',"Molly post-plant sur A",'4:23','4:55'],
+  ['We8Ql3nBbYY','Grenade','molly','atk','B Site','',"Molly post-plant sur B",'4:55','5:28'],
+  ['We8Ql3nBbYY','Grenade','molly','atk','C Site','',"Molly post-plant sur C",'5:28','5:57'],
+  ['We8Ql3nBbYY','Ability1','smoke','def','A Tree','',"One-way sur A Tree",'7:33','8:35'],
+  ['We8Ql3nBbYY','Ability1','smoke','def','C Main','',"One-way sur C Main",'9:20','10:01'],
+  ['We8Ql3nBbYY','Ultimate','smoke','atk','A Site','',"Ultime de Viper en attaque sur A",'11:40','12:12'],
+  ['We8Ql3nBbYY','Ultimate','smoke','atk','C Site','',"Ultime de Viper en attaque sur C",'12:38','13:11'],
+  ['iGA1BeLmEqU','Ability2','recon','atk','A Main','',"God arrow sur A Main",'0:07','0:24'],
+  ['iGA1BeLmEqU','Ability2','recon','atk','A Tree','',"God arrow sur A Tree (timing de la porte)",'0:24','0:49'],
+  ['iGA1BeLmEqU','Ability2','recon','atk','B Site','',"God arrow sur B",'1:40','2:02'],
+  ['iGA1BeLmEqU','Ability2','recon','atk','C Site','',"God arrow sur C",'2:43','3:05'],
+  ['iGA1BeLmEqU','Ability2','recon','def','A Main','',"God arrow sur A Main (wallbang)",'3:24','3:54'],
+  ['iGA1BeLmEqU','Ability2','recon','def','C Main','',"Info tôt sur C",'5:08','5:29'],
+  ['iGA1BeLmEqU','Ability2','recon','def','A Site','',"Retake A + drone",'5:44','6:08'],
+  ['iGA1BeLmEqU','Ability2','recon','def','B Site','',"Retake B depuis Heaven",'7:02','7:20'],
+  ['qV3b3x0OY54','Ability2','trap','def','A Site','',"Setups sur A",'0:00','8:44'],
+  ['qV3b3x0OY54','Ability2','trap','def','B Site','',"Setups sur B",'8:44','13:00'],
+  ['qV3b3x0OY54','Ability2','trap','def','C Site','',"Setups sur C",'13:00','18:17'],
+  ['qV3b3x0OY54','Grenade','molly','atk','A Site','',"Lineups de nanoessaim sur A",'18:17','20:32'],
+  ['qV3b3x0OY54','Grenade','molly','atk','B Site','',"Lineups de nanoessaim sur B",'20:32','22:20'],
+  ['qV3b3x0OY54','Grenade','molly','atk','C Site','',"Lineups de nanoessaim sur C",'22:20','23:31'],
+  ['ED-_Ctu_T_A','Ability2','smoke','atk','A Stairs','',"One-way sur A Stairs",'0:10','0:33'],
+  ['ED-_Ctu_T_A','Ability2','smoke','atk','A Top','',"Smoke sur A Top",'0:33','0:51'],
+  ['ED-_Ctu_T_A','Ability2','smoke','atk','C Waterfall','',"Smoke C Waterfall / C Link",'1:06','1:12'],
+  ['ED-_Ctu_T_A','Ability2','smoke','atk','C Hall','',"Smoke C Hall (côté spawn défense)",'1:12','1:26'],
+  ['ED-_Ctu_T_A','Ability2','smoke','def','A Main','',"One-way sur A Main",'1:35','1:47'],
+  ['ED-_Ctu_T_A','Ability2','smoke','def','A Door','',"One-way sur A Door",'1:56','2:13'],
+  ['ED-_Ctu_T_A','Ability2','smoke','def','C Lobby','',"One-way sur C Lobby",'2:20','2:37'],
+  ['ED-_Ctu_T_A','Ability2','smoke','def','C Main','',"One-way sur C Main",'2:37','3:00'],
+  ['ED-_Ctu_T_A','Ability2','smoke','atk','C Hall','',"One-way post-plant sur C Hall",'3:07','3:27'],
+  ['ED-_Ctu_T_A','Ability2','smoke','atk','A Drop','',"One-way post-plant sur A Drop",'4:25','4:44'],
+
+  // ===== SUMMIT
+  ['ej8mSinpIs4','Ability2','recon','atk','A Site','',"Reco sur A Site",'0:18','0:38'],
+  ['ej8mSinpIs4','Ability2','recon','atk','A Garden','',"Reco sur A Garden",'1:14','1:39'],
+  ['ej8mSinpIs4','Ability2','recon','atk','B Site','',"Meilleure reco sur B",'2:18','2:39'],
+  ['ej8mSinpIs4','Ability2','recon','atk','B Site','',"Reco post-plant B",'2:58','3:14'],
+  ['ej8mSinpIs4','Ability2','recon','atk','Mid','A Lobby',"Meilleure reco Mid (milieu de round)",'3:49','4:09'],
+  ['ej8mSinpIs4','Ability2','recon','def','Mid','A Link',"Meilleure reco Mid depuis A Link",'4:29','4:48'],
+  ['ej8mSinpIs4','Ability2','recon','def','A Main','',"Reco sur A Main",'6:16','6:34'],
+  ['ej8mSinpIs4','Ability2','recon','def','A Site','',"Reco retake A",'6:53','7:09'],
+  ['ej8mSinpIs4','Ability2','recon','def','B Main','',"Reco B Main rapide",'7:48','8:03'],
+  ['ej8mSinpIs4','Ability2','recon','def','B Site','',"Reco retake B",'9:07','9:25'],
+  ['ej8mSinpIs4','Ability1','molly','atk','A Site','',"Flèches électriques post-plant A",'10:01','10:18'],
+  ['ej8mSinpIs4','Ability1','molly','atk','B Site','',"Flèches électriques post-plant B",'10:31','10:45'],
+  ['rGuaYFkE6PM','Ability1','molly','atk','A Site','A Main',"Meilleure molly A rapide (3 spots de plant)",'0:00','0:17'],
+  ['rGuaYFkE6PM','Ability1','molly','atk','A Site','A Lobby',"Incendiaire A default depuis A Lobby",'1:00','1:17'],
+  ['rGuaYFkE6PM','Ability1','molly','atk','A Site','Mid Top',"Incendiaire A default depuis Top Mid",'1:36','1:54'],
+  ['rGuaYFkE6PM','Ability1','molly','atk','B Site','B Lobby',"Plant principal B depuis B Lobby",'3:03','3:18'],
+  ['rGuaYFkE6PM','Ability1','molly','atk','B Site','Mid Tiles',"Plant principal B depuis Mid Tiles",'3:56','4:13'],
+  ['rGuaYFkE6PM','Ability1','molly','def','B Site','Spawn DEF',"Plant principal B depuis CT",'4:49','5:10'],
+  ['rGuaYFkE6PM','Ability1','molly','atk','B Site','B Main',"Incendiaire B default depuis B Main",'5:10','5:24'],
+  ['DoFq0TyLJrU','Ability2','smoke','atk','A Site','',"Mur A Site / A Main",'0:00','0:20'],
+  ['DoFq0TyLJrU','Ability2','smoke','atk','B Site','',"Mur B Site / B Main",'0:35','0:54'],
+  ['DoFq0TyLJrU','Ability1','smoke','def','A Main','',"Meilleure smoke sur A Main",'1:42','1:57'],
+  ['DoFq0TyLJrU','Ability1','smoke','def','B Main','',"Meilleure smoke sur B Main",'2:28','2:43'],
+  ['DoFq0TyLJrU','Ability2','smoke','def','Mid','',"Mur de contrôle du Mid",'3:30','3:48'],
+  ['DoFq0TyLJrU','Ability2','smoke','def','A Site','',"Meilleur mur sur A",'4:20','4:35'],
+  ['DoFq0TyLJrU','Ability2','smoke','def','B Site','',"Meilleur mur sur B",'5:02','5:17'],
+  ['DoFq0TyLJrU','Ultimate','smoke','atk','A Site','',"Ultime post-plant sur A",'6:51','7:12'],
+  ['DoFq0TyLJrU','Grenade','molly','atk','A Site','',"Meilleure morsure post-plant A (3 spots)",'7:43','8:04'],
+  ['DoFq0TyLJrU','Grenade','molly','atk','B Site','',"Morsure sur le plant principal B",'9:27','9:40'],
+  ['zwwwAiHOpu4','Ability2','recon','atk','A Main','',"Hantise sur A Main",'0:00','0:16'],
+  ['zwwwAiHOpu4','Ability2','recon','atk','A Site','',"Meilleure hantise sur A",'0:35','0:54'],
+  ['zwwwAiHOpu4','Ability2','recon','atk','A Garden','',"Hantise sur A Garden",'1:26','1:42'],
+  ['zwwwAiHOpu4','Ability2','recon','atk','B Site','',"Meilleure hantise sur B",'2:19','2:36'],
+  ['zwwwAiHOpu4','Ability2','recon','atk','B Site','',"Hantise post-plant B",'4:02','4:16'],
+  ['zwwwAiHOpu4','Ability2','recon','atk','Mid','Mid Tiles',"Meilleure hantise Mid depuis Tiles",'4:16','4:35'],
+  ['zwwwAiHOpu4','Ability2','recon','def','A Lobby','',"Info sur A Lobby",'5:09','5:24'],
+  ['zwwwAiHOpu4','Ability2','recon','def','A Main','',"Info A Main rapide",'5:44','5:59'],
+  ['zwwwAiHOpu4','Ability2','recon','def','A Site','',"Hantise de retake A",'6:28','6:44'],
+  ['zwwwAiHOpu4','Ability2','recon','def','B Main','',"Info sur B Main",'7:13','7:28'],
+  ['zwwwAiHOpu4','Ability2','recon','def','B Site','',"Hantise de retake B",'7:59','8:14'],
+  ['zwwwAiHOpu4','Ability2','recon','def','Mid','Mid Bottom',"Meilleure hantise Mid depuis Bottom Mid",'9:06','9:22'],
+  ['iDc90HVufj0','Grenade','molly','atk','A Site','A Main',"Mosh Pit post-plant A depuis A Main",'0:00','0:17'],
+  ['iDc90HVufj0','Grenade','molly','atk','A Site','A Lobby',"Mosh Pit post-plant A depuis A Lobby",'0:17','0:33'],
+  ['iDc90HVufj0','Grenade','molly','atk','B Site','B Main',"Mosh Pit post-plant B depuis B Main",'1:01','1:15'],
+  ['iDc90HVufj0','Grenade','molly','atk','B Site','B Main',"Mosh Pit post-plant B depuis la box de B Main",'1:49','2:04'],
+  ['Sa1JTXfaBFY','Ability2','trap','def','A Site','',"Setup boxes de A",'0:27','3:35'],
+  ['Sa1JTXfaBFY','Ability2','trap','def','A Link','',"Setup A Link",'3:35','6:00'],
+  ['Sa1JTXfaBFY','Ability2','trap','def','B Main','',"Setup B Main",'6:00','7:50'],
+  ['Sa1JTXfaBFY','Ability2','trap','def','B Site','',"Setup box de B",'7:50','8:35'],
+  ['Sa1JTXfaBFY','Grenade','molly','atk','A Site','',"Lineups de nanoessaim sur A",'9:36','11:50'],
+  ['Sa1JTXfaBFY','Grenade','molly','atk','B Site','',"Lineups de nanoessaim sur B",'11:50','14:24'],
+  ['y8XT-7jCBLA','Ability2','trap','def','A Site','',"Caméras pour A",'0:17','1:07'],
+  ['y8XT-7jCBLA','Grenade','trap','def','A Site','',"Fils pièges sur A",'1:07','3:19'],
+  ['y8XT-7jCBLA','Ability1','smoke','def','A Site','',"Cages one-way sur A",'3:19','4:28'],
+  ['y8XT-7jCBLA','Grenade','trap','def','Mid','',"Setups au Mid",'7:25','8:19'],
+  ['y8XT-7jCBLA','Ability2','trap','def','B Site','',"Caméras pour B",'8:19','9:43'],
+  ['y8XT-7jCBLA','Grenade','trap','def','B Site','',"Fils pièges sur B",'9:43','11:45'],
+  ['y8XT-7jCBLA','Grenade','trap','atk','Spawn ATK','',"Guide attaque et one-ways",'14:43','18:17'],
+
+  // ===== SUNSET
+  ['rfEYg_5YvoQ','Ability2','recon','atk','A Elbow','',"Reco rapide sur A Elbow",'0:07','0:26'],
+  ['rfEYg_5YvoQ','Ability2','recon','atk','A Main','',"Reco rapide sur A Main",'0:47','1:06'],
+  ['rfEYg_5YvoQ','Ability2','recon','atk','A Site','A Elbow',"Reco A Site depuis Elbow",'1:06','1:26'],
+  ['rfEYg_5YvoQ','Ability2','recon','atk','Mid','',"Meilleure reco Mid",'2:06','2:30'],
+  ['rfEYg_5YvoQ','Ability1','molly','atk','B Market','',"Flèche électrique qui casse les fils sur Market",'2:30','2:44'],
+  ['rfEYg_5YvoQ','Ability2','recon','atk','B Site','',"Reco B Site (cassée)",'2:44','3:11'],
+  ['rfEYg_5YvoQ','Ability2','recon','def','A Main','',"Info A Main en début de round",'4:46','5:08'],
+  ['rfEYg_5YvoQ','Ability2','recon','def','A Site','',"Reco retake A",'5:49','6:07'],
+  ['rfEYg_5YvoQ','Ability1','molly','def','A Site','',"Flèches électriques sur le default A",'6:07','6:21'],
+  ['rfEYg_5YvoQ','Ability2','recon','def','Mid','B Market',"Reco Mid depuis Market",'7:23','7:46'],
+  ['rfEYg_5YvoQ','Ability2','recon','def','B Main','',"Info B Main en début de round",'7:46','8:07'],
+  ['rfEYg_5YvoQ','Ability2','recon','def','B Site','',"Reco retake B",'8:07','8:30'],
+  ['ftRFbSVJg3s','Ability2','recon','atk','A Elbow','',"Hantise rapide sur A Elbow",'0:07','0:28'],
+  ['ftRFbSVJg3s','Ability2','recon','atk','A Site','',"Hantise sur A Site",'0:28','0:50'],
+  ['ftRFbSVJg3s','Ability2','recon','atk','Mid','',"God reveal au Mid",'1:32','1:53'],
+  ['ftRFbSVJg3s','Ability2','recon','def','A Main','',"Hantise sur A Main",'1:57','2:19'],
+  ['ftRFbSVJg3s','Ability2','recon','def','A Site','',"Hantise de retake A",'2:35','2:59'],
+  ['ftRFbSVJg3s','Ability2','recon','def','Mid','',"Info Mid en début de round",'3:43','4:06'],
+  ['ftRFbSVJg3s','Ability2','recon','def','B Site','',"Hantise pour tenir B",'4:49','5:15'],
+  ['ftRFbSVJg3s','Ability2','recon','def','B Site','B Market',"Hantise de retake B depuis Market",'5:35','5:57'],
+  ['_VRT37oV590','Ability1','molly','atk','A Site','A Elbow',"Incendiaire A default depuis A Elbow",'0:00','0:32'],
+  ['_VRT37oV590','Ability1','molly','atk','A Site','A Lobby',"Incendiaire A default depuis A Lobby",'0:32','1:02'],
+  ['_VRT37oV590','Ability1','molly','atk','A Site','A Link',"Incendiaire A default depuis A Link",'1:02','1:28'],
+  ['_VRT37oV590','Ability1','molly','atk','B Site','B Lobby',"Incendiaire B default depuis B Lobby",'2:37','3:07'],
+  ['_VRT37oV590','Ability1','molly','atk','B Site','B Market',"Incendiaire B default depuis Market",'3:07','3:31'],
+  ['_VRT37oV590','Ability1','molly','atk','B Site','Mid Top',"Incendiaire B backsite depuis Mid Top",'3:56',''],
+  ['V5212_RxPYQ','Grenade','molly','atk','B Site','',"Morsure B default",'0:10','0:40'],
+  ['V5212_RxPYQ','Grenade','molly','atk','A Site','',"Morsure A default",'0:40','1:06'],
+  ['V5212_RxPYQ','Grenade','molly','atk','A Site','',"Morsure A corner",'1:06','1:38'],
+  ['V5212_RxPYQ','Ability2','smoke','atk','A Site','',"Mur + orbe sur A",'2:16','3:01'],
+  ['V5212_RxPYQ','Ability2','smoke','atk','B Site','',"Mur + orbe sur B",'3:01','3:32'],
+  ['V5212_RxPYQ','Ability2','smoke','atk','Mid','',"Mur + orbe au Mid",'3:32','4:25'],
+  ['V5212_RxPYQ','Ability1','smoke','def','A Main','',"Orbe one-way sur A Main",'4:58','5:30'],
+  ['V5212_RxPYQ','Ability1','smoke','def','B Main','',"Orbe sur B Main",'5:56','6:25'],
+  ['V5212_RxPYQ','Ability2','smoke','def','Mid','B Market',"Mur Mid / A Main depuis Market",'6:52','7:21'],
+  ['shvDHsAXn9g','Ability2','trap','def','A Site','',"Setups sur A",'0:17','3:56'],
+  ['shvDHsAXn9g','Ability2','trap','def','B Market','',"Setups Mid / Market",'5:10','6:00'],
+  ['shvDHsAXn9g','Ability2','trap','def','B Site','',"Setups sur B",'6:00','8:17'],
+  ['shvDHsAXn9g','Grenade','molly','atk','A Site','',"Lineups de nanoessaim sur A",'8:17','9:12'],
+  ['shvDHsAXn9g','Grenade','molly','atk','B Site','',"Lineups de nanoessaim sur B",'9:55','10:25'],
+  ['7dIGnKjgRXY','Grenade','trap','atk','Spawn ATK','',"Fils anti-flanc en attaque",'0:22','0:40'],
+  ['7dIGnKjgRXY','Grenade','trap','atk','A Site','',"Attaquer et tenir A",'0:40','4:59'],
+  ['7dIGnKjgRXY','Grenade','trap','def','A Site','',"Défendre A",'9:17','14:55'],
+  ['7dIGnKjgRXY','Grenade','trap','def','Mid','',"Défendre le Mid",'14:55','16:34'],
+  ['7dIGnKjgRXY','Grenade','trap','def','B Site','',"Défendre B",'16:34',''],
+  ['zL9ZP3JjR5Q','Ability2','recon','atk','A Elbow','A Lobby',"Couteau depuis A Lobby vers Elbow et A",'0:19','0:42'],
+  ['zL9ZP3JjR5Q','Ability2','recon','atk','Mid','Mid Tiles',"Couteau depuis Tiles vers le Mid",'0:42','0:58'],
+  ['zL9ZP3JjR5Q','Ability2','recon','atk','B Market','B Lobby',"Couteau depuis B Lobby vers Market",'0:58','1:20'],
+  ['zL9ZP3JjR5Q','Grenade','molly','atk','A Site','A Main',"Fragment A default depuis A Main",'3:40','4:03'],
+  ['zL9ZP3JjR5Q','Grenade','molly','atk','B Site','B Main',"Fragment B default depuis B Main",'4:40','4:55'],
+  ['zL9ZP3JjR5Q','Ability2','recon','def','A Main','A Link',"Couteau depuis A Link vers A Main",'4:55','5:13'],
+  ['zL9ZP3JjR5Q','Ability2','recon','def','B Main','B Site',"Couteau depuis le fond de B vers B Main",'6:54','7:20'],
+  ['zL9ZP3JjR5Q','Grenade','molly','def','A Site','A Link',"Fragment A default depuis A Link",'9:02','9:22'],
+];
+
 /* ================================================================
    OUTILS
    ================================================================ */
@@ -939,14 +1416,19 @@ const $ = s => document.querySelector(s);
 const norm = s => String(s||'').toLowerCase().normalize('NFD').replace(/[̀-ͯ]/g,'').replace(/[^a-z0-9]/g,'');
 const fmt = (n,d=0) => n.toLocaleString('fr-FR',{minimumFractionDigits:d,maximumFractionDigits:d});
 const esc = s => String(s==null?'':s).replace(/[&<>"]/g,c=>({'&':'&amp;','<':'&lt;','>':'&gt;','"':'&quot;'}[c]));
+const sec = t => { if(!t) return null; const p=String(t).split(':').map(Number); return p.length===3?p[0]*3600+p[1]*60+p[2]:p[0]*60+p[1]; };
+const mmss = s => s==null?'':Math.floor(s/60)+':'+String(s%60).padStart(2,'0');
 function toast(msg){ const t=$('#toast'); t.textContent=msg; t.classList.add('on'); clearTimeout(t._h); t._h=setTimeout(()=>t.classList.remove('on'),1800); }
 const ROLE_TINT={Duelist:'#5a2430',Initiator:'#1f4a45',Controller:'#3b2c55',Sentinel:'#4a3f22'};
 function gradient(cols,role){ if(!cols||!cols.length) return `repeating-linear-gradient(-58deg,transparent 0 14px,rgba(236,232,225,.035) 14px 15px),linear-gradient(160deg,${ROLE_TINT[role]||'#2a3542'},#141c24 75%)`;
   const c=cols.map(h=>'#'+h.slice(0,6)); return `linear-gradient(160deg, ${c[0]}cc, ${c[1]||c[0]}99 45%, ${c[3]||c[2]||c[0]}66)`; }
 function initials(n){ return (n||'?').replace(/[^A-Za-z]/g,'').slice(0,2).toUpperCase(); }
 const kindVar = k => `--k:var(--k-${k})`;
+const store = { get(k,d){ try{ const v=localStorage.getItem(k); return v==null?d:v; }catch{ return d; } }, set(k,v){ try{ localStorage.setItem(k,v); }catch{} } };
 
 let AGENTS = [], byName = {}, MAPDATA = {}, TIERS = [];
+const KINDS = { smoke:{l:'Smokes',one:'Smoke'}, molly:{l:'Mollies',one:'Molly'}, trap:{l:'Pièges',one:'Piège / setup'}, recon:{l:'Info',one:'Info'} };
+const LINEUPS = L.map((r,i)=>{ const s=SRC[r[0]]; return {i, v:r[0], s:r[1], k:r[2], sd:r[3], w:r[4], from:r[5]||'', t:r[6], st:sec(r[7]), en:r[8]?sec(r[8]):null, m:s.map, a:s.a, ch:s.ch}; });
 
 /* ================================================================
    CHARGEMENT API OFFICIELLE
@@ -960,7 +1442,7 @@ function calloutLabel(sr, r){
 async function loadAll(){
   const [ag, mp, ti] = await Promise.allSettled([
     getJSON('/agents?isPlayableCharacter=true&language=fr-FR'),
-    getJSON('/maps'),                       // callouts en anglais, comme en jeu
+    getJSON('/maps'),
     getJSON('/competitivetiers?language=fr-FR')
   ]);
   if(ag.status==='fulfilled' && ag.value.length){
@@ -981,11 +1463,22 @@ async function loadAll(){
         return {sr:c.superRegionName||'', r:c.regionName||'', x, y, label:calloutLabel(c.superRegionName||'', c.regionName||'')};
       }).filter(c=>c.x>-0.02&&c.x<1.02&&c.y>-0.02&&c.y<1.02) : [];
       const key = norm(m.displayName);
-      if(MAPDATA[key] && MAPDATA[key].callouts.length >= callouts.length) return; // garde la meilleure entrée
+      if(MAPDATA[key] && MAPDATA[key].callouts.length >= callouts.length) return;
       MAPDATA[key] = {splash:m.splash, minimap:m.displayIcon, coords:m.coordinates, callouts};
     });
   }
   if(ti.status==='fulfilled' && ti.value.length){ TIERS = ti.value[ti.value.length-1].tiers || []; }
+}
+
+/* ================================================================
+   PLATEFORME (console par défaut)
+   ================================================================ */
+let PLAT = store.get('cl-plat','console');
+function platSeg(){ return `<div class="seg platseg" role="group" aria-label="Plateforme"><button data-plat="console" aria-pressed="${PLAT==='console'}">Console</button><button data-plat="pc" aria-pressed="${PLAT==='pc'}">PC</button></div>`; }
+function applyPlat(){
+  document.body.dataset.platform = PLAT;
+  document.querySelectorAll('[data-platslot]').forEach(e=>e.innerHTML = platSeg());
+  renderCrosshairs(); renderBuilder();
 }
 
 /* ================================================================
@@ -1002,7 +1495,7 @@ function renderHero(){
   if(s && s.splash) $('#heroBg').style.backgroundImage = `url("${s.splash}")`;
   $('#statAgents').textContent = AGENTS.length;
 }
-function renderStats(){ $('#statSetups').textContent = SETUPS.length; $('#statVideos').textContent = VIDEOS.length + FEATURED.length; }
+function renderStats(){ $('#statSetups').textContent = LINEUPS.length; $('#statVideos').textContent = Object.keys(SRC).length; }
 
 /* ================================================================
    AGENTS
@@ -1014,15 +1507,15 @@ function renderRoleFilters(){
   $('#roleFilters').innerHTML = roles.map(([k,l,ic])=>`<button class="chip" data-role="${k}" aria-pressed="${roleFilter===k}">${ic?`<img src="${ic}" alt="">`:''}${l}</button>`).join('');
 }
 function noteOf(a){ return AGENT_NOTES[norm(a.name)] || [2, ROLE_DEFAULT_TIP[a.role]||'']; }
-function setupsOf(key){ return SETUPS.map((s,i)=>({...s,i})).filter(s=>norm(s.a)===key); }
+const lineupsOf = key => LINEUPS.filter(l=>norm(l.a)===key);
 function renderAgents(){
   const list = AGENTS.filter(a=>roleFilter==='all'||a.role===roleFilter);
   $('#agentGrid').innerHTML = list.map(a=>{
-    const [d] = noteOf(a); const n = setupsOf(norm(a.name)).length;
+    const [d] = noteOf(a); const n = lineupsOf(norm(a.name)).length;
     return `<button class="ag" data-agent="${norm(a.name)}" aria-label="${esc(a.name)}, ${ROLE_FR[a.role]||''}">
       <div class="bgfx" style="background:${gradient(a.colors,a.role)}"></div>
       ${a.bust?`<img class="port" src="${a.bust}" alt="" loading="lazy">`:`<div class="mono-fallback">${initials(a.name)}</div>`}
-      ${n?`<span class="nset">${n} SETUP${n>1?'S':''}</span>`:''}
+      ${n?`<span class="nset">${n} LINEUPS</span>`:''}
       <div class="diff" title="Difficulté">${[1,2,3].map(i=>`<i class="${i<=d?'on':''}"></i>`).join('')}</div>
       <div class="meta"><div class="nm">${esc(a.name)}</div><div class="rl">${a.roleIcon?`<img src="${a.roleIcon}" alt="">`:''}${ROLE_FR[a.role]||a.roleFr||''}</div></div>
     </button>`;
@@ -1035,7 +1528,7 @@ function openAgent(key){
   const a = byName[key]; if(!a) return;
   const [d, tip] = noteOf(a); const g = AGENT_GUIDE[key];
   const abil = [...(a.abilities||[])].sort((x,y)=>SLOT_ORDER.indexOf(x.slot)-SLOT_ORDER.indexOf(y.slot));
-  const maps = bestMapsFor(a); const sets = setupsOf(key); const vids = VIDEOS.filter(v=>norm(v.agent)===key);
+  const maps = bestMapsFor(a); const mine = lineupsOf(key);
   $('#drawerIn').innerHTML = `
     <div class="dr-top">
       <div class="bgfx" style="background:${gradient(a.colors,a.role)}"></div>
@@ -1044,6 +1537,8 @@ function openAgent(key){
       <div class="dr-title"><div class="eyebrow" style="color:var(--bone)">${ROLE_FR[a.role]||a.roleFr||''} · Difficulté ${d}/3</div><h3 id="drName">${esc(a.name)}</h3></div>
     </div>
     <div class="dr-body">
+      <h4>Lineups &amp; setups de ${esc(a.name)} · ${mine.length}</h4>
+      <div id="lvDrawer" class="lv lv-drawer"></div>
       <h4>En une phrase</h4>
       <div class="tipbox">${tip}</div>
       ${g?`<h4>Plan de progression</h4><div class="plan">
@@ -1051,16 +1546,19 @@ function openAgent(key){
         <div class="def"><span>En défense</span><p>${g[1]}</p></div>
         <div class="err"><span>Erreur fréquente</span><p>${g[2]}</p></div>
         <div class="drill"><span>Exercice</span><p>${g[3]}</p></div></div>`:''}
-      ${sets.length?`<h4>Ses setups sur minimap · ${sets.length}</h4><div class="drsetups">${sets.map(s=>`
-        <button data-goto="${s.i}"><span class="mp">${s.m}</span><span class="tt">${esc(s.t)}</span><span class="sd" style="color:${s.sd==='atk'?'var(--red)':'var(--cyan)'}">${s.sd==='atk'?'ATK':'DÉF'} →</span></button>`).join('')}</div>`:''}
-      ${vids.length?`<h4>Vidéos de lineups</h4><div class="drvids">${vids.map(videoCard).join('')}</div>`:''}
       ${maps.length?`<h4>Maps où il est méta</h4><div class="bestmaps">${maps.map(m=>`<span>${m}</span>`).join('')}</div>`:''}
       ${abil.length?`<h4>Compétences</h4>${abil.map(x=>`
         <div class="abil"><div class="ic">${x.displayIcon?`<img src="${x.displayIcon}" alt="">`:''}<span class="key ${x.slot==='Ultimate'?'x':''}">${SLOT_KEY[x.slot]||''}</span></div>
         <div><b>${esc(x.displayName)}</b><p>${esc(x.description||'')}</p></div></div>`).join('')}`:''}
       ${a.desc?`<h4>Profil</h4><p style="color:var(--mute);margin:0">${esc(a.desc)}</p>`:''}
     </div>`;
+  const D = LV.drawer; D.agent = key; D.side='all'; D.kind='all'; D.active=null;
+  const cur = MAPS[LV.setups.map].name;
+  const withData = MAPS.map((m,i)=>i).filter(i=>mine.some(l=>l.m===MAPS[i].name));
+  D.map = mine.some(l=>l.m===cur) ? LV.setups.map : (withData[0] ?? LV.setups.map);
+  renderLV('drawer');
   $('#drawer').hidden = false; document.body.style.overflow='hidden';
+  $('#drawerIn').scrollTop = 0;
   $('#drClose').onclick = closeAgent; $('#drClose').focus();
 }
 function closeAgent(){ $('#drawer').hidden = true; document.body.style.overflow=''; }
@@ -1070,15 +1568,14 @@ function closeAgent(){ $('#drawer').hidden = true; document.body.style.overflow=
    ================================================================ */
 let mapIdx = 6;
 function agentThumb(name){ const a = byName[norm(name)]; return a && a.icon ? `<img src="${a.icon}" alt="${esc(name)}" loading="lazy">` : `<span class="ini">${initials(name)}</span>`; }
-function tabsHTML(sel, attr){
-  return MAPS.map((m,i)=>{ const fav = m.atk>50.5?'Attaque':m.atk<49.5?'Défense':'Équilibrée';
-    const n = SETUPS.filter(s=>s.m===m.name).length;
-    return `<button class="maptab" role="tab" ${attr}="${i}" aria-selected="${i===sel}">${m.name}<small>${attr==='data-smap'?n+' setups':fav}</small></button>`; }).join('');
+function renderMapTabs(){
+  $('#mapTabs').innerHTML = MAPS.map((m,i)=>{ const fav = m.atk>50.5?'Attaque':m.atk<49.5?'Défense':'Équilibrée';
+    return `<button class="maptab" role="tab" data-map="${i}" aria-selected="${i===mapIdx}">${m.name}<small>${fav}</small></button>`; }).join('');
 }
-function renderMapTabs(){ $('#mapTabs').innerHTML = tabsHTML(mapIdx,'data-map'); }
 function renderMap(){
   const m = MAPS[mapIdx]; const md = MAPDATA[norm(m.name)] || {};
   const def = +(100-m.atk).toFixed(1); const roles = ['Duelist','Initiator','Controller','Sentinel'];
+  const n = LINEUPS.filter(l=>l.m===m.name).length;
   $('#mapView').innerHTML = `
     <div class="mapshot">
       ${md.splash?`<img src="${md.splash}" alt="Vue de ${m.name}">`:''}
@@ -1095,130 +1592,213 @@ function renderMap(){
         <div class="sidebar"><div class="a" style="width:${m.atk}%"></div><div class="d" style="width:${def}%"></div></div>
         <div class="sidelbl"><span class="a">Attaque ${fmt(m.atk,1)} %</span><span class="d">Défense ${fmt(def,1)} %</span></div></div>
       <div class="box"><h4>À savoir</h4><ul class="maptips">${m.tips.map(t=>`<li>${t}</li>`).join('')}</ul></div>
-      <button class="golink cut" data-gomap="${mapIdx}">Setups &amp; lineups de ${m.name} <span>→</span></button>
+      <button class="golink cut" data-gomap="${mapIdx}">${n} lineups vidéo sur ${m.name} <span>→</span></button>
     </div>`;
 }
 
 /* ================================================================
-   SETUPS — minimap officielle + callouts + marqueurs
+   LINEUPS — vue réutilisable (section Setups + fiche agent)
    ================================================================ */
-let sMap = 1, sSide = 'all', sKind = 'all', sActive = null, showCallouts = true;
-function abilityOf(s){
-  const a = byName[norm(s.a)]; if(!a || !s.s) return null;
-  return (a.abilities||[]).find(x=>x.slot===s.s) || null;
+const LV = { setups:{map:1, agent:'all', side:'all', kind:'all', active:null}, drawer:{map:0, agent:null, side:'all', kind:'all', active:null} };
+const ALIAS = {
+  bind:{'b hookah':[['B','Window'],['B','Hookah']], 'a showers':[['A','Bath']], 'b fountain':[['B','Fountain'],['*','Fountain']], 'b elbow':[['B','Elbow'],['*','Elbow']], 'a link':[['A','Link'],['*','Link']]},
+};
+function cands(map, s){
+  if(!s) return [];
+  const raw = s.trim(); const low = raw.toLowerCase();
+  if(/^(spawn d[ée]f|ct)$/i.test(raw)) return [['Defender Side','Spawn']];
+  if(/^spawn atk$/i.test(raw)) return [['Attacker Side','Spawn']];
+  const al = (ALIAS[norm(map)]||{})[low]; if(al) return al;
+  let m = raw.match(/^(Top|Bottom)\s+Mid$/i); if(m) return [['Mid',m[1]],['Mid','']];
+  m = raw.match(/^(A|B|C|Mid)\s+(.+)$/i);
+  if(m){ const sr = m[1].length===3?'Mid':m[1].toUpperCase(); return [[sr,m[2]],['*',m[2]],[sr,'']]; }
+  if(/^(A|B|C|Mid)$/i.test(raw)) return [[raw.length===3?'Mid':raw.toUpperCase(),'']];
+  return [['*',raw]];
 }
-function locate(md, cands){
-  const cos = md.callouts || []; if(!cos.length) return null;
-  for(const [sr,r] of cands){ if(!r) continue; const c = cos.find(c=>norm(c.sr)===norm(sr) && norm(c.r)===norm(r)); if(c) return {x:c.x,y:c.y,exact:true}; }
-  for(const [sr,r] of cands){ if(!r) continue; const c = cos.find(c=>norm(c.sr)===norm(sr) && (norm(c.r).includes(norm(r))||norm(r).includes(norm(c.r)))); if(c) return {x:c.x,y:c.y,exact:true}; }
-  for(const [sr] of cands){ const g = cos.filter(c=>norm(c.sr)===norm(sr)); if(g.length) return {x:g.reduce((s,c)=>s+c.x,0)/g.length, y:g.reduce((s,c)=>s+c.y,0)/g.length, exact:false}; }
+function locate(md, list){
+  const cos = md.callouts || []; if(!cos.length || !list.length) return null;
+  const srOk = (c,sr) => sr==='*' || norm(c.sr)===norm(sr);
+  for(const [sr,r] of list){ if(!r) continue; const c = cos.find(c=>srOk(c,sr) && norm(c.r)===norm(r)); if(c) return {x:c.x,y:c.y,exact:true}; }
+  for(const [sr,r] of list){ if(!r) continue; const c = cos.find(c=>srOk(c,sr) && (norm(c.r).includes(norm(r))||norm(r).includes(norm(c.r)))); if(c) return {x:c.x,y:c.y,exact:true}; }
+  for(const [sr] of list){ if(sr==='*') continue; const g = cos.filter(c=>norm(c.sr)===norm(sr)); if(g.length) return {x:g.reduce((s,c)=>s+c.x,0)/g.length, y:g.reduce((s,c)=>s+c.y,0)/g.length, exact:false}; }
   return null;
 }
-function renderSKinds(){
-  $('#sKinds').innerHTML = [['all','Tout',null],...Object.entries(KINDS).map(([k,v])=>[k,v.l,k])].map(([k,l,kk])=>
-    `<button class="chip" data-kind="${k}" aria-pressed="${sKind===k}" ${kk?`style="${kindVar(kk)}"`:''}>${kk?'<i></i>':''}${l}</button>`).join('');
+function abilityOf(l){ const a = byName[norm(l.a)]; if(!a || !l.s) return null; return (a.abilities||[]).find(x=>x.slot===l.s) || null; }
+function lineupIcon(l, cls){
+  const ab = abilityOf(l), a = byName[norm(l.a)];
+  if(ab && ab.displayIcon) return `<img src="${ab.displayIcon}" alt="" class="${cls||''}">`;
+  if(a && a.icon) return `<img src="${a.icon}" alt="" class="${cls||''} round">`;
+  return `<span class="ini">${initials(l.a)}</span>`;
 }
-function currentSetups(){
-  const m = MAPS[sMap];
-  return SETUPS.map((s,i)=>({...s,i})).filter(s=>s.m===m.name && (sSide==='all'||s.sd===sSide) && (sKind==='all'||s.k===sKind));
+function descOf(l){
+  const f = l.from ? ` depuis ${l.from}` : '';
+  const T = {
+    'recon atk':`Lance-la${f} juste avant l'entrée : ton équipe sait combien de défenseurs tiennent ${l.w}.`,
+    'recon def':`De l'info sans prendre de duel : tu vois qui arrive sur ${l.w} et ton équipe tourne à temps.`,
+    'molly atk':`Après le plant, lancée${f} sans te montrer : elle force le défenseur à lâcher le désamorçage.`,
+    'molly def':`Pour empêcher le plant ou retarder l'attaque sur ${l.w}, lancée${f}.`,
+    'smoke atk':`Coupe la vision des défenseurs sur ${l.w} pendant l'exécution de ton équipe.`,
+    'smoke def':`Bloque la vision de l'attaque sur ${l.w} et fais-leur perdre du temps.`,
+    'trap def':`Verrouille ${l.w} : tes gadgets donnent l'info et ralentissent le rush.`,
+    'trap atk':`Couvre ton flanc ou le post-plant pendant que ton équipe joue le site.`,
+  };
+  return T[l.k+' '+l.sd] || '';
 }
-function renderSetups(){
-  $('#sMapTabs').innerHTML = tabsHTML(sMap,'data-smap');
-  document.querySelectorAll('#sSide button').forEach(b=>b.setAttribute('aria-pressed', b.dataset.side===sSide));
-  renderSKinds();
-  const m = MAPS[sMap]; const md = MAPDATA[norm(m.name)] || {};
-  const list = currentSetups();
-  if(sActive!==null && !list.some(s=>s.i===sActive)) sActive = null;
+function lvList(id){
+  const S = LV[id]; const m = MAPS[S.map].name;
+  return LINEUPS.filter(l=>l.m===m && (id==='drawer' ? norm(l.a)===S.agent : (S.agent==='all'||norm(l.a)===S.agent)) && (S.side==='all'||l.sd===S.side) && (S.kind==='all'||l.k===S.kind));
+}
+function renderLV(id){
+  const root = document.getElementById(id==='setups'?'lvSetups':'lvDrawer'); if(!root) return;
+  const S = LV[id]; const m = MAPS[S.map]; const md = MAPDATA[norm(m.name)] || {};
+  const pool = id==='drawer' ? LINEUPS.filter(l=>norm(l.a)===S.agent) : LINEUPS;
+  if(id==='drawer' && !pool.length){
+    const a = byName[S.agent]; const nm = a?a.name:S.agent;
+    root.innerHTML = `<div class="empty">Pas encore de lineups vidéo découpés pour ${esc(nm)}. Ses compétences se jouent surtout au placement : regarde son plan de progression ci-dessous.
+      <div class="act" style="justify-content:center;margin-top:12px">${MAPS.map(mm=>`<a class="sbtn" target="_blank" rel="noopener" href="https://www.youtube.com/results?search_query=${encodeURIComponent('valorant '+nm+' '+mm.name+' guide')}">${mm.name} ↗</a>`).join('')}</div></div>`;
+    return;
+  }
+  const list = lvList(id);
+  if(S.active!==null && !list.some(l=>l.i===S.active)) S.active = null;
 
-  // positions + écartement des marqueurs superposés
-  const pos = list.map(s=>locate(md, s.at));
+  // onglets de maps
+  const tabs = MAPS.map((mm,i)=>{ const n = pool.filter(l=>l.m===mm.name).length;
+    return `<button class="maptab" role="tab" data-lv="${id}" data-lvmap="${i}" aria-selected="${i===S.map}" ${!n?'disabled':''}>${mm.name}<small>${n} lineup${n>1?'s':''}</small></button>`; }).join('');
+
+  // choix de l'agent (section Setups)
+  let agentsRow = '';
+  if(id==='setups'){
+    const onMap = LINEUPS.filter(l=>l.m===m.name);
+    const names = [...new Set(onMap.map(l=>l.a))].sort((a,b)=>a.localeCompare(b));
+    agentsRow = `<div class="lvagents" role="group" aria-label="Choisir un agent">
+      <button class="lva" data-lv="setups" data-lvagent="all" aria-pressed="${S.agent==='all'}"><span class="av all">TOUS</span><b>Tous</b><small>${onMap.length}</small></button>
+      ${names.map(n=>{ const k=norm(n); const c=onMap.filter(l=>norm(l.a)===k).length;
+        return `<button class="lva" data-lv="setups" data-lvagent="${k}" aria-pressed="${S.agent===k}"><span class="av">${agentThumb(n)}</span><b>${esc(n)}</b><small>${c}</small></button>`; }).join('')}
+    </div>`;
+  }
+
+  const kinds = [['all','Tout',null],...Object.entries(KINDS).map(([k,v])=>[k,v.l,k])].map(([k,l,kk])=>{
+    const n = (kk? pool.filter(x=>x.m===m.name && x.k===kk && (id==='drawer'||S.agent==='all'||norm(x.a)===S.agent)).length : 1);
+    return `<button class="chip" data-lv="${id}" data-lvkind="${k}" aria-pressed="${S.kind===k}" ${kk?`style="${kindVar(kk)}"`:''} ${!n?'disabled':''}>${kk?'<i></i>':''}${l}</button>`; }).join('');
+
+  // positions + écartement
+  const pos = list.map(l=>locate(md, cands(m.name, l.w)));
   const groups = {};
-  pos.forEach((p,j)=>{ if(!p) return; const key = Math.round(p.x*40)+'_'+Math.round(p.y*40); (groups[key]=groups[key]||[]).push(j); });
-  Object.values(groups).forEach(g=>{ if(g.length<2) return; g.forEach((j,k)=>{ const ang = (k/g.length)*Math.PI*2 - Math.PI/2; pos[j] = {...pos[j], x:pos[j].x+Math.cos(ang)*0.032, y:pos[j].y+Math.sin(ang)*0.032}; }); });
+  pos.forEach((p,j)=>{ if(!p) return; const key = Math.round(p.x*30)+'_'+Math.round(p.y*30); (groups[key]=groups[key]||[]).push(j); });
+  Object.values(groups).forEach(g=>{ if(g.length<2) return; const r = Math.min(0.07, 0.022 + g.length*0.004);
+    g.forEach((j,k)=>{ const ang = (k/g.length)*Math.PI*2 - Math.PI/2; pos[j] = {...pos[j], x:pos[j].x+Math.cos(ang)*r, y:pos[j].y+Math.sin(ang)*r}; }); });
 
-  const hasBoard = md.minimap;
-  const markers = list.map((s,j)=>{ const p = pos[j]; if(!p) return '';
-    const ab = abilityOf(s); const a = byName[norm(s.a)];
-    const ic = ab && ab.displayIcon ? `<img src="${ab.displayIcon}" alt="">` : a && a.icon ? `<img src="${a.icon}" alt="" style="width:26px;height:26px;border-radius:50%">` : `<span class="fb">${initials(s.a)}</span>`;
-    return `<button class="mk ${s.sd} ${s.i===sActive?'on':''}" data-setup="${s.i}" style="left:${(p.x*100).toFixed(2)}%;top:${(p.y*100).toFixed(2)}%;${kindVar(s.k)}" aria-label="${j+1}. ${esc(s.a)} : ${esc(s.t)}"><span class="n">${j+1}</span>${ic}</button>`; }).join('');
+  const act = list.findIndex(l=>l.i===S.active);
+  let arrow = '';
+  if(act>=0){ const l = list[act]; const fp = l.from ? locate(md, cands(m.name, l.from)) : null; const tp = pos[act];
+    if(fp && fp.exact && tp){ arrow = `<svg class="arw" viewBox="0 0 100 100" preserveAspectRatio="none" aria-hidden="true"><defs><marker id="ah-${id}" viewBox="0 0 10 10" refX="8" refY="5" markerWidth="5" markerHeight="5" orient="auto-start-reverse"><path d="M0 0L10 5L0 10z" fill="var(--bone)"/></marker></defs>
+      <line x1="${(fp.x*100).toFixed(2)}" y1="${(fp.y*100).toFixed(2)}" x2="${(tp.x*100).toFixed(2)}" y2="${(tp.y*100).toFixed(2)}" stroke="var(--bone)" stroke-width=".5" stroke-dasharray="1.4 1" marker-end="url(#ah-${id})" vector-effect="non-scaling-stroke"/></svg>
+      <span class="fromdot" style="left:${(fp.x*100).toFixed(2)}%;top:${(fp.y*100).toFixed(2)}%"><i>${esc(l.from)}</i></span>`; }
+  }
+  const markers = list.map((l,j)=>{ const p = pos[j]; if(!p) return '';
+    return `<button class="mk ${l.sd} ${l.i===S.active?'on':''}" data-lv="${id}" data-lu="${l.i}" style="left:${(p.x*100).toFixed(2)}%;top:${(p.y*100).toFixed(2)}%;${kindVar(l.k)}" aria-label="${j+1}. ${esc(l.a)} : ${esc(l.t)}"><span class="n">${j+1}</span>${lineupIcon(l)}</button>`; }).join('');
+  const hasBoard = !!md.minimap;
+  const showCo = id==='setups' ? showCallouts : false;
 
-  $('#board').className = 'board' + (showCallouts?'':' nocall');
-  $('#board').innerHTML = `
-    <div class="hud"><b>${m.name}</b>${hasBoard&&md.callouts.length?`<button class="tg" id="tgCall" aria-pressed="${showCallouts}">Callouts</button>`:''}</div>
-    ${hasBoard?`<div class="mmwrap"><img src="${md.minimap}" alt="Minimap officielle de ${m.name}">
-      ${(md.callouts||[]).map(c=>`<span class="co" style="left:${(c.x*100).toFixed(2)}%;top:${(c.y*100).toFixed(2)}%">${esc(c.label)}</span>`).join('')}
-      ${markers}</div>`
-    :`<div class="board-off"><div><b>${m.name}</b><p>La minimap officielle et les callouts s'affichent ici dès que valorant-api.com répond.</p></div></div>`}
-    <div class="legend">${Object.entries(KINDS).map(([k,v])=>`<span style="${kindVar(k)}"><i></i>${v.one}</span>`).join('')}<span>— trait plein ATK · pointillé DÉF</span></div>`;
+  root.innerHTML = `
+    <div class="maptabs" role="tablist" aria-label="Map">${tabs}</div>
+    ${agentsRow}
+    <div class="stools">
+      <div class="seg" role="group" aria-label="Côté">${[['all','Tout'],['atk','Attaque'],['def','Défense']].map(([k,l])=>`<button data-lv="${id}" data-lvside="${k}" data-side="${k}" aria-pressed="${S.side===k}">${l}</button>`).join('')}</div>
+      <div class="filters">${kinds}</div>
+    </div>
+    <div class="setview${id==='drawer'?' one':''}">
+      <div class="board${showCo?'':' nocall'}">
+        <div class="hud"><b>${m.name}</b>${hasBoard&&id==='setups'&&md.callouts.length?`<button class="tg" data-tgcall aria-pressed="${showCallouts}">Callouts</button>`:''}</div>
+        ${hasBoard?`<div class="mmwrap"><img src="${md.minimap}" alt="Minimap officielle de ${m.name}">
+          ${(md.callouts||[]).map(c=>`<span class="co" style="left:${(c.x*100).toFixed(2)}%;top:${(c.y*100).toFixed(2)}%">${esc(c.label)}</span>`).join('')}
+          ${arrow}${markers}</div>`
+        :`<div class="board-off"><div><b>${m.name}</b><p>La minimap officielle et les callouts s'affichent ici dès que valorant-api.com répond.</p></div></div>`}
+        <div class="legend">${Object.entries(KINDS).map(([k,v])=>`<span style="${kindVar(k)}"><i></i>${v.one}</span>`).join('')}</div>
+      </div>
+      <div class="slist">${list.length ? list.map((l,j)=>lineupCard(l,j,id)).join('') : `<div class="empty">Aucun lineup pour ce filtre sur ${m.name}. Change de côté ou de type d'utilitaire.</div>`}</div>
+    </div>`;
+}
+function lineupCard(l, j, id){
+  const a = byName[norm(l.a)]; const ab = abilityOf(l);
+  const dur = l.en!=null ? Math.max(1,l.en-l.st) : null;
+  return `<article class="sc ${l.i===LV[id].active?'on':''}" data-lv="${id}" data-lu="${l.i}" id="lu-${id}-${l.i}" style="${kindVar(l.k)}">
+    <div class="ic"><span class="num">${String(j+1).padStart(2,'0')}</span>${lineupIcon(l)}${ab&&a&&a.icon?`<img class="ag2" src="${a.icon}" alt="">`:''}</div>
+    <div style="min-width:0">
+      <div class="tp"><span class="kd">${KINDS[l.k].one}</span><span class="sd ${l.sd}">${l.sd==='atk'?'Attaque':'Défense'}</span><span class="wh">→ ${esc(l.w)}</span>${l.from?`<span class="wh">depuis ${esc(l.from)}</span>`:''}</div>
+      <h4>${esc(l.a)} · ${esc(l.t)}${ab?`<small>${esc(ab.displayName)} (${SLOT_KEY[ab.slot]||''})</small>`:''}</h4>
+      <p>${esc(descOf(l))}</p>
+      <div class="act">
+        <button class="sbtn play" data-clip="${l.i}" data-lv="${id}">▶ Voir l'extrait${dur?` · ${dur>=60?Math.round(dur/60)+' min':dur+' s'}`:''}</button>
+        <a class="sbtn" href="https://www.youtube.com/watch?v=${l.v}&t=${l.st}s" target="_blank" rel="noopener">Vidéo complète ↗</a>
+        <span class="cred">${mmss(l.st)}${l.en!=null?' → '+mmss(l.en):''} · ${esc(l.ch)}</span>
+      </div>
+    </div></article>`;
+}
+let showCallouts = true;
+function activateLineup(id, i, scrollCard){
+  LV[id].active = (LV[id].active===i && !scrollCard) ? i : i;
+  renderLV(id);
+  if(scrollCard){ const c = document.getElementById(`lu-${id}-${i}`); if(c) c.scrollIntoView({block:'nearest',behavior:'smooth'}); }
+}
 
-  $('#sList').innerHTML = list.length ? list.map((s,j)=>{
-    const ab = abilityOf(s); const a = byName[norm(s.a)];
-    const icon = ab && ab.displayIcon ? `<img src="${ab.displayIcon}" alt="">` : a && a.icon ? `<img src="${a.icon}" alt="">` : `<span class="ini">${initials(s.a)}</span>`;
-    const q = encodeURIComponent(`valorant ${s.a} ${s.m} ${s.k==='trap'?'setup':'lineup'} ${s.w}`);
-    return `<article class="sc ${s.i===sActive?'on':''}" data-setup="${s.i}" id="sc${s.i}" style="${kindVar(s.k)}">
-      <div class="ic"><span class="num">${String(j+1).padStart(2,'0')}</span>${icon}${ab&&a&&a.icon?`<img class="ag2" src="${a.icon}" alt="">`:''}</div>
-      <div style="min-width:0">
-        <div class="tp"><span class="kd">${KINDS[s.k].one}</span><span class="sd ${s.sd}">${s.sd==='atk'?'Attaque':'Défense'}</span><span class="wh">${esc(s.w)}</span></div>
-        <h4>${esc(s.a)} · ${esc(s.t)}${ab?`<small>${esc(ab.displayName)} (${SLOT_KEY[ab.slot]||''})</small>`:''}</h4>
-        <p>${esc(s.d)}</p>
-        <div class="act">${s.v?`<button class="sbtn play" data-play="${s.v}">▶ Voir le lineup</button>`:''}<a class="sbtn" href="https://www.youtube.com/results?search_query=${q}" target="_blank" rel="noopener">${s.v?'Autres vidéos':'Chercher la vidéo'} ↗</a></div>
-      </div></article>`; }).join('')
-    : `<div class="empty">Aucun setup pour ce filtre sur ${m.name}. Essaie l'autre côté ou un autre type d'utilitaire.</div>`;
+/* ================================================================
+   LECTEUR — extraits découpés (début/fin) + vidéos complètes
+   ================================================================ */
+let CLIP = null; // {ids:[...], pos}
+function openPlayer({id, st, en, title, meta}){
+  $('#vmTitle').textContent = title;
+  $('#vmMeta').textContent = meta||'';
+  $('#vmYt').href = `https://www.youtube.com/watch?v=${id}${st?`&t=${st}s`:''}`;
+  const q = new URLSearchParams({autoplay:'1', rel:'0', modestbranding:'1', playsinline:'1'});
+  if(st) q.set('start', st); if(en) q.set('end', en);
+  $('#vmFrame').innerHTML = `<iframe src="https://www.youtube-nocookie.com/embed/${id}?${q}" title="${esc(title)}" allow="autoplay; encrypted-media; picture-in-picture; fullscreen" allowfullscreen referrerpolicy="strict-origin-when-cross-origin"></iframe>`;
+  $('#vmodal').hidden = false; document.body.style.overflow='hidden';
 }
-function activateSetup(i, scrollCard){
-  sActive = i;
-  document.querySelectorAll('.mk').forEach(e=>e.classList.toggle('on', +e.dataset.setup===i));
-  document.querySelectorAll('.sc').forEach(e=>e.classList.toggle('on', +e.dataset.setup===i));
-  if(scrollCard){ const c = document.getElementById('sc'+i); if(c) c.scrollIntoView({block:'nearest',behavior:'smooth'}); }
+function openClip(i, ctxIds){
+  const l = LINEUPS[i]; if(!l) return;
+  CLIP = {ids: ctxIds && ctxIds.length ? ctxIds : [i], pos: 0}; CLIP.pos = Math.max(0, CLIP.ids.indexOf(i));
+  playClip();
 }
-function gotoSetup(i){
-  const s = SETUPS[i]; sMap = MAPS.findIndex(m=>m.name===s.m); sSide='all'; sKind='all'; sActive=i;
-  closeAgent(); renderSetups();
-  document.getElementById('setups').scrollIntoView({behavior:'smooth'});
-  setTimeout(()=>activateSetup(i,true), 500);
+function playClip(){
+  const l = LINEUPS[CLIP.ids[CLIP.pos]];
+  openPlayer({id:l.v, st:l.st, en:l.en, title:`${l.a} · ${l.t}`, meta:`${l.m} · ${KINDS[l.k].one} · ${l.sd==='atk'?'Attaque':'Défense'} · extrait ${mmss(l.st)}${l.en!=null?' → '+mmss(l.en):''} · vidéo de ${l.ch}`});
+  $('#vmNav').hidden = CLIP.ids.length<2;
+  $('#vmPos').textContent = `${CLIP.pos+1} / ${CLIP.ids.length}`;
 }
+function stepClip(d){ if(!CLIP) return; CLIP.pos = (CLIP.pos + d + CLIP.ids.length) % CLIP.ids.length; playClip(); }
+function closeVideo(){ $('#vmFrame').innerHTML=''; $('#vmodal').hidden = true; CLIP=null; if($('#drawer').hidden) document.body.style.overflow=''; }
 
 /* ================================================================
    VIDÉOS
    ================================================================ */
 let vMap = 'all';
-function thumb(id, q){ return `https://i.ytimg.com/vi/${id}/${q||'mqdefault'}.jpg`; }
-function videoCard(v){
-  const md = MAPDATA[norm(v.map)]||{};
-  const bg = md.splash ? `url('${md.splash}') center/cover` : 'linear-gradient(160deg,#2a3542,#141c24)';
-  return `<button class="vc" data-play="${v.id}"><div class="th" style="--bgv:${bg}"><div class="fbk"><span>${esc(v.map)}</span></div>
-    <img class="t" src="${thumb(v.id)}" alt="" loading="lazy" onerror="this.remove()"><span class="pl"></span>
-    <span class="agb">${agentThumb(v.agent)}</span></div>
-    <div class="bd"><b>${esc(v.t)}</b><span>${esc(v.agent)} · ${esc(v.map)}</span></div></button>`;
+const thumb = (id,q) => `https://i.ytimg.com/vi/${id}/${q||'mqdefault'}.jpg`;
+function videoCard(id){
+  const v = SRC[id]; const n = LINEUPS.filter(l=>l.v===id).length;
+  return `<button class="vc" data-play="${id}"><div class="th"><div class="fbk"><span>${esc(v.map)}</span></div>
+    <img class="t" src="${thumb(id)}" alt="" loading="lazy" onerror="this.remove()"><span class="pl"></span>
+    <span class="agb">${agentThumb(v.a)}</span>${n?`<span class="vn">${n} extraits</span>`:''}</div>
+    <div class="bd"><b>${esc(v.a)} · ${esc(v.map)}</b><span>${esc(v.t)}</span><span class="ch">${esc(v.ch)}</span></div></button>`;
 }
 function renderVideos(){
   const [f,...rest] = FEATURED;
   $('#vFeat').innerHTML = `
-    <button class="vc big" data-play="${f.id}"><div class="th"><div class="fbk"><span>Champions</span></div>
+    <button class="vc big" data-play="${f.id}" data-feat="1"><div class="th"><div class="fbk"><span>Champions</span></div>
       <img class="t" src="${thumb(f.id,'hqdefault')}" alt="" loading="lazy" onerror="this.remove()"><span class="vtag">${esc(f.tag)}</span><span class="pl"></span></div>
       <div class="bd"><b>${esc(f.t)}</b><span>${esc(f.s)}</span></div></button>
-    <div class="side">${rest.map(v=>`<button class="vc" data-play="${v.id}"><div class="th"><div class="fbk"><span>Final</span></div>
+    <div class="side">${rest.map(v=>`<button class="vc" data-play="${v.id}" data-feat="1"><div class="th"><div class="fbk"><span>Final</span></div>
       <img class="t" src="${thumb(v.id)}" alt="" loading="lazy" onerror="this.remove()"><span class="pl"></span></div>
       <div class="bd"><b>${esc(v.t)}</b><span>${esc(v.s)}</span></div></button>`).join('')}</div>`;
+  const ids = Object.keys(SRC);
   $('#vMaps').innerHTML = [['all','Toutes les maps'],...MAPS.map(m=>[m.name,m.name])].map(([k,l])=>{
-    const n = k==='all'?VIDEOS.length:VIDEOS.filter(v=>v.map===k).length;
+    const n = k==='all'?ids.length:ids.filter(id=>SRC[id].map===k).length;
     return `<button class="chip" data-vmap="${k}" aria-pressed="${vMap===k}">${l} <span class="mono" style="font-size:11px;opacity:.6">${n}</span></button>`; }).join('');
-  $('#vGrid').innerHTML = VIDEOS.filter(v=>vMap==='all'||v.map===vMap).map(videoCard).join('');
+  $('#vGrid').innerHTML = ids.filter(id=>vMap==='all'||SRC[id].map===vMap).map(videoCard).join('');
 }
-function findVideo(id){ return VIDEOS.find(v=>v.id===id) || FEATURED.find(v=>v.id===id); }
-function openVideo(id){
-  const v = findVideo(id) || {t:'Vidéo'};
-  $('#vmTitle').textContent = v.agent ? `${v.t} · ${v.map}` : v.t;
-  $('#vmYt').href = `https://www.youtube.com/watch?v=${id}`;
-  $('#vmFrame').innerHTML = `<iframe src="https://www.youtube-nocookie.com/embed/${id}?autoplay=1&rel=0&modestbranding=1" title="${esc(v.t)}" allow="autoplay; encrypted-media; picture-in-picture; fullscreen" allowfullscreen referrerpolicy="strict-origin-when-cross-origin"></iframe>`;
-  $('#vmodal').hidden = false; document.body.style.overflow='hidden'; $('#vmClose').focus();
-}
-function closeVideo(){ $('#vmFrame').innerHTML=''; $('#vmodal').hidden = true; if($('#drawer').hidden) document.body.style.overflow=''; }
 
 /* ================================================================
-   CROSSHAIRS — lecture du code et rendu pixel par pixel
-   Valeurs par défaut du jeu : contour 1 px à 50 %, lignes intérieures 6/2/3 à 80 %,
-   lignes extérieures 2/2/10 à 35 %, point central désactivé.
+   CROSSHAIRS — rendu pixel par pixel + réglages console
    ================================================================ */
 const XCOL = ['#ffffff','#00ff00','#7fff00','#dfff00','#ffff00','#00ffff','#ff00ff','#ff0000'];
 const XCOL_FR = ['Blanc','Vert','Vert-jaune','Jaune-vert','Jaune','Cyan','Rose','Rouge','Personnalisée'];
@@ -1236,9 +1816,9 @@ function xParams(code){
   const P = parseCode(code).P; const g=(k,d)=>{ const v=parseFloat(P[k]); return isNaN(v)?d:v; };
   const ci = g('c',0); let col = XCOL[ci] || '#ffffff';
   if((ci===8 || g('b',0)===1) && P.u) col = '#'+String(P.u).slice(0,6);
-  const line = (i,T,L,O,A)=>{ const l=g(i+'l',L); return {b:g(i+'b',1)===1, t:g(i+'t',T), l, v:g(i+'g',0)===1?g(i+'v',l):l, o:g(i+'o',O), a:g(i+'a',A)}; };
-  return { ci, col, h:g('h',1)===1, t:g('t',1), o:g('o',0.5), d:g('d',0)===1, z:g('z',2), a:g('a',1),
-           L:[line('0',2,6,3,0.8), line('1',2,2,10,0.35)] };
+  const line = (i,T,Ln,O,A,M,F)=>{ const l=g(i+'l',Ln); return {b:g(i+'b',1)===1, t:g(i+'t',T), l, v:g(i+'g',0)===1?g(i+'v',l):l, o:g(i+'o',O), a:g(i+'a',A), m:g(i+'m',M)===1, f:g(i+'f',F)===1}; };
+  return { ci: (ci===8||g('b',0)===1)&&P.u ? 8 : ci, col, h:g('h',1)===1, t:g('t',1), o:g('o',0.5), d:g('d',0)===1, z:g('z',2), a:g('a',1),
+           ov:g('m',0)===1, L:[line('0',2,6,3,0.8,0,1), line('1',2,2,10,0.35,1,1)] };
 }
 function xGroups(X){
   const R=(x0,y0,x1,y1)=>[Math.round(x0),Math.round(y0),Math.round(x1),Math.round(y1)];
@@ -1254,7 +1834,6 @@ function rasterCrosshair(X){
   const cv=document.createElement('canvas'); cv.width=cv.height=XN; const c=cv.getContext('2d');
   const L=document.createElement('canvas'); L.width=L.height=XN; const l=L.getContext('2d');
   const groups=xGroups(X); const ot=Math.round(X.t);
-  // 1) contour : toutes les formes élargies, moins les formes elles-mêmes, en une seule couche
   if(X.h && ot>0 && X.o>0 && groups.length){
     l.fillStyle='#000';
     groups.forEach(g=>g.rs.forEach(([x0,y0,x1,y1])=>l.fillRect(x0-ot,y0-ot,x1-x0+2*ot,y1-y0+2*ot)));
@@ -1263,17 +1842,16 @@ function rasterCrosshair(X){
     l.globalCompositeOperation='source-over';
     c.globalAlpha=X.o; c.drawImage(L,0,0); c.globalAlpha=1;
   }
-  // 2) remplissage : chaque groupe (intérieur, extérieur, point) avec sa propre opacité
   groups.forEach(g=>{ l.clearRect(0,0,XN,XN); l.fillStyle=X.col; g.rs.forEach(([x0,y0,x1,y1])=>l.fillRect(x0,y0,x1-x0,y1-y0)); c.globalAlpha=g.a; c.drawImage(L,0,0); });
   c.globalAlpha=1;
   let ext=0; groups.forEach(g=>g.rs.forEach(r=>{ ext=Math.max(ext,...r.map(v=>Math.abs(v-XC))); }));
   return {cv, ext: ext + (X.h&&X.o>0?ot:0), empty:!groups.length};
 }
 const LOUPE_BG = {map:'#5d5a54', sky:'#a9c3d8', dark:'#1c2228', gray:'#4a525c'};
-function paintReal(canvas, R){
-  const dpr=Math.max(1,Math.round(window.devicePixelRatio||1));
-  canvas.width=XN*dpr; canvas.height=XN*dpr; canvas.style.width=canvas.style.height=XN+'px';
-  const c=canvas.getContext('2d'); c.imageSmoothingEnabled=false; c.clearRect(0,0,canvas.width,canvas.height); c.drawImage(R.cv,0,0,XN*dpr,XN*dpr);
+function paintReal(canvas, R, scale){
+  const s = scale||1; const dpr=Math.max(1,Math.round(window.devicePixelRatio||1));
+  canvas.width=XN*dpr*s; canvas.height=XN*dpr*s; canvas.style.width=canvas.style.height=(XN*s)+'px';
+  const c=canvas.getContext('2d'); c.imageSmoothingEnabled=false; c.clearRect(0,0,canvas.width,canvas.height); c.drawImage(R.cv,0,0,canvas.width,canvas.height);
 }
 function paintZoom(canvas, R, size){
   const dpr=Math.max(1,Math.round(window.devicePixelRatio||1));
@@ -1296,55 +1874,99 @@ function xBgCSS(){
   const md = MAPDATA[norm(MAPS[mapIdx].name)] || MAPDATA.sunset;
   return md && md.splash ? `url('${md.splash}')` : 'linear-gradient(180deg,#7fa6c4 0,#b7cad6 34%,#b59f80 34%,#9b8467 70%,#6f6150 70%)';
 }
+const dec = v => String(+(+v).toFixed(3)).replace('.',',');
+const ONOFF = v => v ? 'Activé' : 'Désactivé';
+// Réglages dans l'ordre du menu Viseur → Principal (console et PC), avec les valeurs par défaut du jeu
+function consoleRows(X){
+  const rows = [];
+  const add = (grp, label, val, def) => rows.push({grp, label, val, chg: def===undefined ? true : String(val)!==String(def)});
+  add('Général','Couleur du viseur', X.ci===8 ? `Personnalisée · ${X.col.toUpperCase()}` : XCOL_FR[X.ci], 'Blanc');
+  if(X.ov) add('Général','Remplacer le décalage de l\'erreur de tir', 'Activé', 'Désactivé');
+  add('Contours','Contours', ONOFF(X.h), ONOFF(true));
+  if(X.h){ add('Contours','Opacité des contours', dec(X.o), dec(0.5)); add('Contours','Épaisseur des contours', X.t, 1); }
+  add('Point central','Point central', ONOFF(X.d), ONOFF(false));
+  if(X.d){ add('Point central','Opacité du point central', dec(X.a), dec(1)); add('Point central','Épaisseur du point central', X.z, 2); }
+  [['Lignes intérieures',X.L[0],{t:2,l:6,o:3,a:0.8,m:false,f:true}],['Lignes extérieures',X.L[1],{t:2,l:2,o:10,a:0.35,m:true,f:true}]].forEach(([g,Ln,D])=>{
+    add(g,'Afficher', ONOFF(Ln.b), ONOFF(true));
+    if(!Ln.b) return;
+    add(g,'Opacité', dec(Ln.a), dec(D.a));
+    add(g,'Longueur', Ln.l, D.l);
+    if(Ln.v!==Ln.l) add(g,'Longueur verticale (séparée)', Ln.v);
+    add(g,'Épaisseur', Ln.t, D.t);
+    add(g,'Décalage', Ln.o, D.o);
+    add(g,'Erreur de mouvement', ONOFF(Ln.m), ONOFF(D.m));
+    add(g,'Erreur de tir', ONOFF(Ln.f), ONOFF(D.f));
+  });
+  return rows;
+}
+function rowsHTML(X){
+  let last=''; return `<ol class="cset">${consoleRows(X).map(r=>{ const head = r.grp!==last ? `<li class="grp">${r.grp}</li>` : ''; last=r.grp;
+    return head+`<li class="${r.chg?'chg':''}"><span>${r.label}</span><b>${r.val}</b></li>`; }).join('')}</ol>`;
+}
 function paramsHTML(X){
   const pct=v=>Math.round(v*100)+' %';
   const ln=L=>!L.b||L.t<=0||L.a<=0||(L.l<=0&&L.v<=0)?'<span class="off">Désactivées</span>':`long. ${L.l}${L.v!==L.l?'/'+L.v:''} · ép. ${L.t} · écart ${L.o} · ${pct(L.a)}`;
-  return `<dt>Couleur</dt><dd><span class="sw" style="background:${X.col}"></span>${XCOL_FR[X.ci]||'Blanc'}${X.ci===8||X.col!==XCOL[X.ci]?' · '+X.col.toUpperCase():''}</dd>
+  return `<dt>Couleur</dt><dd><span class="sw" style="background:${X.col}"></span>${XCOL_FR[X.ci]||'Blanc'}${X.ci===8?' · '+X.col.toUpperCase():''}</dd>
     <dt>Contour</dt><dd>${X.h&&X.o>0&&X.t>0?`${X.t} px · ${pct(X.o)}`:'<span class="off">Aucun</span>'}</dd>
     <dt>Point</dt><dd>${X.d?`${X.z} px · ${pct(X.a)}`:'<span class="off">Non</span>'}</dd>
-    <dt>Intérieur</dt><dd>${ln(X.L[0])}</dd>
-    <dt>Extérieur</dt><dd>${ln(X.L[1])}</dd>`;
+    <dt>Intérieur</dt><dd>${ln(X.L[0])}</dd><dt>Extérieur</dt><dd>${ln(X.L[1])}</dd>`;
 }
-function renderXBg(){
-  $('#xBg').innerHTML = [['map','Map'],['sky','Ciel clair'],['dark','Sombre'],['gray','Gris']].map(([k,l])=>`<button class="chip" data-xbg="${k}" aria-pressed="${xBg===k}">${l}</button>`).join('');
-}
+function renderXBg(){ $('#xBg').innerHTML = [['map','Map'],['sky','Ciel clair'],['dark','Sombre'],['gray','Gris']].map(([k,l])=>`<button class="chip" data-xbg="${k}" aria-pressed="${xBg===k}">${l}</button>`).join(''); }
 function renderCrosshairs(){
   renderXBg();
-  $('#xGrid').innerHTML = CROSSHAIRS.map((x,i)=>`
-    <article class="xh">
-      <div class="xprev" style="--xbg:${xBgCSS()}"><canvas class="real" id="xr${i}" aria-label="Crosshair de ${x.who} en taille réelle"></canvas><canvas class="loupe" id="xz${i}" aria-hidden="true"></canvas><div class="zl" id="xl${i}"></div><div class="rl">Taille réelle</div></div>
+  const con = PLAT==='console';
+  $('#xGrid').innerHTML = CROSSHAIRS.map((x,i)=>{ const X = xParams(x.code); return `
+    <article class="xh${x.console?' cons':''}">
+      <div class="xprev" style="--xbg:${xBgCSS()}"><canvas class="real" id="xr${i}" aria-label="Viseur ${esc(x.who)} en taille réelle"></canvas><canvas class="loupe" id="xz${i}" aria-hidden="true"></canvas><div class="zl" id="xl${i}"></div><div class="rl">Taille réelle</div>${x.console?'<span class="xtag">Lisible sur TV</span>':''}</div>
       <div class="bd">
-        <div class="who"><b>${x.who}</b><span>${x.note}</span></div>
-        <dl class="params">${paramsHTML(xParams(x.code))}</dl>
-        <code id="code${i}">${x.code}</code>
-        <button class="copy" data-copy="${i}">Copier le code</button>
+        <div class="who"><b>${esc(x.who)}</b><span>${esc(x.note)}</span></div>
+        ${con ? `<p class="cnote">Paramètres → Viseur → <b>Principal</b>. Change seulement les lignes en blanc, les grises sont déjà les réglages par défaut.</p>${rowsHTML(X)}`
+              : `<dl class="params">${paramsHTML(X)}</dl><code id="code${i}">${x.code}</code>`}
+        <div class="act">${con?'':`<button class="copy" data-copy="${i}">Copier le code</button>`}<button class="copy ghost" data-load="${i}">Modifier dans le constructeur</button></div>
       </div>
-    </article>`).join('');
+    </article>`; }).join('');
   CROSSHAIRS.forEach((x,i)=>{ const R=rasterCrosshair(xParams(x.code)); paintReal($('#xr'+i),R); const z=paintZoom($('#xz'+i),R,96); $('#xl'+i).textContent='Loupe ×'+z; });
-  renderTester();
 }
-function renderTester(){
-  const code = $('#xtCode').value.trim();
+async function copyText(txt, el, label){
+  try{ await navigator.clipboard.writeText(txt); toast(label+' copié'); return true; }
+  catch{ if(el){ const r=document.createRange(); r.selectNodeContents(el); const s=getSelection(); s.removeAllRanges(); s.addRange(r); } toast('Texte sélectionné : fais Ctrl+C'); return false; }
+}
+
+/* ---------- CONSTRUCTEUR DE VISEUR ---------- */
+let BX = xParams(CROSSHAIRS[0].code);
+function genCode(X){
+  const n = v => +(+v).toFixed(3);
+  const ln = (i,L) => `${i}b;${L.b?1:0};${i}t;${n(L.t)};${i}l;${n(L.l)};${i}o;${n(L.o)};${i}a;${n(L.a)};${i}m;${L.m?1:0};${i}f;${L.f?1:0}`;
+  const col = X.ci===8 ? `c;8;u;${X.col.slice(1).toUpperCase()}FF;b;1` : `c;${X.ci}`;
+  return `0;P;${col};h;${X.h?1:0};t;${n(X.t)};o;${n(X.o)};d;${X.d?1:0};z;${n(X.z)};a;${n(X.a)};${ln('0',X.L[0])};${ln('1',X.L[1])}`;
+}
+function rng(path, label, min, max, step, val){ return `<label class="rg"><span>${label}</span><input type="range" min="${min}" max="${max}" step="${step}" value="${val}" data-bx="${path}"><output>${String(val).replace('.',',')}</output></label>`; }
+function tgl(path, label, val){ return `<label class="tg2"><input type="checkbox" data-bx="${path}" ${val?'checked':''}><span>${label}</span></label>`; }
+function renderBuilderControls(){
+  const X = BX;
+  $('#bxCtl').innerHTML = `
+    <fieldset><legend>Couleur</legend><div class="sws">${XCOL.map((c,i)=>`<button class="swb" data-bxcol="${i}" style="background:${c}" aria-label="${XCOL_FR[i]}" aria-pressed="${X.ci===i}"></button>`).join('')}
+      <label class="swb cust" aria-label="Couleur personnalisée"><input type="color" value="${X.ci===8?X.col:'#ff99ff'}" data-bxhex></label></div></fieldset>
+    <fieldset><legend>${tgl('h','Contours',X.h)}</legend>${rng('o','Opacité',0,1,0.05,X.o)}${rng('t','Épaisseur',1,6,1,X.t)}</fieldset>
+    <fieldset><legend>${tgl('d','Point central',X.d)}</legend>${rng('a','Opacité',0,1,0.05,X.a)}${rng('z','Épaisseur',1,6,1,X.z)}</fieldset>
+    ${[0,1].map(i=>`<fieldset><legend>${tgl(i+'.b', i?'Lignes extérieures':'Lignes intérieures', X.L[i].b)}</legend>
+      ${rng(i+'.a','Opacité',0,1,0.05,X.L[i].a)}${rng(i+'.l','Longueur',0,20,1,X.L[i].l)}${rng(i+'.t','Épaisseur',0,10,1,X.L[i].t)}${rng(i+'.o','Décalage',0,20,1,X.L[i].o)}</fieldset>`).join('')}`;
+}
+function renderBuilder(){
   $('#xtPrev').style.setProperty('--xbg', xBgCSS());
-  const valid = /^\d+;/.test(code);
-  const X = xParams(code); const R = rasterCrosshair(X);
-  paintReal($('#xtReal'),R); const z = paintZoom($('#xtZoom'),R,150); $('#xtZl').textContent='Loupe ×'+z;
-  $('#xtParams').innerHTML = paramsHTML(X);
-  const msg = $('#xtMsg');
-  if(!code){ msg.className='msg'; msg.textContent='Colle un code exporté depuis Valorant (il commence par « 0; »).'; }
-  else if(!valid){ msg.className='msg bad'; msg.textContent='Ce code ne ressemble pas à un code de crosshair Valorant.'; }
-  else if(R.empty){ msg.className='msg'; msg.textContent='Code valide, mais toutes les lignes et le point sont désactivés.'; }
-  else { msg.className='msg'; msg.textContent='Aperçu du viseur principal (section P du code).'; }
+  const R = rasterCrosshair(BX);
+  paintReal($('#xtReal'),R,2); const z = paintZoom($('#xtZoom'),R,150); $('#xtZl').textContent='Loupe ×'+z;
+  $('#bxOut').innerHTML = PLAT==='console'
+    ? `<p class="cnote">À recopier dans <b>Paramètres → Viseur → Principal</b>. Lignes en blanc = à changer.</p>${rowsHTML(BX)}`
+    : `<dl class="params">${paramsHTML(BX)}</dl><code id="bxCode">${genCode(BX)}</code><div class="act"><button class="copy" data-copybx>Copier le code</button></div>`;
 }
-async function copyCode(i, btn){
-  const txt = CROSSHAIRS[i].code;
-  try{ await navigator.clipboard.writeText(txt); btn.classList.add('ok'); btn.textContent='Copié ✓'; toast('Code de '+CROSSHAIRS[i].who+' copié');
-    setTimeout(()=>{btn.classList.remove('ok');btn.textContent='Copier le code';},1600); }
-  catch{ const r=document.createRange(); r.selectNodeContents(document.getElementById('code'+i)); const s=getSelection(); s.removeAllRanges(); s.addRange(r); toast('Code sélectionné : fais Ctrl+C'); }
+function setBX(path, v){
+  if(/^\d\./.test(path)){ const [i,k]=path.split('.'); BX.L[+i][k] = v; if(k==='l') BX.L[+i].v = v; }
+  else BX[path] = v;
 }
 
 /* ================================================================
-   SENSI
+   SENSI PC + RATIO CONSOLE
    ================================================================ */
 function renderSens(){
   const dpi = parseFloat($('#dpi').value)||0, sens = parseFloat($('#sens').value)||0;
@@ -1359,6 +1981,11 @@ function renderPros(){
   const pos = v => Math.max(0,Math.min(100,(v-100)/700*100));
   $('#proZone').style.left = pos(lo)+'%'; $('#proZone').style.width = (pos(hi)-pos(lo))+'%';
   $('#proTable').innerHTML = PROS.map(([n,d,s])=>`<tr><td class="p">${n}</td><td>${d}</td><td>${fmt(s,3).replace(/0+$/,'').replace(/,$/,'')}</td><td class="e">${fmt(d*s,(d*s)%1?1:0)}</td></tr>`).join('');
+}
+function renderRatio(){
+  const b = parseFloat($('#cBase').value)||0;
+  const r = (lo,hi)=>`${fmt(b*lo,1)} à ${fmt(b*hi,1)}`;
+  $('#cAds').textContent = r(0.7,1.0); $('#cSnip').textContent = r(0.5,0.8);
 }
 
 /* ================================================================
@@ -1377,48 +2004,73 @@ function renderRanks(){
    ================================================================ */
 document.addEventListener('click', e=>{
   const t = e.target;
-  const pl = t.closest('[data-play]'); if(pl){ e.stopPropagation(); openVideo(pl.dataset.play); return; }
-  const go = t.closest('[data-goto]'); if(go){ gotoSetup(+go.dataset.goto); return; }
-  const gm = t.closest('[data-gomap]'); if(gm){ sMap=+gm.dataset.gomap; sActive=null; renderSetups(); document.getElementById('setups').scrollIntoView({behavior:'smooth'}); return; }
+  const pf = t.closest('[data-plat]'); if(pf){ PLAT = pf.dataset.plat; store.set('cl-plat', PLAT); applyPlat(); return; }
+  const cl = t.closest('[data-clip]'); if(cl){ const id = cl.dataset.lv; openClip(+cl.dataset.clip, id ? lvList(id).map(l=>l.i) : null); return; }
+  const pl = t.closest('[data-play]'); if(pl){ const id = pl.dataset.play; const v = SRC[id]; const f = FEATURED.find(x=>x.id===id);
+    CLIP=null; $('#vmNav').hidden = true;
+    openPlayer({id, title: v ? `${v.a} · ${v.map}` : f.t, meta: v ? `${v.t} · ${v.ch}` : f.s}); return; }
+  if(t.closest('#vmPrev')){ stepClip(-1); return; }
+  if(t.closest('#vmNext')){ stepClip(1); return; }
+  if(t.closest('#vmReplay')){ if(CLIP) playClip(); else { const f=$('#vmFrame iframe'); if(f) f.src=f.src; } return; }
+  const gm = t.closest('[data-gomap]'); if(gm){ LV.setups.map=+gm.dataset.gomap; LV.setups.agent='all'; LV.setups.active=null; renderLV('setups'); document.getElementById('setups').scrollIntoView({behavior:'smooth'}); return; }
+  const lvb = t.closest('[data-lv]');
+  if(lvb){ const id = lvb.dataset.lv, S = LV[id];
+    if(lvb.dataset.lvmap!==undefined){ S.map=+lvb.dataset.lvmap; S.active=null; if(id==='setups'){ const ag=S.agent; if(ag!=='all' && !LINEUPS.some(l=>l.m===MAPS[S.map].name && norm(l.a)===ag)) S.agent='all'; } renderLV(id); return; }
+    if(lvb.dataset.lvagent!==undefined){ S.agent=lvb.dataset.lvagent; S.active=null; renderLV(id); return; }
+    if(lvb.dataset.lvside!==undefined){ S.side=lvb.dataset.lvside; renderLV(id); return; }
+    if(lvb.dataset.lvkind!==undefined){ S.kind=lvb.dataset.lvkind; renderLV(id); return; }
+    if(lvb.dataset.lu!==undefined && !t.closest('a')){ activateLineup(id, +lvb.dataset.lu, lvb.classList.contains('mk')); return; }
+  }
+  if(t.closest('[data-tgcall]')){ showCallouts=!showCallouts; renderLV('setups'); return; }
   const ch = t.closest('[data-role]'); if(ch){ roleFilter = ch.dataset.role; renderRoleFilters(); renderAgents(); return; }
   const ag = t.closest('[data-agent]'); if(ag){ openAgent(ag.dataset.agent); return; }
-  const mt = t.closest('[data-map]'); if(mt){ mapIdx = +mt.dataset.map; renderMapTabs(); renderMap(); if(xBg==='map') renderCrosshairs(); return; }
-  const sm = t.closest('[data-smap]'); if(sm){ sMap = +sm.dataset.smap; sActive=null; renderSetups(); return; }
-  const sd = t.closest('[data-side]'); if(sd){ sSide = sd.dataset.side; renderSetups(); return; }
-  const kd = t.closest('[data-kind]'); if(kd){ sKind = kd.dataset.kind; renderSetups(); return; }
-  if(t.closest('#tgCall')){ showCallouts=!showCallouts; $('#board').classList.toggle('nocall',!showCallouts); $('#tgCall').setAttribute('aria-pressed',showCallouts); return; }
-  const st = t.closest('[data-setup]'); if(st && !t.closest('a')){ const i=+st.dataset.setup; activateSetup(i, st.classList.contains('mk')); return; }
+  const mt = t.closest('[data-map]'); if(mt){ mapIdx = +mt.dataset.map; renderMapTabs(); renderMap(); if(xBg==='map'){ renderCrosshairs(); renderBuilder(); } return; }
   const vm = t.closest('[data-vmap]'); if(vm){ vMap = vm.dataset.vmap; renderVideos(); return; }
-  const xb = t.closest('[data-xbg]'); if(xb){ xBg = xb.dataset.xbg; renderCrosshairs(); return; }
-  const cp = t.closest('[data-copy]'); if(cp){ copyCode(+cp.dataset.copy, cp); return; }
+  const xb = t.closest('[data-xbg]'); if(xb){ xBg = xb.dataset.xbg; renderCrosshairs(); renderBuilder(); return; }
+  const cp = t.closest('[data-copy]'); if(cp){ copyText(CROSSHAIRS[+cp.dataset.copy].code, document.getElementById('code'+cp.dataset.copy), 'Code'); return; }
+  if(t.closest('[data-copybx]')){ copyText(genCode(BX), $('#bxCode'), 'Code'); return; }
+  const ld = t.closest('[data-load]'); if(ld){ BX = xParams(CROSSHAIRS[+ld.dataset.load].code); renderBuilderControls(); renderBuilder(); $('#xTest').scrollIntoView({behavior:'smooth',block:'start'}); return; }
+  const bc = t.closest('[data-bxcol]'); if(bc){ BX.ci=+bc.dataset.bxcol; BX.col=XCOL[BX.ci]; renderBuilderControls(); renderBuilder(); return; }
   if(t.id==='drawer') closeAgent();
   if(t.id==='vmodal' || t.closest('#vmClose')) closeVideo();
 });
+document.addEventListener('input', e=>{
+  const t = e.target;
+  if(t.matches('[data-bxhex]')){ BX.ci=8; BX.col=t.value; renderBuilder(); document.querySelectorAll('[data-bxcol]').forEach(b=>b.setAttribute('aria-pressed','false')); return; }
+  if(t.matches('[data-bx]')){
+    const v = t.type==='checkbox' ? t.checked : parseFloat(t.value);
+    setBX(t.dataset.bx, v); if(t.type!=='checkbox'){ const o=t.nextElementSibling; if(o) o.textContent=String(v).replace('.',','); }
+    renderBuilder(); return; }
+  if(t.id==='bxImport'){ const c=t.value.trim(); if(/^\d+;/.test(c)){ BX = xParams(c); renderBuilderControls(); renderBuilder(); } return; }
+});
 document.addEventListener('keydown', e=>{
-  if(e.key==='Escape'){ if(!$('#vmodal').hidden) closeVideo(); else if(!$('#drawer').hidden) closeAgent(); }
+  if(!$('#vmodal').hidden){ if(e.key==='Escape') closeVideo(); if(e.key==='ArrowRight') stepClip(1); if(e.key==='ArrowLeft') stepClip(-1); return; }
+  if(e.key==='Escape' && !$('#drawer').hidden) closeAgent();
   const a = document.activeElement;
-  if((e.key==='ArrowRight'||e.key==='ArrowLeft') && a && a.classList.contains('maptab')){
+  if((e.key==='ArrowRight'||e.key==='ArrowLeft') && a && a.classList.contains('maptab') && a.dataset.map!==undefined){
     const dir = e.key==='ArrowRight'?1:-1;
-    if(a.dataset.smap!==undefined){ sMap=(sMap+dir+MAPS.length)%MAPS.length; sActive=null; renderSetups(); const n=document.querySelector(`[data-smap="${sMap}"]`); n.focus(); n.scrollIntoView({block:'nearest',inline:'nearest'}); }
-    else { mapIdx=(mapIdx+dir+MAPS.length)%MAPS.length; renderMapTabs(); renderMap(); const n=document.querySelector(`[data-map="${mapIdx}"]`); n.focus(); n.scrollIntoView({block:'nearest',inline:'nearest'}); }
+    mapIdx=(mapIdx+dir+MAPS.length)%MAPS.length; renderMapTabs(); renderMap(); const n=document.querySelector(`[data-map="${mapIdx}"]`); n.focus(); n.scrollIntoView({block:'nearest',inline:'nearest'});
   }
 });
 ['dpi','sens','cssens'].forEach(id=>$('#'+id).addEventListener('input', renderSens));
-$('#xtCode').addEventListener('input', renderTester);
+$('#cBase').addEventListener('input', renderRatio);
 const secs = [...document.querySelectorAll('main section')];
 const links = [...document.querySelectorAll('.nav ul a')];
-const io = new IntersectionObserver(es=>{ es.forEach(en=>{ if(en.isIntersecting){ links.forEach(l=>{ const on = l.getAttribute('href')==='#'+en.target.id; l.classList.toggle('on', on); if(on) l.scrollIntoView({block:'nearest',inline:'nearest'}); }); } }); },{rootMargin:'-45% 0px -50% 0px'});
+const io = new IntersectionObserver(es=>{ es.forEach(en=>{ if(en.isIntersecting){ links.forEach(l=>{ const on = l.getAttribute('href')==='#'+en.target.id; l.classList.toggle('on', on); if(on && l.parentElement.parentElement.scrollWidth>l.parentElement.parentElement.clientWidth) l.parentElement.parentElement.scrollTo({left:l.offsetLeft-40,behavior:'smooth'}); }); } }); },{rootMargin:'-45% 0px -50% 0px'});
 secs.forEach(s=>io.observe(s));
-let rz; window.addEventListener('resize', ()=>{ clearTimeout(rz); rz=setTimeout(renderCrosshairs,150); });
+let rz; window.addEventListener('resize', ()=>{ clearTimeout(rz); rz=setTimeout(()=>{ renderCrosshairs(); renderBuilder(); },150); });
 
 /* ================================================================
-   DÉMARRAGE — la page s'affiche tout de suite, les images arrivent ensuite
+   DÉMARRAGE
    ================================================================ */
 AGENTS = FALLBACK_AGENTS.map(([name,role])=>({name,role,roleFr:ROLE_FR[role],abilities:[]}));
 AGENTS.forEach(a=>byName[norm(a.name)]=a);
-$('#xtCode').value = CROSSHAIRS[0].code;
-renderStats(); renderRoleFilters(); renderAgents(); renderMapTabs(); renderMap(); renderSetups(); renderVideos(); renderCrosshairs(); renderSens(); renderPros();
-loadAll().then(()=>{ renderHero(); renderRoleFilters(); renderAgents(); renderMap(); renderSetups(); renderVideos(); renderCrosshairs(); renderRanks(); }).catch(()=>{});
+document.body.dataset.platform = PLAT;
+document.querySelectorAll('[data-platslot]').forEach(e=>e.innerHTML = platSeg());
+renderStats(); renderRoleFilters(); renderAgents(); renderMapTabs(); renderMap(); renderLV('setups'); renderVideos();
+renderCrosshairs(); renderBuilderControls(); renderBuilder(); renderSens(); renderPros(); renderRatio();
+loadAll().then(()=>{ renderHero(); renderRoleFilters(); renderAgents(); renderMap(); renderLV('setups'); renderVideos(); renderCrosshairs(); renderBuilder(); renderRanks(); }).catch(()=>{});
+
 </script>
 </body>
 </html>
