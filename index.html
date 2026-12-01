@@ -1,0 +1,869 @@
+<!doctype html>
+<html lang="fr">
+<head>
+<meta charset="utf-8">
+<meta name="viewport" content="width=device-width, initial-scale=1, viewport-fit=cover">
+<title>Clutch Lab</title>
+<meta name="description" content="Guide Valorant en français : agents, maps du pool actuel, codes de crosshair des pros, sensibilité, économie et conseils pour monter en rang.">
+<link rel="preconnect" href="https://fonts.googleapis.com">
+<link rel="preconnect" href="https://fonts.gstatic.com" crossorigin>
+<link href="https://fonts.googleapis.com/css2?family=Barlow+Condensed:ital,wght@0,500;0,600;0,700;0,800;1,700&family=Barlow:wght@400;500;600&family=JetBrains+Mono:wght@500;600&display=swap" rel="stylesheet">
+<style>
+/* Layout : site éditorial "salle de briefing" — bandes pleine largeur, angles coupés façon HUD,
+   données en monospace, rouge réservé à l'attaque / l'action, cyan à la défense. */
+:root{
+  --ink:#0d1319;      /* fond */
+  --panel:#141c24;    /* surfaces */
+  --panel2:#1b2530;   /* surfaces relevées */
+  --line:#283441;     /* filets */
+  --bone:#ece8e1;     /* texte principal */
+  --mute:#8d99a6;     /* texte secondaire */
+  --red:#ff4655;      /* attaque / action */
+  --cyan:#45d6c5;     /* défense */
+  --gold:#e8c26b;     /* ulti / mise en avant rare */
+  --f-display:"Barlow Condensed","Arial Narrow",Arial,sans-serif;
+  --f-body:"Barlow",system-ui,-apple-system,"Segoe UI",sans-serif;
+  --f-mono:"JetBrains Mono",ui-monospace,SFMono-Regular,Menlo,monospace;
+  --cut:14px;
+  color-scheme:dark;
+}
+*{box-sizing:border-box}
+html{scroll-behavior:smooth}
+@media (prefers-reduced-motion:reduce){html{scroll-behavior:auto}*{animation:none!important;transition:none!important}}
+body{margin:0;background:var(--ink);color:var(--bone);font:16px/1.55 var(--f-body);-webkit-font-smoothing:antialiased}
+img{max-width:100%;display:block}
+a{color:inherit}
+button{font:inherit;color:inherit}
+:focus-visible{outline:2px solid var(--red);outline-offset:2px}
+.wrap{max-width:1180px;margin:0 auto;padding-left:max(20px,env(safe-area-inset-left,0px));padding-right:max(20px,env(safe-area-inset-right,0px))}
+.eyebrow{font:600 12px/1 var(--f-mono);letter-spacing:.16em;text-transform:uppercase;color:var(--red)}
+.h2{font:800 clamp(38px,6vw,64px)/.92 var(--f-display);text-transform:uppercase;letter-spacing:.005em;margin:10px 0 0;text-wrap:balance}
+.lead{color:var(--mute);max-width:60ch;margin:14px 0 0}
+.cut{clip-path:polygon(0 0,calc(100% - var(--cut)) 0,100% var(--cut),100% 100%,var(--cut) 100%,0 calc(100% - var(--cut)))}
+.mono{font-family:var(--f-mono)}
+.tab{font-variant-numeric:tabular-nums}
+
+/* ---------- NAV ---------- */
+body::before{content:"";position:fixed;inset:0 0 auto;height:env(safe-area-inset-top,0px);z-index:60;background:var(--ink)}
+.nav{position:sticky;top:env(safe-area-inset-top,0px);z-index:50;background:rgba(13,19,25,.86);backdrop-filter:blur(14px);-webkit-backdrop-filter:blur(14px);border-bottom:1px solid var(--line)}
+.nav .wrap{display:flex;align-items:center;gap:28px;height:62px}
+.logo{display:flex;align-items:center;gap:10px;text-decoration:none;font:800 24px/1 var(--f-display);letter-spacing:.04em;text-transform:uppercase}
+.logo svg{flex:none}
+.logo b{color:var(--red);font-weight:800}
+.nav ul{display:flex;gap:4px;list-style:none;margin:0 0 0 auto;padding:0}
+.nav ul a{display:block;padding:8px 12px;text-decoration:none;font:600 15px/1 var(--f-display);letter-spacing:.08em;text-transform:uppercase;color:var(--mute);transition:color .15s}
+.nav ul a:hover,.nav ul a.on{color:var(--bone)}
+.nav ul a.on{box-shadow:inset 0 -2px 0 var(--red)}
+.patch{font:600 11px/1 var(--f-mono);letter-spacing:.1em;color:var(--mute);border:1px solid var(--line);padding:7px 9px;white-space:nowrap}
+.patch i{font-style:normal;color:var(--cyan)}
+@media (max-width:900px){.nav ul{display:none}.patch{margin-left:auto}}
+
+/* ---------- HERO ---------- */
+.hero{position:relative;overflow:hidden;border-bottom:1px solid var(--line);background:var(--panel)}
+.hero-bg{position:absolute;inset:0;background-size:cover;background-position:center;opacity:.28;filter:saturate(.8)}
+.hero::after{content:"";position:absolute;inset:0;background:linear-gradient(90deg,var(--ink) 18%,rgba(13,19,25,.72) 52%,rgba(13,19,25,.15) 100%),linear-gradient(0deg,var(--ink),transparent 45%)}
+.hero .wrap{position:relative;z-index:2;display:grid;grid-template-columns:minmax(0,1.1fr) minmax(0,.9fr);align-items:end;gap:24px;min-height:560px;padding-block:72px 0}
+.hero h1{font:800 clamp(56px,9.5vw,118px)/.84 var(--f-display);text-transform:uppercase;margin:16px 0 0;letter-spacing:-.005em}
+.hero h1 em{font-style:italic;color:var(--red)}
+.hero p{max-width:52ch;color:#c5cbd1;margin:22px 0 0;font-size:17px}
+.hero-ctas{display:flex;flex-wrap:wrap;gap:12px;margin:30px 0 56px}
+.btn{display:inline-flex;align-items:center;gap:10px;padding:14px 22px;font:700 16px/1 var(--f-display);letter-spacing:.1em;text-transform:uppercase;text-decoration:none;border:0;cursor:pointer;transition:transform .15s,background .15s}
+.btn-red{background:var(--red);color:#fff}
+.btn-red:hover{background:#ff5f6c;transform:translateY(-1px)}
+.btn-ghost{background:transparent;color:var(--bone);box-shadow:inset 0 0 0 1px var(--line)}
+.btn-ghost:hover{box-shadow:inset 0 0 0 1px var(--mute)}
+.hero-agent{position:relative;align-self:end;justify-self:end;width:100%;max-width:520px;aspect-ratio:1/1.05}
+.hero-agent img{position:absolute;bottom:0;right:-6%;width:118%;max-width:none;filter:drop-shadow(0 30px 40px rgba(0,0,0,.6));animation:rise .9s cubic-bezier(.2,.7,.2,1) both}
+@keyframes rise{from{transform:translateY(30px)}to{transform:none}}
+.hero-ph{position:absolute;inset:6% 0 0 8%;overflow:hidden;background:repeating-linear-gradient(-58deg,transparent 0 18px,rgba(255,70,85,.08) 18px 20px),linear-gradient(160deg,#2b2140,#141c24 70%);clip-path:polygon(0 0,calc(100% - 28px) 0,100% 28px,100% 100%,28px 100%,0 calc(100% - 28px))}
+.hero-ph span{position:absolute;right:-4%;bottom:-6%;font:800 clamp(120px,17vw,220px)/.8 var(--f-display);text-transform:uppercase;color:transparent;-webkit-text-stroke:1.5px rgba(236,232,225,.22)}
+.hero-ph i{position:absolute;left:10%;top:14%;width:44%;height:3px;background:var(--red)}
+.hero-tag{position:absolute;left:0;bottom:34%;z-index:3;background:var(--ink);border:1px solid var(--line);padding:12px 14px;min-width:170px}
+.hero-tag .k{font:600 10px/1 var(--f-mono);letter-spacing:.14em;color:var(--mute);text-transform:uppercase}
+.hero-tag .v{font:800 26px/1.05 var(--f-display);text-transform:uppercase;margin-top:6px}
+.hero-tag .s{font:500 12px/1.3 var(--f-mono);color:var(--cyan);margin-top:4px}
+.statbar{position:relative;z-index:2;display:grid;grid-template-columns:repeat(4,1fr);border-top:1px solid var(--line);background:rgba(13,19,25,.9)}
+.statbar div{padding:18px 20px;border-right:1px solid var(--line)}
+.statbar div:last-child{border-right:0}
+.statbar b{display:block;font:800 34px/1 var(--f-display);font-variant-numeric:tabular-nums}
+.statbar span{font:600 11px/1.3 var(--f-mono);letter-spacing:.12em;color:var(--mute);text-transform:uppercase}
+@media (max-width:860px){.hero .wrap{grid-template-columns:1fr;min-height:0;padding-block:48px 0}.hero-agent{justify-self:center;max-width:380px;margin-top:-10px}.hero-tag{bottom:20%}.statbar{grid-template-columns:repeat(2,1fr)}.statbar div:nth-child(2){border-right:0}.statbar div:nth-child(-n+2){border-bottom:1px solid var(--line)}}
+
+/* ---------- SECTIONS ---------- */
+section{padding-block:96px;border-bottom:1px solid var(--line);scroll-margin-top:62px}
+.sec-head{display:flex;justify-content:space-between;align-items:end;gap:24px;flex-wrap:wrap;margin-bottom:40px}
+.sec-head>div{min-width:0}
+
+/* ---------- AGENTS ---------- */
+.filters{display:flex;flex-wrap:wrap;gap:6px}
+.chip{display:inline-flex;align-items:center;gap:8px;padding:9px 14px;background:var(--panel);border:1px solid var(--line);font:600 14px/1 var(--f-display);letter-spacing:.1em;text-transform:uppercase;color:var(--mute);cursor:pointer;transition:all .15s}
+.chip img{width:16px;height:16px;opacity:.75}
+.chip:hover{color:var(--bone)}
+.chip[aria-pressed="true"]{background:var(--bone);color:var(--ink);border-color:var(--bone)}
+.chip[aria-pressed="true"] img{filter:invert(1);opacity:1}
+.agents{display:grid;grid-template-columns:repeat(auto-fill,minmax(160px,1fr));gap:12px}
+.ag{position:relative;aspect-ratio:3/4;overflow:hidden;cursor:pointer;border:0;padding:0;text-align:left;background:var(--panel2);transition:transform .2s}
+.ag:hover{transform:translateY(-3px)}
+.ag .bgfx{position:absolute;inset:0;opacity:.85;transition:opacity .2s}
+.ag img.port{position:absolute;bottom:0;left:50%;transform:translateX(-50%) scale(1.02);width:140%;max-width:none;transition:transform .35s cubic-bezier(.2,.7,.2,1)}
+.ag:hover img.port{transform:translateX(-50%) scale(1.08)}
+.ag .meta{position:absolute;inset:auto 0 0 0;padding:28px 12px 12px;background:linear-gradient(0deg,rgba(13,19,25,.96),transparent)}
+.ag .nm{font:800 24px/1 var(--f-display);text-transform:uppercase}
+.ag .rl{display:flex;align-items:center;gap:6px;font:600 11px/1 var(--f-mono);letter-spacing:.1em;color:#cfd5da;text-transform:uppercase;margin-top:6px}
+.ag .rl img{width:13px;height:13px}
+.ag .mono-fallback{position:absolute;inset:0;display:grid;place-items:center;font:800 60px/1 var(--f-display);color:rgba(236,232,225,.18)}
+.diff{position:absolute;top:10px;right:10px;display:flex;gap:3px}
+.diff i{width:6px;height:14px;background:rgba(236,232,225,.25);transform:skewX(-14deg)}
+.diff i.on{background:var(--bone)}
+
+/* ---------- DRAWER AGENT ---------- */
+.drawer{position:fixed;inset:0;z-index:80;display:flex;justify-content:flex-end;background:rgba(5,8,11,.65);backdrop-filter:blur(4px)}
+.drawer[hidden]{display:none!important}
+.drawer-in{width:min(560px,100%);height:100%;overflow-y:auto;background:var(--ink);border-left:1px solid var(--line);animation:slide .3s cubic-bezier(.2,.7,.2,1)}
+@keyframes slide{from{transform:translateX(40px);opacity:.4}to{transform:none;opacity:1}}
+.dr-top{position:relative;height:360px;overflow:hidden}
+.dr-top .bgfx{position:absolute;inset:0}
+.dr-top img{position:absolute;bottom:-20px;right:-30px;height:420px;width:auto;max-width:none}
+.dr-top::after{content:"";position:absolute;inset:0;background:linear-gradient(0deg,var(--ink) 4%,transparent 55%)}
+.dr-close{position:absolute;top:calc(14px + env(safe-area-inset-top,0px));right:calc(14px + env(safe-area-inset-right,0px));z-index:3;width:40px;height:40px;background:rgba(13,19,25,.8);border:1px solid var(--line);cursor:pointer;font-size:18px}
+.dr-title{position:absolute;left:24px;bottom:18px;z-index:2}
+.dr-title h3{margin:6px 0 0;font:800 64px/.9 var(--f-display);text-transform:uppercase}
+.dr-body{padding:8px 24px calc(40px + env(safe-area-inset-bottom,0px))}
+.dr-body h4{font:700 15px/1 var(--f-display);letter-spacing:.14em;text-transform:uppercase;color:var(--mute);margin:30px 0 12px}
+.tipbox{border-left:2px solid var(--red);padding:12px 16px;background:var(--panel);color:#d8dce0}
+.abil{display:grid;grid-template-columns:44px 1fr;gap:12px;padding:12px 0;border-bottom:1px solid var(--line)}
+.abil:last-child{border-bottom:0}
+.abil .ic{width:44px;height:44px;background:var(--panel2);display:grid;place-items:center;position:relative}
+.abil .ic img{width:30px;height:30px}
+.abil .key{position:absolute;right:-4px;bottom:-4px;background:var(--bone);color:var(--ink);font:700 10px/1 var(--f-mono);padding:3px 4px}
+.abil .key.x{background:var(--gold)}
+.abil b{font:700 18px/1.1 var(--f-display);text-transform:uppercase;letter-spacing:.02em}
+.abil p{margin:4px 0 0;color:var(--mute);font-size:14px;line-height:1.45}
+.bestmaps{display:flex;flex-wrap:wrap;gap:8px}
+.bestmaps span{font:600 13px/1 var(--f-display);letter-spacing:.1em;text-transform:uppercase;padding:8px 12px;background:var(--panel2);border:1px solid var(--line)}
+
+/* ---------- MAPS ---------- */
+.maptabs{display:flex;gap:0;overflow-x:auto;scroll-snap-type:x mandatory;border:1px solid var(--line);margin-bottom:24px;scrollbar-width:none}
+.maptabs::-webkit-scrollbar{display:none}
+.maptab{flex:1 0 auto;scroll-snap-align:start;min-width:120px;padding:14px 18px;background:var(--panel);border:0;border-right:1px solid var(--line);cursor:pointer;font:700 18px/1 var(--f-display);letter-spacing:.1em;text-transform:uppercase;color:var(--mute);transition:all .15s;text-align:left}
+.maptab:last-child{border-right:0}
+.maptab small{display:block;font:500 10px/1 var(--f-mono);letter-spacing:.12em;margin-top:6px;color:var(--mute)}
+.maptab[aria-selected="true"]{background:var(--bone);color:var(--ink)}
+.maptab[aria-selected="true"] small{color:#55606b}
+.mapview{display:grid;grid-template-columns:minmax(0,1.35fr) minmax(0,1fr);gap:16px}
+.mapshot{position:relative;min-height:440px;overflow:hidden;background:radial-gradient(circle at 70% 35%,rgba(69,214,197,.10),transparent 45%),repeating-radial-gradient(circle at 70% 35%,transparent 0 22px,rgba(236,232,225,.045) 22px 23px),var(--panel2)}
+.mapshot>img{position:absolute;inset:0;width:100%;height:100%;object-fit:cover;animation:fadein .5s ease both}
+@keyframes fadein{from{opacity:.2}to{opacity:1}}
+.mapshot::after{content:"";position:absolute;inset:0;background:linear-gradient(0deg,rgba(13,19,25,.95),rgba(13,19,25,.1) 55%)}
+.mapshot .cap{position:absolute;left:24px;right:24px;bottom:22px;z-index:2;display:flex;justify-content:space-between;align-items:end;gap:16px}
+.mapshot h3{margin:0;font:800 clamp(52px,7vw,88px)/.85 var(--f-display);text-transform:uppercase}
+.mapshot .coord{font:500 12px/1.4 var(--f-mono);color:#c9cfd4;letter-spacing:.06em}
+.minimap{position:absolute;top:18px;right:18px;z-index:2;width:130px;height:130px;background:rgba(13,19,25,.75);border:1px solid var(--line);padding:8px}
+.minimap img{width:100%;height:100%;object-fit:contain;opacity:.9}
+.mapside{display:flex;flex-direction:column;gap:16px;min-width:0}
+.box{background:var(--panel);border:1px solid var(--line);padding:20px}
+.box h4{margin:0 0 14px;font:700 14px/1 var(--f-display);letter-spacing:.16em;text-transform:uppercase;color:var(--mute)}
+.picks{display:grid;grid-template-columns:repeat(4,minmax(0,1fr));gap:8px}
+.pick{text-align:center;min-width:0}
+.pick .av{aspect-ratio:1;background:var(--panel2);overflow:hidden;display:grid;place-items:center}
+.pick .av img{width:100%;height:100%;object-fit:cover}
+.pick .av .ini{font:800 22px/1 var(--f-display);color:var(--mute)}
+.pick b{display:block;font:700 15px/1.1 var(--f-display);text-transform:uppercase;margin-top:8px;overflow:hidden;text-overflow:ellipsis;white-space:nowrap}
+.pick span{display:block;font:500 10px/1.2 var(--f-mono);color:var(--mute);letter-spacing:.08em;text-transform:uppercase;margin-top:3px}
+.comp{display:flex;gap:6px}
+.comp div{flex:1;aspect-ratio:1;background:var(--panel2);overflow:hidden;display:grid;place-items:center;min-width:0}
+.comp img{width:100%;height:100%;object-fit:cover}
+.comp .ini{font:800 16px/1 var(--f-display);color:var(--mute)}
+.complbl{font:500 12px/1.4 var(--f-mono);color:var(--mute);margin-top:10px}
+.sidebar{display:flex;height:10px;margin-top:4px}
+.sidebar .a{background:var(--red)}
+.sidebar .d{background:var(--cyan)}
+.sidelbl{display:flex;justify-content:space-between;font:600 12px/1 var(--f-mono);margin-top:10px}
+.sidelbl .a{color:var(--red)}.sidelbl .d{color:var(--cyan)}
+.maptips{margin:0;padding:0;list-style:none;display:grid;gap:10px}
+.maptips li{display:grid;grid-template-columns:18px 1fr;gap:8px;color:#d3d8dc;font-size:15px}
+.maptips li::before{content:"";width:8px;height:8px;margin-top:8px;background:var(--red);transform:rotate(45deg)}
+@media (max-width:920px){.mapview{grid-template-columns:1fr}.mapshot{min-height:320px}}
+
+/* ---------- CROSSHAIRS ---------- */
+.xgrid{display:grid;grid-template-columns:repeat(auto-fill,minmax(260px,1fr));gap:12px}
+.xh{background:var(--panel);border:1px solid var(--line);display:flex;flex-direction:column}
+.xh canvas{width:100%;height:150px;display:block;background:radial-gradient(circle at 50% 50%,#5a6470,#3a434d 70%)}
+.xh .bd{padding:16px;display:flex;flex-direction:column;gap:10px;flex:1}
+.xh .who{display:flex;justify-content:space-between;align-items:baseline;gap:8px}
+.xh .who b{font:800 26px/1 var(--f-display);text-transform:uppercase}
+.xh .who span{font:500 11px/1 var(--f-mono);color:var(--mute);letter-spacing:.08em}
+.xh code{display:block;font:500 11.5px/1.5 var(--f-mono);color:#b9c1c9;background:var(--ink);border:1px solid var(--line);padding:10px;word-break:break-all;flex:1}
+.copy{align-self:flex-start;display:inline-flex;align-items:center;gap:8px;padding:10px 14px;background:transparent;border:1px solid var(--line);font:700 14px/1 var(--f-display);letter-spacing:.12em;text-transform:uppercase;cursor:pointer;transition:all .15s}
+.copy:hover{border-color:var(--bone)}
+.copy.ok{background:var(--cyan);color:var(--ink);border-color:var(--cyan)}
+.howto{margin-top:20px;font:500 13px/1.6 var(--f-mono);color:var(--mute)}
+.howto b{color:var(--bone);font-weight:600}
+
+/* ---------- SENSI ---------- */
+.sensgrid{display:grid;grid-template-columns:minmax(0,1fr) minmax(0,1.15fr);gap:16px}
+.calc label{display:block;font:600 11px/1 var(--f-mono);letter-spacing:.14em;text-transform:uppercase;color:var(--mute);margin-bottom:8px}
+.calc input{width:100%;background:var(--ink);border:1px solid var(--line);color:var(--bone);font:600 22px/1 var(--f-mono);padding:14px;font-variant-numeric:tabular-nums}
+.calc input:focus{outline:none;border-color:var(--red)}
+.calc .row{display:grid;grid-template-columns:1fr 1fr;gap:12px}
+.out{display:grid;grid-template-columns:1fr 1fr;gap:1px;background:var(--line);margin-top:18px;border:1px solid var(--line)}
+.out div{background:var(--panel2);padding:18px}
+.out b{display:block;font:800 44px/1 var(--f-display);font-variant-numeric:tabular-nums}
+.out span{font:600 11px/1.3 var(--f-mono);letter-spacing:.12em;color:var(--mute);text-transform:uppercase}
+.scale{position:relative;height:38px;margin-top:22px}
+.scale .track{position:absolute;left:0;right:0;top:14px;height:8px;background:linear-gradient(90deg,var(--cyan),#7d8a96 50%,var(--red))}
+.scale .pro{position:absolute;top:10px;height:16px;background:rgba(236,232,225,.18);border:1px dashed rgba(236,232,225,.5)}
+.scale .me{position:absolute;top:4px;width:3px;height:28px;background:var(--bone);transform:translateX(-50%);transition:left .25s}
+.scalelbl{display:flex;justify-content:space-between;font:500 11px/1 var(--f-mono);color:var(--mute)}
+.cs{margin-top:22px;padding-top:18px;border-top:1px solid var(--line)}
+table{width:100%;border-collapse:collapse}
+th,td{text-align:left;padding:13px 10px;border-bottom:1px solid var(--line);font-variant-numeric:tabular-nums}
+th{font:600 11px/1 var(--f-mono);letter-spacing:.12em;text-transform:uppercase;color:var(--mute);font-weight:600}
+td{font:500 15px/1.2 var(--f-mono)}
+td.p{font:800 20px/1 var(--f-display);text-transform:uppercase;letter-spacing:.02em}
+td.e{color:var(--bone);font-weight:600}
+.src{font:500 11px/1.5 var(--f-mono);color:var(--mute);margin-top:12px}
+.tblwrap{overflow-x:auto}
+@media (max-width:880px){.sensgrid{grid-template-columns:1fr}}
+
+/* ---------- ÉCO ---------- */
+.ecogrid{display:grid;grid-template-columns:repeat(4,minmax(0,1fr));gap:1px;background:var(--line);border:1px solid var(--line)}
+.eco{background:var(--panel);padding:22px;min-width:0}
+.eco .v{font:800 40px/1 var(--f-display);font-variant-numeric:tabular-nums}
+.eco .v small{font-size:20px;color:var(--mute);margin-left:2px}
+.eco .k{font:600 11px/1.4 var(--f-mono);letter-spacing:.1em;text-transform:uppercase;color:var(--mute);margin-top:8px}
+.eco.red .v{color:var(--red)}
+@media (max-width:800px){.ecogrid{grid-template-columns:repeat(2,minmax(0,1fr))}}
+
+/* ---------- CONSEILS ---------- */
+.tips{display:grid;grid-template-columns:repeat(2,minmax(0,1fr));gap:16px;margin-top:16px}
+.tip{background:var(--panel);border:1px solid var(--line);padding:26px;min-width:0}
+.tip h3{margin:0;font:800 30px/1 var(--f-display);text-transform:uppercase}
+.tip .tg{font:600 11px/1 var(--f-mono);letter-spacing:.14em;color:var(--red);text-transform:uppercase}
+.tip ul{margin:16px 0 0;padding:0;list-style:none;display:grid;gap:12px}
+.tip li{color:#d0d5da;font-size:15px;padding-left:22px;position:relative}
+.tip li::before{content:"";position:absolute;left:0;top:10px;width:10px;height:2px;background:var(--red)}
+.tip li b{color:var(--bone)}
+@media (max-width:760px){.tips{grid-template-columns:1fr}}
+
+/* ---------- RANGS ---------- */
+.ranks{display:flex;gap:10px;overflow-x:auto;padding-bottom:8px;scroll-snap-type:x mandatory}
+.rank{flex:0 0 108px;scroll-snap-align:start;text-align:center;background:var(--panel);border:1px solid var(--line);padding:14px 8px}
+.rank img{width:62px;height:62px;margin:0 auto;object-fit:contain}
+.rank b{display:block;font:700 15px/1.1 var(--f-display);text-transform:uppercase;margin-top:10px}
+
+/* ---------- FOOTER ---------- */
+footer{padding-block:48px calc(48px + env(safe-area-inset-bottom,0px))}
+footer .wrap{display:grid;grid-template-columns:1fr auto;gap:24px;align-items:start}
+footer p{margin:0;max-width:70ch;font-size:13px;color:var(--mute);line-height:1.6}
+footer .sources{margin-top:14px;font:500 12px/1.7 var(--f-mono);color:var(--mute)}
+footer .sources a{color:#b8c0c8}
+@media (max-width:700px){footer .wrap{grid-template-columns:1fr}}
+.toast{position:fixed;left:50%;bottom:calc(24px + env(safe-area-inset-bottom,0px));transform:translateX(-50%);z-index:90;background:var(--bone);color:var(--ink);font:700 15px/1 var(--f-display);letter-spacing:.1em;text-transform:uppercase;padding:14px 20px;opacity:0;pointer-events:none;transition:opacity .2s}
+.toast.on{opacity:1}
+</style>
+</head>
+<body>
+
+<nav class="nav" aria-label="Navigation principale">
+  <div class="wrap">
+    <a class="logo" href="#top" aria-label="Clutch Lab, accueil">
+      <svg width="26" height="26" viewBox="0 0 26 26" aria-hidden="true"><path d="M2 2h9l13 22h-9z" fill="#ff4655"/><path d="M24 2v11l-6.5-11z" fill="#ece8e1"/></svg>
+      <span>Clutch<b>Lab</b></span>
+    </a>
+    <ul>
+      <li><a href="#agents">Agents</a></li>
+      <li><a href="#maps">Maps</a></li>
+      <li><a href="#crosshairs">Crosshairs</a></li>
+      <li><a href="#sensi">Sensi</a></li>
+      <li><a href="#economie">Économie</a></li>
+      <li><a href="#conseils">Conseils</a></li>
+    </ul>
+    <div class="patch">MÉTA <i>PATCH 13.10</i></div>
+  </div>
+</nav>
+
+<header class="hero" id="top">
+  <div class="hero-bg" id="heroBg"></div>
+  <div class="wrap">
+    <div>
+      <div class="eyebrow">Guide Valorant · V26 Acte 6</div>
+      <h1>Gagne tes<br>rounds <em>avant</em><br>le premier tir.</h1>
+      <p>Les agents à jouer sur chaque map du pool, les crosshairs des pros, la bonne sensibilité et l'économie qui fait la différence entre Platine et Immortel.</p>
+      <div class="hero-ctas">
+        <a class="btn btn-red cut" href="#maps">Voir la méta par map →</a>
+        <a class="btn btn-ghost" href="#crosshairs">Codes crosshair</a>
+      </div>
+    </div>
+    <div class="hero-agent" id="heroAgent">
+      <div class="hero-ph" id="heroPh" aria-hidden="true"><i></i><span>Omen</span></div>
+      <div class="hero-tag cut">
+        <div class="k">Agent le plus joué en pro</div>
+        <div class="v" id="heroName">Omen</div>
+        <div class="s">Top pick · 5 maps sur 7</div>
+      </div>
+    </div>
+  </div>
+  <div class="statbar wrap" style="padding-left:0;padding-right:0">
+    <div><b>7</b><span>Maps en ranked</span></div>
+    <div><b id="statAgents">29</b><span>Agents jouables</span></div>
+    <div><b>7</b><span>Crosshairs de pros</span></div>
+    <div><b>51,8 %</b><span>Meilleur côté · Bind / Summit (déf.)</span></div>
+  </div>
+</header>
+
+<main>
+<!-- ===================== AGENTS ===================== -->
+<section id="agents">
+  <div class="wrap">
+    <div class="sec-head">
+      <div>
+        <div class="eyebrow">01 · Roster</div>
+        <h2 class="h2">Les agents</h2>
+        <p class="lead">Clique sur un agent pour voir ses compétences, comment le jouer et les maps où il brille. Les barres en haut à droite indiquent la difficulté.</p>
+      </div>
+      <div class="filters" id="roleFilters" role="group" aria-label="Filtrer par rôle"></div>
+    </div>
+    <div class="agents" id="agentGrid"></div>
+  </div>
+</section>
+
+<!-- ===================== MAPS ===================== -->
+<section id="maps">
+  <div class="wrap">
+    <div class="sec-head">
+      <div>
+        <div class="eyebrow">02 · Pool compétitif</div>
+        <h2 class="h2">La méta par map</h2>
+        <p class="lead">Le meilleur choix par rôle en solo queue, la compo qu'on voit chez les pros, et le côté qui gagne le plus en ranked.</p>
+      </div>
+    </div>
+    <div class="maptabs" id="mapTabs" role="tablist" aria-label="Choisir une map"></div>
+    <div class="mapview" id="mapView"></div>
+  </div>
+</section>
+
+<!-- ===================== CROSSHAIRS ===================== -->
+<section id="crosshairs">
+  <div class="wrap">
+    <div class="sec-head">
+      <div>
+        <div class="eyebrow">03 · Viseur</div>
+        <h2 class="h2">Crosshairs des pros</h2>
+        <p class="lead">Copie un code et importe-le dans le jeu. L'aperçu est une approximation : le rendu exact dépend de ta résolution.</p>
+      </div>
+    </div>
+    <div class="xgrid" id="xGrid"></div>
+    <p class="howto">Dans Valorant : <b>Paramètres → Viseur → Profil → icône d'import</b> → colle le code → <b>Importer</b>.</p>
+  </div>
+</section>
+
+<!-- ===================== SENSI ===================== -->
+<section id="sensi">
+  <div class="wrap">
+    <div class="sec-head">
+      <div>
+        <div class="eyebrow">04 · Souris</div>
+        <h2 class="h2">Trouve ta sensi</h2>
+        <p class="lead">La plupart des pros jouent entre 160 et 330 d'eDPI. Une sensi basse aide à viser la tête avec précision ; trop basse, tu perds les duels serrés à côté de toi.</p>
+      </div>
+    </div>
+    <div class="sensgrid">
+      <div class="box calc">
+        <h4>Calculateur</h4>
+        <div class="row">
+          <div><label for="dpi">DPI souris</label><input id="dpi" type="number" inputmode="decimal" value="800" min="100" step="50"></div>
+          <div><label for="sens">Sensi en jeu</label><input id="sens" type="number" inputmode="decimal" value="0.35" min="0.01" step="0.01"></div>
+        </div>
+        <div class="out">
+          <div><b id="edpi">280</b><span>eDPI</span></div>
+          <div><b id="cm360">46,4</b><span>cm pour un 360°</span></div>
+        </div>
+        <div class="scale" aria-hidden="true">
+          <div class="track"></div>
+          <div class="pro" id="proZone"></div>
+          <div class="me" id="meMark"></div>
+        </div>
+        <div class="scalelbl"><span>100 · lent</span><span>Zone des pros</span><span>800 · rapide</span></div>
+        <div class="cs">
+          <label for="cssens">Convertir depuis CS2</label>
+          <input id="cssens" type="number" inputmode="decimal" value="1.1" min="0.01" step="0.01">
+          <p class="src">Sensi Valorant équivalente : <b id="csout" style="color:var(--bone)">0,346</b> (sensi CS2 ÷ 3,18)</p>
+        </div>
+      </div>
+      <div class="box">
+        <h4>Réglages de pros</h4>
+        <div class="tblwrap">
+          <table>
+            <thead><tr><th>Joueur</th><th>DPI</th><th>Sensi</th><th>eDPI</th></tr></thead>
+            <tbody id="proTable"></tbody>
+          </table>
+        </div>
+        <p class="src">Les pros changent souvent de réglages. Relevés : TenZ (prosettings.net, 30/11/2026), Chronicle (sept. 2026), Demon1, Derke, aspas (relevés 2026). Sources en bas de page.</p>
+      </div>
+    </div>
+  </div>
+</section>
+
+<!-- ===================== ÉCONOMIE ===================== -->
+<section id="economie">
+  <div class="wrap">
+    <div class="sec-head">
+      <div>
+        <div class="eyebrow">05 · Crédits</div>
+        <h2 class="h2">Gère l'économie</h2>
+        <p class="lead">Un full buy coûte environ 3 900 crédits (Vandal ou Phantom + bouclier lourd). Si ton équipe ne peut pas tous l'atteindre, économisez ensemble.</p>
+      </div>
+    </div>
+    <div class="ecogrid">
+      <div class="eco red"><div class="v">3 000</div><div class="k">Round gagné</div></div>
+      <div class="eco"><div class="v">1 900<small>→ 2 900</small></div><div class="k">Round perdu (série de défaites)</div></div>
+      <div class="eco"><div class="v">200</div><div class="k">Par élimination</div></div>
+      <div class="eco"><div class="v">300</div><div class="k">Spike posé (toute l'équipe)</div></div>
+      <div class="eco"><div class="v">2 900</div><div class="k">Vandal / Phantom</div></div>
+      <div class="eco"><div class="v">4 700</div><div class="k">Operator</div></div>
+      <div class="eco"><div class="v">1 000</div><div class="k">Bouclier lourd</div></div>
+      <div class="eco"><div class="v">9 000</div><div class="k">Plafond de crédits</div></div>
+    </div>
+  </div>
+</section>
+
+<!-- ===================== CONSEILS ===================== -->
+<section id="conseils">
+  <div class="wrap">
+    <div class="sec-head">
+      <div>
+        <div class="eyebrow">06 · Méthode</div>
+        <h2 class="h2">Monter en rang</h2>
+        <p class="lead">Ce qui sépare les rangs, c'est rarement la visée pure. Ce sont les petites habitudes répétées à chaque round.</p>
+      </div>
+    </div>
+    <div class="ranks" id="ranks" aria-label="Rangs compétitifs"></div>
+    <div class="tips">
+      <article class="tip"><div class="tg">Visée</div><h3>Le placement d'abord</h3><ul>
+        <li><b>Garde ton viseur à hauteur de tête</b> en permanence, même quand tu marches. Tu n'auras plus qu'à corriger de quelques pixels.</li>
+        <li><b>Arrête-toi avant de tirer.</b> Valorant punit le tir en mouvement : lâche ta touche ou fais un contre-strafe, puis tire.</li>
+        <li><b>Tire en rafales de 2-3 balles</b> au-delà de 15 mètres. Le spray complet ne sert qu'à courte distance.</li>
+        <li><b>10 minutes de Deathmatch</b> avant tes ranked, en ne visant que la tête.</li>
+      </ul></article>
+      <article class="tip"><div class="tg">Utilitaires</div><h3>Joue avec ton équipe</h3><ul>
+        <li><b>Utilise tes compétences avant le contact,</b> pas après. Une flash après le duel ne sert à rien.</li>
+        <li><b>Entre par deux.</b> Le second joueur doit pouvoir venger le premier dans la seconde : c'est le « trade ».</li>
+        <li><b>Garde un utilitaire pour le post-plant</b> (molly, smoke) : il gagne souvent le round.</li>
+        <li><b>Ne gaspille pas tout en défense</b> au premier bruit : attends l'info réelle.</li>
+      </ul></article>
+      <article class="tip"><div class="tg">Communication</div><h3>Des calls utiles</h3><ul>
+        <li><b>Nombre, position, état :</b> « deux en A long, un touché à 50 ». Rien d'autre.</li>
+        <li><b>Tais-toi quand tu es mort</b> pendant un clutch, sauf info décisive.</li>
+        <li><b>Mute dès le premier message toxique.</b> Ta concentration vaut plus qu'un débat.</li>
+      </ul></article>
+      <article class="tip"><div class="tg">Mental</div><h3>Jouer sur la durée</h3><ul>
+        <li><b>Stoppe après deux défaites d'affilée.</b> Le tilt coûte plus de RR qu'il n'en rapporte.</li>
+        <li><b>Revois un round perdu par partie.</b> Une erreur identifiée vaut dix parties jouées en pilote auto.</li>
+        <li><b>Maîtrise 2 ou 3 agents</b> plutôt que tout le roster. Un main par rôle suffit.</li>
+      </ul></article>
+    </div>
+  </div>
+</section>
+</main>
+
+<footer>
+  <div class="wrap">
+    <div>
+      <a class="logo" href="#top" style="margin-bottom:16px"><svg width="22" height="22" viewBox="0 0 26 26" aria-hidden="true"><path d="M2 2h9l13 22h-9z" fill="#ff4655"/><path d="M24 2v11l-6.5-11z" fill="#ece8e1"/></svg><span>Clutch<b>Lab</b></span></a>
+      <p>Clutch Lab est un site de fan non officiel. Il n'est ni approuvé ni sponsorisé par Riot Games et ne reflète pas les opinions de Riot Games ou de toute personne impliquée dans la production ou la gestion de ses propriétés. Riot Games, VALORANT et tous les éléments associés sont des marques commerciales ou des marques déposées de Riot Games, Inc. Images officielles chargées depuis valorant-api.com.</p>
+      <div class="sources">Sources méta et réglages :
+        <a href="https://www.strafe.com/articles/read/valorant-active-map-pool/" target="_blank" rel="noopener">Strafe (map pool)</a> ·
+        <a href="https://unplayed.gg/blog/best-valorant-agents-each-map" target="_blank" rel="noopener">Unplayed (agents par map, patch 13.10)</a> ·
+        <a href="https://wecoach.gg/blog/article/best-valorant-crosshair-codes-used-by-pros-in-2026" target="_blank" rel="noopener">WeCoach (crosshairs)</a> ·
+        <a href="https://prosettings.net/players/tenz" target="_blank" rel="noopener">ProSettings</a> ·
+        <a href="https://www.switchbladegaming.com/valorant/chronicle-settings-2026/" target="_blank" rel="noopener">Switchblade Gaming</a>
+      </div>
+    </div>
+    <div class="patch">MAJ <i>DÉC. 2026</i></div>
+  </div>
+</footer>
+
+<div class="drawer" id="drawer" hidden role="dialog" aria-modal="true" aria-labelledby="drName">
+  <div class="drawer-in" id="drawerIn"></div>
+</div>
+<div class="toast" id="toast" role="status" aria-live="polite"></div>
+
+<script>
+/* ================================================================
+   DONNÉES ÉDITORIALES (écrites pour Clutch Lab)
+   Les images et les compétences officielles viennent de valorant-api.com.
+   ================================================================ */
+const API = 'https://valorant-api.com/v1';
+
+const ROLE_FR = { Duelist:'Duelliste', Initiator:'Initiateur', Controller:'Contrôleur', Sentinel:'Sentinelle' };
+
+// Liste de secours si l'API ne répond pas (nom, rôle).
+const FALLBACK_AGENTS = [
+  ['Astra','Controller'],['Breach','Initiator'],['Brimstone','Controller'],['Chamber','Sentinel'],['Clove','Controller'],
+  ['Cypher','Sentinel'],['Deadlock','Sentinel'],['Fade','Initiator'],['Gekko','Initiator'],['Harbor','Controller'],
+  ['Iso','Duelist'],['Jett','Duelist'],['KAY/O','Initiator'],['Killjoy','Sentinel'],['Neon','Duelist'],
+  ['Omen','Controller'],['Phoenix','Duelist'],['Raze','Duelist'],['Reyna','Duelist'],['Sage','Sentinel'],
+  ['Skye','Initiator'],['Sova','Initiator'],['Tejo','Initiator'],['Viper','Controller'],['Vyse','Sentinel'],
+  ['Waylay','Duelist'],['Yoru','Duelist']
+];
+
+// Conseils + difficulté (1 facile → 3 exigeant)
+const AGENT_NOTES = {
+  astra:[3,"Pose tes étoiles pendant la phase d'achat et garde-en une pour le post-plant. Son ultime coupe le son et les balles : parfait pour couper un site en deux."],
+  breach:[2,"Ses flashs passent à travers les murs : lance-les au moment exact où ton duelliste entre. Sa ligne de faille étourdit une large zone, idéale pour reprendre un site."],
+  brimstone:[1,"Trois smokes posées depuis la carte : le contrôleur le plus simple pour débuter. Garde la molly pour empêcher le désamorçage."],
+  chamber:[2,"Sa téléportation lui permet de prendre un duel puis de disparaître. L'arme de son ultime peut gagner un round à elle seule."],
+  clove:[2,"Elle peut encore fumer après sa mort : tu peux jouer agressif. Les kills la soignent, ce qui récompense les entrées."],
+  cypher:[2,"Le roi de l'info : caméra et fils pièges coupent un flanc entier. Change tes placements chaque round pour ne pas être lu."],
+  deadlock:[2,"Sa barrière bloque un passage étroit plusieurs secondes. Son capteur sonore punit les rushs bruyants."],
+  fade:[2,"Son hibou révèle et marque, sa hantise révèle une zone. Lance tes infos avant que ton équipe ne prenne contact. Initiatrice la plus jouée du patch."],
+  gekko:[1,"Ses créatures se récupèrent après usage, et Wingman peut poser ou désamorcer le spike à ta place. Excellent en solo queue."],
+  harbor:[2,"Ses murs d'eau couvrent de très longues lignes : redoutable sur les grandes maps comme Abyss."],
+  iso:[2,"Son bouclier absorbe une balle : c'est toi qui dois prendre le premier duel. Son ultime force un 1v1 dans une arène."],
+  jett:[3,"Le dash te permet de prendre un angle puis de repartir en sécurité. Exigeante : elle récompense une visée très précise."],
+  kayo:[2,"Son couteau supprime les compétences ennemies dans la zone : lance-le juste avant une exécution sur site."],
+  killjoy:[1,"Tourelle et alarmbot tiennent un site presque seuls. Reste à portée de tes gadgets, ils se coupent si tu t'éloignes."],
+  neon:[3,"Sa vitesse lui permet de traverser une ligne de vue avant que l'ennemi réagisse. Très forte sur Haven, Summit et Sunset."],
+  omen:[2,"Pick n°1 des pros : smokes à distance et téléportation courte pour changer d'angle. Joue les flancs pendant que ton équipe attaque."],
+  phoenix:[1,"Ses flashs tournent : il peut s'aveugler l'adversaire seul pour prendre un angle. Son ultime offre une entrée sans risque."],
+  raze:[2,"Son robot et ses grenades vident les petits espaces. Ses explosifs lui donnent une mobilité énorme pour entrer sur un site."],
+  reyna:[1,"Chaque kill la soigne ou la rend intangible. Égoïste, mais redoutable en ranked si tu gagnes tes duels."],
+  sage:[1,"Son mur bloque un rush ou sert de boost. Sa résurrection retourne des rounds : protège-la jusqu'au bon moment."],
+  skye:[2,"Son loup traque et étourdit, son faucon aveugle. Avec ses soins, c'est une initiatrice très complète."],
+  sova:[3,"Ses flèches de reconnaissance révèlent un site entier. Apprends deux ou trois lineups par map : c'est ce qui fait sa force."],
+  tejo:[2,"Ses frappes guidées délogent les ennemis à distance. Très utile pour sortir un défenseur d'un coin pendant le post-plant."],
+  viper:[3,"Mur et orbe toxiques bloquent la vision longtemps. Son ultime lui permet de tenir un site presque seule. Indispensable en double contrôleur."],
+  vyse:[2,"Ses pièges métalliques coupent les entrées. Son ultime désactive les armes principales des ennemis dans la zone."],
+  waylay:[3,"Duelliste très mobile : elle entre sur un site et se replie aussitôt. Pick phare des pros sur Corrode et Abyss."],
+  yoru:[3,"Sa téléportation et ses faux pas trompent toute l'équipe adverse. Le meilleur agent de flanc entre de bonnes mains."],
+};
+const ROLE_DEFAULT_TIP = {
+  Duelist:"Ton rôle : ouvrir le site et prendre le premier duel. Entre avec un coéquipier pour être vengé si tu tombes.",
+  Initiator:"Ton rôle : donner l'information et préparer l'entrée de ton duelliste avec tes compétences.",
+  Controller:"Ton rôle : bloquer les lignes de vue avec tes smokes pour que ton équipe puisse avancer ou tenir.",
+  Sentinel:"Ton rôle : verrouiller un site ou un flanc et ralentir les attaquants."
+};
+
+// Méta par map (patch 13.10, Unplayed/vlr.gg/valking.gg). side = % de victoire attaque en ranked.
+const MAPS = [
+  { name:'Abyss', atk:51.5, picks:{Duelist:'Yoru',Initiator:'Sova',Controller:'Harbor',Sentinel:'Cypher'},
+    comp:['Sova','Harbor','Yoru','Waylay','Omen'], compNote:'Astra possible à la place d’Omen',
+    tips:["Il n'y a pas de murs en bord de map : un mauvais pas et tu tombes dans le vide.","Les lignes de vue sont longues : Harbor et Sova y sont au sommet.","Map qui avantage l'attaque en ranked."] },
+  { name:'Bind', atk:48.2, picks:{Duelist:'Raze',Initiator:'Fade',Controller:'Brimstone',Sentinel:'Cypher'},
+    comp:['Viper','Brimstone','Fade','Yoru','Raze'], compNote:'Double contrôleur, très classique sur Bind',
+    tips:["Pas de mid : les téléporteurs servent aux rotations rapides, et aux fausses rotations.","Raze vide les petits espaces comme Hookah et Showers.","La défense gagne le plus souvent : joue patient en défense."] },
+  { name:'Corrode', atk:50.0, picks:{Duelist:'Waylay',Initiator:'Fade',Controller:'Omen',Sentinel:'Vyse'},
+    comp:['Omen','Viper','Fade','Waylay','Vyse'], compNote:'Le double contrôleur Omen + Viper domine',
+    tips:["Waylay et Vyse sont les deux picks phares chez les pros.","Map très équilibrée : aucun côté n'est favori.","Fais une partie personnalisée pour apprendre les callouts avant tes ranked."] },
+  { name:'Haven', atk:50.0, picks:{Duelist:'Neon',Initiator:'Sova',Controller:'Omen',Sentinel:'Chamber'},
+    comp:['Neon','Sova','Omen','Chamber','Yoru'], compNote:'Compo rapide qui exploite les trois sites',
+    tips:["Trois sites : la défense est étirée et les rotations sont longues.","Neon et Sova profitent des longues lignes de A Long et C Long.","Map équilibrée entre attaque et défense."] },
+  { name:'Lotus', atk:51.1, picks:{Duelist:'Raze',Initiator:'Fade',Controller:'Omen',Sentinel:'Chamber'},
+    comp:['Omen','Viper','Fade','Chamber','Raze'], compNote:'Omen est l’agent le plus joué ici',
+    tips:["Trois sites et des portes rotatives bruyantes : écoute-les pour lire les rotations.","Certains murs sont destructibles, vérifie-les avant de t'y adosser.","L'attaque gagne légèrement plus souvent."] },
+  { name:'Summit', atk:48.2, picks:{Duelist:'Neon',Initiator:'Fade',Controller:'Omen',Sentinel:'Sage'},
+    comp:['Neon','Fade','Chamber','Sage','Harbor'], compNote:'Sage revient en force sur cette map',
+    tips:["Nouvelle map du pool : Neon, Fade et Chamber dominent en pro.","La défense gagne le plus souvent : en attaque, groupez vos utilitaires.","Joue quelques customs pour apprendre les callouts."] },
+  { name:'Sunset', atk:48.7, picks:{Duelist:'Neon',Initiator:'Fade',Controller:'Omen',Sentinel:'Cypher'},
+    comp:['Omen','Neon','Fade','Chamber','Sage'], compNote:'Cypher possible à la place de Sage',
+    tips:["Le contrôle du mid décide la plupart des rounds.","Omen et Fade sont les picks les plus joués en pro.","Avantage défense : prends ton temps en attaque."] },
+];
+
+const CROSSHAIRS = [
+  { who:'TenZ',    note:'Lignes fines cyan',          code:'0;s;1;P;c;5;o;0;f;0;0l;2;0v;2;0g;1;0o;1;0a;1;0f;0;1b;0' },
+  { who:'aspas',   note:'Point central',              code:'0;s;1;P;o;1;d;1;0b;0;1b;0;S;c;0' },
+  { who:'Demon1',  note:'Croix compacte',             code:'0;p;0;s;1;P;o;1;f;0;0t;1;0l;3;0o;2;0a;1;0f;0;1b;0;A;o;1;0t;1;0l;3;0o;2;0a;1;0f;0;1b;0;S;c;1;o;1' },
+  { who:'Jinggg',  note:'Couleur rose personnalisée', code:'0;s;1;P;c;8;u;FF99FFFF;o;1;b;1;f;0;0l;3;0o;2;0a;1;0f;0;1b;0;S;c;5;o;1' },
+  { who:'Alfajer', note:'Sans contour',               code:'0;p;0;s;1;P;h;0;f;0;0l;2;0o;2;0a;1;0f;0;1b;0;A;c;5;o;1;d;1;0b;0;1b;0;S;s;0.628;o;1' },
+  { who:'f0rsakeN',note:'Croix serrée',               code:'0;p;0;c;1;s;1;P;h;0;f;0;s;0;0l;3;0v;3;0g;1;0o;0;0a;1;0f;0;1b;0;A;o;1;d;1;0b;0;1b;0;S;d;0' },
+  { who:'Derke',   note:'Lignes extérieures',         code:'0;P;o;1;0t;1;0l;4;0o;2;0a;1;0f;0;1t;0;1l;1;1o;0;1a;1;1m;0;1f;0' },
+];
+
+const PROS = [
+  ['TenZ',1600,0.204],['aspas',800,0.4],['Derke',400,0.74],['Chronicle',1600,0.125],['Demon1',1600,0.1]
+];
+
+/* ================================================================
+   OUTILS
+   ================================================================ */
+const $ = s => document.querySelector(s);
+const norm = s => String(s||'').toLowerCase().normalize('NFD').replace(/[̀-ͯ]/g,'').replace(/[^a-z0-9]/g,'');
+const fmt = (n,d=0) => n.toLocaleString('fr-FR',{minimumFractionDigits:d,maximumFractionDigits:d});
+function toast(msg){ const t=$('#toast'); t.textContent=msg; t.classList.add('on'); clearTimeout(t._h); t._h=setTimeout(()=>t.classList.remove('on'),1800); }
+const ROLE_TINT={Duelist:'#5a2430',Initiator:'#1f4a45',Controller:'#3b2c55',Sentinel:'#4a3f22'};
+function gradient(cols,role){ if(!cols||!cols.length) return `repeating-linear-gradient(-58deg,transparent 0 14px,rgba(236,232,225,.035) 14px 15px),linear-gradient(160deg,${ROLE_TINT[role]||'#2a3542'},#141c24 75%)`;
+  const c=cols.map(h=>'#'+h.slice(0,6)); return `linear-gradient(160deg, ${c[0]}cc, ${c[1]||c[0]}99 45%, ${c[3]||c[2]||c[0]}66)`; }
+function initials(n){ return (n||'?').replace(/[^A-Za-z]/g,'').slice(0,2).toUpperCase(); }
+
+let AGENTS = [];        // [{name, role, roleIcon, icon, portrait, bust, colors, desc, abilities}]
+let byName = {};
+let MAPDATA = {};       // norm(name) -> {splash, minimap}
+let TIERS = [];
+
+/* ================================================================
+   CHARGEMENT API OFFICIELLE
+   ================================================================ */
+async function getJSON(path){ const r = await fetch(API+path); if(!r.ok) throw new Error(r.status); return (await r.json()).data; }
+
+async function loadAll(){
+  const [ag, mp, ti] = await Promise.allSettled([
+    getJSON('/agents?isPlayableCharacter=true&language=fr-FR'),
+    getJSON('/maps?language=fr-FR'),
+    getJSON('/competitivetiers?language=fr-FR')
+  ]);
+  if(ag.status==='fulfilled'){
+    AGENTS = ag.value.map(a=>({
+      name:a.displayName, role:a.role && a.role.developerName || a.role && a.role.displayName,
+      roleFr:a.role && a.role.displayName, roleIcon:a.role && a.role.displayIcon,
+      icon:a.displayIcon, portrait:a.fullPortraitV2||a.fullPortrait, bust:a.bustPortrait||a.fullPortrait,
+      colors:a.backgroundGradientColors, desc:a.description,
+      abilities:(a.abilities||[]).filter(x=>x.displayIcon || x.slot!=='Passive')
+    })).sort((x,y)=>x.name.localeCompare(y.name,'fr'));
+  } else {
+    AGENTS = FALLBACK_AGENTS.map(([name,role])=>({name,role,roleFr:ROLE_FR[role],abilities:[]}));
+  }
+  AGENTS.forEach(a=>byName[norm(a.name)]=a);
+  if(mp.status==='fulfilled'){ mp.value.forEach(m=>{ MAPDATA[norm(m.displayName)] = {splash:m.splash, minimap:m.displayIcon, list:m.listViewIcon, coords:m.coordinates}; }); }
+  if(ti.status==='fulfilled' && ti.value.length){ TIERS = ti.value[ti.value.length-1].tiers || []; }
+}
+
+/* ================================================================
+   HERO
+   ================================================================ */
+function renderHero(){
+  const omen = byName.omen;
+  if(omen && omen.portrait){
+    const img = new Image(); img.alt='Omen'; img.loading='eager';
+    img.onload=()=>{ const ph=$('#heroPh'); if(ph) ph.remove(); $('#heroAgent').prepend(img); };
+    img.src=omen.portrait;
+  }
+  const s = MAPDATA.sunset || MAPDATA.lotus;
+  if(s && s.splash) $('#heroBg').style.backgroundImage = `url("${s.splash}")`;
+  $('#statAgents').textContent = AGENTS.length;
+}
+
+/* ================================================================
+   AGENTS
+   ================================================================ */
+let roleFilter = 'all';
+function renderRoleFilters(){
+  const roles = [['all','Tous',null]];
+  ['Duelist','Initiator','Controller','Sentinel'].forEach(r=>{
+    const a = AGENTS.find(x=>x.role===r);
+    roles.push([r, ROLE_FR[r], a && a.roleIcon]);
+  });
+  $('#roleFilters').innerHTML = roles.map(([k,l,ic])=>
+    `<button class="chip" data-role="${k}" aria-pressed="${roleFilter===k}">${ic?`<img src="${ic}" alt="">`:''}${l}</button>`).join('');
+}
+function noteOf(a){ return AGENT_NOTES[norm(a.name)] || [2, ROLE_DEFAULT_TIP[a.role]||'']; }
+function renderAgents(){
+  const list = AGENTS.filter(a=>roleFilter==='all'||a.role===roleFilter);
+  $('#agentGrid').innerHTML = list.map(a=>{
+    const [d] = noteOf(a);
+    return `<button class="ag" data-agent="${norm(a.name)}" aria-label="${a.name}, ${ROLE_FR[a.role]||''}">
+      <div class="bgfx" style="background:${gradient(a.colors,a.role)}"></div>
+      ${a.bust?`<img class="port" src="${a.bust}" alt="" loading="lazy">`:`<div class="mono-fallback">${initials(a.name)}</div>`}
+      <div class="diff" title="Difficulté">${[1,2,3].map(i=>`<i class="${i<=d?'on':''}"></i>`).join('')}</div>
+      <div class="meta"><div class="nm">${a.name}</div><div class="rl">${a.roleIcon?`<img src="${a.roleIcon}" alt="">`:''}${ROLE_FR[a.role]||a.roleFr||''}</div></div>
+    </button>`;
+  }).join('');
+}
+const SLOT_KEY = {Grenade:'C', Ability1:'Q', Ability2:'E', Ultimate:'X', Passive:'P'};
+const SLOT_ORDER = ['Grenade','Ability1','Ability2','Ultimate','Passive'];
+function bestMapsFor(a){
+  const n = norm(a.name);
+  return MAPS.filter(m=>Object.values(m.picks).some(p=>norm(p)===n) || m.comp.some(p=>norm(p)===n)).map(m=>m.name);
+}
+function openAgent(key){
+  const a = byName[key]; if(!a) return;
+  const [d, tip] = noteOf(a);
+  const abil = [...(a.abilities||[])].sort((x,y)=>SLOT_ORDER.indexOf(x.slot)-SLOT_ORDER.indexOf(y.slot));
+  const maps = bestMapsFor(a);
+  $('#drawerIn').innerHTML = `
+    <div class="dr-top">
+      <div class="bgfx" style="background:${gradient(a.colors)}"></div>
+      ${a.portrait?`<img src="${a.portrait}" alt="">`:''}
+      <button class="dr-close" id="drClose" aria-label="Fermer">✕</button>
+      <div class="dr-title">
+        <div class="eyebrow" style="color:var(--bone)">${ROLE_FR[a.role]||a.roleFr||''} · Difficulté ${d}/3</div>
+        <h3 id="drName">${a.name}</h3>
+      </div>
+    </div>
+    <div class="dr-body">
+      <h4>Comment le jouer</h4>
+      <div class="tipbox">${tip}</div>
+      ${maps.length?`<h4>Maps où il est méta</h4><div class="bestmaps">${maps.map(m=>`<span>${m}</span>`).join('')}</div>`:''}
+      ${abil.length?`<h4>Compétences</h4>${abil.map(x=>`
+        <div class="abil"><div class="ic">${x.displayIcon?`<img src="${x.displayIcon}" alt="">`:''}<span class="key ${x.slot==='Ultimate'?'x':''}">${SLOT_KEY[x.slot]||''}</span></div>
+        <div><b>${x.displayName}</b><p>${x.description||''}</p></div></div>`).join('')}`:''}
+      ${a.desc?`<h4>Profil</h4><p style="color:var(--mute);margin:0">${a.desc}</p>`:''}
+    </div>`;
+  const dr = $('#drawer'); dr.hidden = false; document.body.style.overflow='hidden';
+  $('#drClose').onclick = closeAgent; $('#drClose').focus();
+}
+function closeAgent(){ $('#drawer').hidden = true; document.body.style.overflow=''; }
+
+/* ================================================================
+   MAPS
+   ================================================================ */
+let mapIdx = 6; // Sunset par défaut
+function agentThumb(name, cls){
+  const a = byName[norm(name)];
+  return a && a.icon ? `<img src="${a.icon}" alt="${name}" loading="lazy">` : `<span class="ini">${initials(name)}</span>`;
+}
+function renderMapTabs(){
+  $('#mapTabs').innerHTML = MAPS.map((m,i)=>{
+    const fav = m.atk>50.5?'Attaque':m.atk<49.5?'Défense':'Équilibrée';
+    return `<button class="maptab" role="tab" data-map="${i}" aria-selected="${i===mapIdx}">${m.name}<small>${fav}</small></button>`;
+  }).join('');
+}
+function renderMap(){
+  const m = MAPS[mapIdx]; const md = MAPDATA[norm(m.name)] || {};
+  const def = +(100-m.atk).toFixed(1);
+  const roles = ['Duelist','Initiator','Controller','Sentinel'];
+  $('#mapView').innerHTML = `
+    <div class="mapshot">
+      ${md.splash?`<img src="${md.splash}" alt="Vue de ${m.name}">`:''}
+      ${md.minimap?`<div class="minimap"><img src="${md.minimap}" alt="Minimap de ${m.name}"></div>`:''}
+      <div class="cap">
+        <div><div class="eyebrow">Map ${mapIdx+1}/7 du pool</div><h3>${m.name}</h3></div>
+        <div class="coord">${md.coords||''}</div>
+      </div>
+    </div>
+    <div class="mapside">
+      <div class="box"><h4>Meilleur pick par rôle · solo queue</h4>
+        <div class="picks">${roles.map(r=>`<div class="pick"><div class="av">${agentThumb(m.picks[r])}</div><b>${m.picks[r]}</b><span>${ROLE_FR[r]}</span></div>`).join('')}</div>
+      </div>
+      <div class="box"><h4>Compo des pros</h4>
+        <div class="comp">${m.comp.map(n=>`<div title="${n}">${agentThumb(n)}</div>`).join('')}</div>
+        <div class="complbl">${m.comp.join(' · ')} — ${m.compNote}</div>
+      </div>
+      <div class="box"><h4>Victoires par côté · ranked</h4>
+        <div class="sidebar"><div class="a" style="width:${m.atk}%"></div><div class="d" style="width:${def}%"></div></div>
+        <div class="sidelbl"><span class="a">Attaque ${fmt(m.atk,1)} %</span><span class="d">Défense ${fmt(def,1)} %</span></div>
+      </div>
+      <div class="box"><h4>À savoir</h4><ul class="maptips">${m.tips.map(t=>`<li>${t}</li>`).join('')}</ul></div>
+    </div>`;
+}
+
+/* ================================================================
+   CROSSHAIRS — lecture du code + aperçu sur canvas
+   ================================================================ */
+const XCOL = ['#ffffff','#00ff00','#7fff00','#dfff00','#ffff00','#00ffff','#ff00ff','#ff0000'];
+function parseCode(code){
+  const t = code.split(';'); const out = {G:{},P:{},A:{},S:{}}; let sec='G';
+  for(let i=1;i<t.length;){ const k=t[i];
+    if(k==='P'||k==='A'||k==='S'){ sec=k; i++; continue; }
+    out[sec][k]=t[i+1]; i+=2; }
+  return out.P;
+}
+function drawCrosshair(cv, code){
+  const P = parseCode(code); const g = (k,d)=> P[k]!==undefined ? parseFloat(P[k]) : d;
+  const dpr = window.devicePixelRatio||1; const w = cv.clientWidth||260, h = 150;
+  cv.width = w*dpr; cv.height = h*dpr; const c = cv.getContext('2d'); c.scale(dpr,dpr);
+  const S = 3; const cx = Math.round(w/2), cy = Math.round(h/2);
+  let col = XCOL[g('c',0)] || '#ffffff';
+  if(g('c',0)===8 && P.u) col = '#'+P.u.slice(0,6);
+  const outline = g('h',1)===1, ot = g('t',1), oo = g('o',0.5);
+  function rect(x,y,rw,rh,alpha){
+    if(outline){ c.globalAlpha = oo; c.fillStyle='#000'; c.fillRect(x-ot*S,y-ot*S,rw+2*ot*S,rh+2*ot*S); }
+    c.globalAlpha = alpha; c.fillStyle = col; c.fillRect(x,y,rw,rh);
+  }
+  function lines(pre, defT, defL, defO, defA){
+    if(g(pre+'b',1)!==1) return;
+    const th = g(pre+'t',defT)*S, len = g(pre+'l',defL)*S, vl = (g(pre+'g',0)===1 ? g(pre+'v',defL) : g(pre+'l',defL))*S;
+    const off = g(pre+'o',defO)*S, a = g(pre+'a',defA);
+    if(th<=0) return;
+    if(len>0){ rect(cx+off, cy-th/2, len, th, a); rect(cx-off-len, cy-th/2, len, th, a); }
+    if(vl>0){ rect(cx-th/2, cy-off-vl, th, vl, a); rect(cx-th/2, cy+off, th, vl, a); }
+  }
+  lines('0',2,6,3,0.8);
+  lines('1',2,2,10,0.35);
+  if(g('d',0)===1){ const z = g('z',2)*S; rect(cx-z/2, cy-z/2, z, z, g('a',1)); }
+  c.globalAlpha = 1;
+}
+function renderCrosshairs(){
+  $('#xGrid').innerHTML = CROSSHAIRS.map((x,i)=>`
+    <article class="xh">
+      <canvas id="xc${i}" aria-label="Aperçu du crosshair de ${x.who}"></canvas>
+      <div class="bd">
+        <div class="who"><b>${x.who}</b><span>${x.note}</span></div>
+        <code id="code${i}">${x.code}</code>
+        <button class="copy" data-copy="${i}">Copier le code</button>
+      </div>
+    </article>`).join('');
+  CROSSHAIRS.forEach((x,i)=>drawCrosshair(document.getElementById('xc'+i), x.code));
+}
+async function copyCode(i, btn){
+  const txt = CROSSHAIRS[i].code;
+  try{ await navigator.clipboard.writeText(txt); btn.classList.add('ok'); btn.textContent='Copié ✓'; toast('Code de '+CROSSHAIRS[i].who+' copié');
+    setTimeout(()=>{btn.classList.remove('ok');btn.textContent='Copier le code';},1600); }
+  catch{ const r=document.createRange(); r.selectNodeContents(document.getElementById('code'+i)); const s=getSelection(); s.removeAllRanges(); s.addRange(r); toast('Code sélectionné : fais Ctrl+C'); }
+}
+
+/* ================================================================
+   SENSI
+   ================================================================ */
+function renderSens(){
+  const dpi = parseFloat($('#dpi').value)||0, sens = parseFloat($('#sens').value)||0;
+  const e = dpi*sens; const cm = e>0 ? 360/(0.07*e)*2.54 : 0;
+  $('#edpi').textContent = fmt(e, e%1?1:0);
+  $('#cm360').textContent = fmt(cm,1);
+  const pos = v => Math.max(0,Math.min(100,(v-100)/700*100));
+  $('#meMark').style.left = pos(e)+'%';
+  const cs = parseFloat($('#cssens').value)||0; $('#csout').textContent = fmt(cs/3.181818,3);
+}
+function renderPros(){
+  const e = PROS.map(p=>p[1]*p[2]); const lo=Math.min(...e), hi=Math.max(...e);
+  const pos = v => Math.max(0,Math.min(100,(v-100)/700*100));
+  $('#proZone').style.left = pos(lo)+'%'; $('#proZone').style.width = (pos(hi)-pos(lo))+'%';
+  $('#proTable').innerHTML = PROS.map(([n,d,s])=>`<tr><td class="p">${n}</td><td>${d}</td><td>${fmt(s,s<0.1?3:3).replace(/0+$/,'').replace(/,$/,'')}</td><td class="e">${fmt(d*s, (d*s)%1?1:0)}</td></tr>`).join('');
+}
+
+/* ================================================================
+   RANGS
+   ================================================================ */
+function renderRanks(){
+  if(!TIERS.length){ $('#ranks').hidden = true; return; }
+  // une icône par palier (le rang 1 de chaque division)
+  const seen = new Set(); const pick = [];
+  TIERS.forEach(t=>{ if(!t.largeIcon) return; const div = t.divisionName; if(seen.has(div)) return; seen.add(div); pick.push(t); });
+  $('#ranks').innerHTML = pick.map(t=>`<div class="rank"><img src="${t.largeIcon}" alt="" loading="lazy"><b>${(t.divisionName||'').toLowerCase().replace(/^./,c=>c.toUpperCase())}</b></div>`).join('');
+}
+
+/* ================================================================
+   ÉVÉNEMENTS
+   ================================================================ */
+document.addEventListener('click', e=>{
+  const ch = e.target.closest('[data-role]'); if(ch){ roleFilter = ch.dataset.role; renderRoleFilters(); renderAgents(); return; }
+  const ag = e.target.closest('[data-agent]'); if(ag){ openAgent(ag.dataset.agent); return; }
+  const mt = e.target.closest('[data-map]'); if(mt){ mapIdx = +mt.dataset.map; renderMapTabs(); renderMap(); return; }
+  const cp = e.target.closest('[data-copy]'); if(cp){ copyCode(+cp.dataset.copy, cp); return; }
+  if(e.target.id==='drawer') closeAgent();
+});
+document.addEventListener('keydown', e=>{
+  if(e.key==='Escape' && !$('#drawer').hidden) closeAgent();
+  if((e.key==='ArrowRight'||e.key==='ArrowLeft') && document.activeElement && document.activeElement.classList.contains('maptab')){
+    mapIdx = (mapIdx + (e.key==='ArrowRight'?1:-1) + MAPS.length) % MAPS.length; renderMapTabs(); renderMap();
+    const t = document.querySelector(`[data-map="${mapIdx}"]`); t.focus(); t.scrollIntoView({block:'nearest',inline:'nearest'});
+  }
+});
+['dpi','sens','cssens'].forEach(id=>$('#'+id).addEventListener('input', renderSens));
+// surlignage du menu selon la section visible
+const secs = [...document.querySelectorAll('main section')];
+const links = [...document.querySelectorAll('.nav ul a')];
+const io = new IntersectionObserver(es=>{ es.forEach(en=>{ if(en.isIntersecting){ links.forEach(l=>l.classList.toggle('on', l.getAttribute('href')==='#'+en.target.id)); } }); },{rootMargin:'-45% 0px -50% 0px'});
+secs.forEach(s=>io.observe(s));
+window.addEventListener('resize', ()=>CROSSHAIRS.forEach((x,i)=>drawCrosshair(document.getElementById('xc'+i), x.code)));
+
+/* ================================================================
+   DÉMARRAGE — la page s'affiche tout de suite, les images arrivent ensuite
+   ================================================================ */
+AGENTS = FALLBACK_AGENTS.map(([name,role])=>({name,role,roleFr:ROLE_FR[role],abilities:[]}));
+AGENTS.forEach(a=>byName[norm(a.name)]=a);
+renderRoleFilters(); renderAgents(); renderMapTabs(); renderMap(); renderCrosshairs(); renderSens(); renderPros();
+loadAll().then(()=>{ renderHero(); renderRoleFilters(); renderAgents(); renderMap(); renderRanks(); }).catch(()=>{});
+</script>
+</body>
+</html>
