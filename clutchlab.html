@@ -1,0 +1,1424 @@
+<!doctype html>
+<html lang="fr">
+<head>
+<meta charset="utf-8">
+<meta name="viewport" content="width=device-width, initial-scale=1, viewport-fit=cover">
+<title>Clutch Lab</title>
+<meta name="description" content="Guide Valorant en français : setups et lineups sur les minimaps officielles, vidéos, agents, méta par map, crosshairs des pros, sensibilité et méthode pour monter en rang.">
+<link rel="preconnect" href="https://fonts.googleapis.com">
+<link rel="preconnect" href="https://fonts.gstatic.com" crossorigin>
+<link href="https://fonts.googleapis.com/css2?family=Barlow+Condensed:ital,wght@0,500;0,600;0,700;0,800;1,700&family=Barlow:wght@400;500;600&family=JetBrains+Mono:wght@500;600&display=swap" rel="stylesheet">
+<style>
+/* Clutch Lab — salle de briefing : bandes pleine largeur, angles coupés façon HUD,
+   données en monospace. Rouge = attaque / action, cyan = défense. */
+:root{
+  --ink:#0d1319; --panel:#141c24; --panel2:#1b2530; --line:#283441;
+  --bone:#ece8e1; --mute:#8d99a6; --red:#ff4655; --cyan:#45d6c5; --gold:#e8c26b;
+  --k-smoke:#b9a7ff; --k-molly:#ff8a4c; --k-trap:#e8c26b; --k-recon:#62b6ff;
+  --f-display:"Barlow Condensed","Arial Narrow",Arial,sans-serif;
+  --f-body:"Barlow",system-ui,-apple-system,"Segoe UI",sans-serif;
+  --f-mono:"JetBrains Mono",ui-monospace,SFMono-Regular,Menlo,monospace;
+  --cut:14px; --navh:62px;
+  color-scheme:dark;
+}
+*{box-sizing:border-box}
+[hidden]{display:none!important}
+html{scroll-behavior:smooth}
+@media (prefers-reduced-motion:reduce){html{scroll-behavior:auto}*{animation:none!important;transition:none!important}}
+body{margin:0;background:var(--ink);color:var(--bone);font:16px/1.55 var(--f-body);-webkit-font-smoothing:antialiased;overflow-x:hidden}
+img{max-width:100%;display:block}
+a{color:inherit}
+button{font:inherit;color:inherit}
+:focus-visible{outline:2px solid var(--red);outline-offset:2px}
+.wrap{max-width:1240px;margin:0 auto;padding-left:max(20px,env(safe-area-inset-left,0px));padding-right:max(20px,env(safe-area-inset-right,0px))}
+.eyebrow{font:600 12px/1 var(--f-mono);letter-spacing:.16em;text-transform:uppercase;color:var(--red)}
+.h2{font:800 clamp(38px,6vw,66px)/.92 var(--f-display);text-transform:uppercase;letter-spacing:.005em;margin:10px 0 0;text-wrap:balance}
+.lead{color:var(--mute);max-width:64ch;margin:14px 0 0}
+.cut{clip-path:polygon(0 0,calc(100% - var(--cut)) 0,100% var(--cut),100% 100%,var(--cut) 100%,0 calc(100% - var(--cut)))}
+.mono{font-family:var(--f-mono)}
+
+/* ---------- NAV ---------- */
+body::before{content:"";position:fixed;inset:0 0 auto;height:env(safe-area-inset-top,0px);z-index:60;background:var(--ink)}
+.nav{position:sticky;top:env(safe-area-inset-top,0px);z-index:50;background:rgba(13,19,25,.88);backdrop-filter:blur(14px);-webkit-backdrop-filter:blur(14px);border-bottom:1px solid var(--line)}
+.nav .wrap{display:flex;align-items:center;gap:22px;height:var(--navh)}
+.logo{display:flex;align-items:center;gap:10px;text-decoration:none;font:800 24px/1 var(--f-display);letter-spacing:.04em;text-transform:uppercase;flex:none}
+.logo b{color:var(--red);font-weight:800}
+.nav ul{display:flex;gap:2px;list-style:none;margin:0 0 0 auto;padding:0}
+.nav ul a{display:block;padding:8px 11px;text-decoration:none;font:600 15px/1 var(--f-display);letter-spacing:.08em;text-transform:uppercase;color:var(--mute);transition:color .15s;white-space:nowrap}
+.nav ul a:hover,.nav ul a.on{color:var(--bone)}
+.nav ul a.on{box-shadow:inset 0 -2px 0 var(--red)}
+.nav ul a.hot::after{content:"";display:inline-block;width:6px;height:6px;margin-left:6px;vertical-align:2px;background:var(--red);transform:rotate(45deg)}
+.patch{font:600 11px/1 var(--f-mono);letter-spacing:.1em;color:var(--mute);border:1px solid var(--line);padding:7px 9px;white-space:nowrap}
+.patch i{font-style:normal;color:var(--cyan)}
+@media (max-width:1180px){.nav .patch{display:none}}
+@media (max-width:960px){
+  .nav .wrap{height:auto;flex-wrap:wrap;gap:0;padding-block:0}
+  .logo{height:54px}
+  .nav ul{order:3;width:100%;margin:0;overflow-x:auto;scrollbar-width:none;border-top:1px solid var(--line);-webkit-mask-image:linear-gradient(90deg,#000 85%,transparent)}
+  .nav ul::-webkit-scrollbar{display:none}
+  .nav ul a{padding:12px 12px}
+  .nav .patch{display:block;margin-left:auto}
+  :root{--navh:100px}
+}
+
+/* ---------- HERO ---------- */
+.hero{position:relative;overflow:hidden;border-bottom:1px solid var(--line);background:var(--panel)}
+.hero-bg{position:absolute;inset:0;background-size:cover;background-position:center;opacity:.3;filter:saturate(.85)}
+.hero::after{content:"";position:absolute;inset:0;background:linear-gradient(90deg,var(--ink) 18%,rgba(13,19,25,.72) 52%,rgba(13,19,25,.15) 100%),linear-gradient(0deg,var(--ink),transparent 45%)}
+.hero .wrap{position:relative;z-index:2;display:grid;grid-template-columns:minmax(0,1.1fr) minmax(0,.9fr);align-items:end;gap:24px;min-height:580px;padding-block:72px 0}
+.hero h1{font:800 clamp(56px,9.5vw,120px)/.84 var(--f-display);text-transform:uppercase;margin:16px 0 0;letter-spacing:-.005em}
+.hero h1 em{font-style:italic;color:var(--red)}
+.hero p{max-width:54ch;color:#c5cbd1;margin:22px 0 0;font-size:17px}
+.hero-ctas{display:flex;flex-wrap:wrap;gap:12px;margin:30px 0 56px}
+.btn{display:inline-flex;align-items:center;gap:10px;padding:14px 22px;font:700 16px/1 var(--f-display);letter-spacing:.1em;text-transform:uppercase;text-decoration:none;border:0;cursor:pointer;transition:transform .15s,background .15s}
+.btn-red{background:var(--red);color:#fff}
+.btn-red:hover{background:#ff5f6c;transform:translateY(-1px)}
+.btn-ghost{background:transparent;color:var(--bone);box-shadow:inset 0 0 0 1px var(--line)}
+.btn-ghost:hover{box-shadow:inset 0 0 0 1px var(--mute)}
+.hero-agent{position:relative;align-self:end;justify-self:end;width:100%;max-width:520px;aspect-ratio:1/1.05}
+.hero-agent img{position:absolute;bottom:0;right:-6%;width:118%;max-width:none;filter:drop-shadow(0 30px 40px rgba(0,0,0,.6));animation:rise .9s cubic-bezier(.2,.7,.2,1) both}
+@keyframes rise{from{transform:translateY(30px)}to{transform:none}}
+.hero-ph{position:absolute;inset:6% 0 0 8%;overflow:hidden;background:repeating-linear-gradient(-58deg,transparent 0 18px,rgba(255,70,85,.08) 18px 20px),linear-gradient(160deg,#2b2140,#141c24 70%);clip-path:polygon(0 0,calc(100% - 28px) 0,100% 28px,100% 100%,28px 100%,0 calc(100% - 28px))}
+.hero-ph span{position:absolute;right:-4%;bottom:-6%;font:800 clamp(120px,17vw,220px)/.8 var(--f-display);text-transform:uppercase;color:transparent;-webkit-text-stroke:1.5px rgba(236,232,225,.22)}
+.hero-ph i{position:absolute;left:10%;top:14%;width:44%;height:3px;background:var(--red)}
+.hero-tag{position:absolute;left:0;bottom:34%;z-index:3;background:var(--ink);border:1px solid var(--line);padding:12px 14px;min-width:170px}
+.hero-tag .k{font:600 10px/1 var(--f-mono);letter-spacing:.14em;color:var(--mute);text-transform:uppercase}
+.hero-tag .v{font:800 26px/1.05 var(--f-display);text-transform:uppercase;margin-top:6px}
+.hero-tag .s{font:500 12px/1.3 var(--f-mono);color:var(--cyan);margin-top:4px}
+.statbar{position:relative;z-index:2;display:grid;grid-template-columns:repeat(4,1fr);border-top:1px solid var(--line);background:rgba(13,19,25,.9)}
+.statbar div{padding:18px 20px;border-right:1px solid var(--line)}
+.statbar div:last-child{border-right:0}
+.statbar b{display:block;font:800 34px/1 var(--f-display);font-variant-numeric:tabular-nums}
+.statbar span{font:600 11px/1.3 var(--f-mono);letter-spacing:.12em;color:var(--mute);text-transform:uppercase}
+@media (max-width:860px){.hero .wrap{grid-template-columns:1fr;min-height:0;padding-block:48px 0}.hero-agent{justify-self:center;max-width:380px;margin-top:-10px}.hero-tag{bottom:20%}.statbar{grid-template-columns:repeat(2,1fr)}.statbar div:nth-child(2){border-right:0}.statbar div:nth-child(-n+2){border-bottom:1px solid var(--line)}}
+
+/* ---------- SECTIONS ---------- */
+section{padding-block:96px;border-bottom:1px solid var(--line);scroll-margin-top:var(--navh)}
+.sec-head{display:flex;justify-content:space-between;align-items:end;gap:24px;flex-wrap:wrap;margin-bottom:40px}
+.sec-head>div{min-width:0}
+.box{background:var(--panel);border:1px solid var(--line);padding:20px;min-width:0}
+.box h4{margin:0 0 14px;font:700 14px/1 var(--f-display);letter-spacing:.16em;text-transform:uppercase;color:var(--mute)}
+.filters{display:flex;flex-wrap:wrap;gap:6px}
+.chip{display:inline-flex;align-items:center;gap:8px;padding:9px 14px;background:var(--panel);border:1px solid var(--line);font:600 14px/1 var(--f-display);letter-spacing:.1em;text-transform:uppercase;color:var(--mute);cursor:pointer;transition:all .15s;white-space:nowrap}
+.chip img{width:16px;height:16px;opacity:.75}
+.chip i{width:9px;height:9px;background:var(--k,var(--mute));transform:rotate(45deg);flex:none}
+.chip:hover{color:var(--bone)}
+.chip[aria-pressed="true"]{background:var(--bone);color:var(--ink);border-color:var(--bone)}
+.chip[aria-pressed="true"] img{filter:invert(1);opacity:1}
+.seg{display:inline-flex;border:1px solid var(--line)}
+.seg button{padding:10px 16px;background:var(--panel);border:0;border-right:1px solid var(--line);font:700 14px/1 var(--f-display);letter-spacing:.12em;text-transform:uppercase;color:var(--mute);cursor:pointer}
+.seg button:last-child{border-right:0}
+.seg button[aria-pressed="true"]{color:var(--ink);background:var(--bone)}
+.seg button[data-side="atk"][aria-pressed="true"]{background:var(--red);color:#fff}
+.seg button[data-side="def"][aria-pressed="true"]{background:var(--cyan);color:var(--ink)}
+
+/* ---------- AGENTS ---------- */
+.agents{display:grid;grid-template-columns:repeat(auto-fill,minmax(160px,1fr));gap:12px}
+.ag{position:relative;aspect-ratio:3/4;overflow:hidden;cursor:pointer;border:0;padding:0;text-align:left;background:var(--panel2);transition:transform .2s}
+.ag:hover{transform:translateY(-3px)}
+.ag .bgfx{position:absolute;inset:0;opacity:.85}
+.ag img.port{position:absolute;bottom:0;left:50%;transform:translateX(-50%) scale(1.02);width:140%;max-width:none;transition:transform .35s cubic-bezier(.2,.7,.2,1)}
+.ag:hover img.port{transform:translateX(-50%) scale(1.08)}
+.ag .meta{position:absolute;inset:auto 0 0 0;padding:28px 12px 12px;background:linear-gradient(0deg,rgba(13,19,25,.96),transparent)}
+.ag .nm{font:800 24px/1 var(--f-display);text-transform:uppercase}
+.ag .rl{display:flex;align-items:center;gap:6px;font:600 11px/1 var(--f-mono);letter-spacing:.1em;color:#cfd5da;text-transform:uppercase;margin-top:6px}
+.ag .rl img{width:13px;height:13px}
+.ag .mono-fallback{position:absolute;inset:0;display:grid;place-items:center;font:800 60px/1 var(--f-display);color:rgba(236,232,225,.18)}
+.ag .nset{position:absolute;top:10px;left:10px;font:600 10px/1 var(--f-mono);letter-spacing:.08em;background:rgba(13,19,25,.78);border:1px solid var(--line);padding:5px 6px;color:var(--bone)}
+.diff{position:absolute;top:10px;right:10px;display:flex;gap:3px}
+.diff i{width:6px;height:14px;background:rgba(236,232,225,.25);transform:skewX(-14deg)}
+.diff i.on{background:var(--bone)}
+
+/* ---------- DRAWER AGENT ---------- */
+.drawer{position:fixed;inset:0;z-index:80;display:flex;justify-content:flex-end;background:rgba(5,8,11,.65);backdrop-filter:blur(4px)}
+.drawer-in{width:min(600px,100%);height:100%;overflow-y:auto;background:var(--ink);border-left:1px solid var(--line);animation:slide .3s cubic-bezier(.2,.7,.2,1)}
+@keyframes slide{from{transform:translateX(40px);opacity:.4}to{transform:none;opacity:1}}
+.dr-top{position:relative;height:360px;overflow:hidden}
+.dr-top .bgfx{position:absolute;inset:0}
+.dr-top img{position:absolute;bottom:-20px;right:-30px;height:420px;width:auto;max-width:none}
+.dr-top::after{content:"";position:absolute;inset:0;background:linear-gradient(0deg,var(--ink) 4%,transparent 55%)}
+.dr-close{position:absolute;top:calc(14px + env(safe-area-inset-top,0px));right:calc(14px + env(safe-area-inset-right,0px));z-index:3;width:40px;height:40px;background:rgba(13,19,25,.8);border:1px solid var(--line);cursor:pointer;font-size:18px}
+.dr-title{position:absolute;left:24px;bottom:18px;z-index:2}
+.dr-title h3{margin:6px 0 0;font:800 64px/.9 var(--f-display);text-transform:uppercase}
+.dr-body{padding:8px 24px calc(40px + env(safe-area-inset-bottom,0px))}
+.dr-body h4{font:700 15px/1 var(--f-display);letter-spacing:.14em;text-transform:uppercase;color:var(--mute);margin:32px 0 12px}
+.tipbox{border-left:2px solid var(--red);padding:12px 16px;background:var(--panel);color:#d8dce0}
+.plan{display:grid;grid-template-columns:1fr 1fr;gap:1px;background:var(--line);border:1px solid var(--line)}
+.plan div{background:var(--panel);padding:14px 14px 16px;min-width:0}
+.plan span{display:block;font:600 10px/1 var(--f-mono);letter-spacing:.14em;text-transform:uppercase;margin-bottom:8px}
+.plan p{margin:0;font-size:14px;line-height:1.5;color:#d3d8dc}
+.plan .atk span{color:var(--red)}.plan .def span{color:var(--cyan)}.plan .err span{color:var(--gold)}.plan .drill span{color:var(--bone)}
+@media (max-width:520px){.plan{grid-template-columns:1fr}}
+.abil{display:grid;grid-template-columns:44px 1fr;gap:12px;padding:12px 0;border-bottom:1px solid var(--line)}
+.abil:last-child{border-bottom:0}
+.abil .ic{width:44px;height:44px;background:var(--panel2);display:grid;place-items:center;position:relative}
+.abil .ic img{width:30px;height:30px}
+.abil .key{position:absolute;right:-4px;bottom:-4px;background:var(--bone);color:var(--ink);font:700 10px/1 var(--f-mono);padding:3px 4px}
+.abil .key.x{background:var(--gold)}
+.abil b{font:700 18px/1.1 var(--f-display);text-transform:uppercase;letter-spacing:.02em}
+.abil p{margin:4px 0 0;color:var(--mute);font-size:14px;line-height:1.45}
+.bestmaps{display:flex;flex-wrap:wrap;gap:8px}
+.bestmaps span{font:600 13px/1 var(--f-display);letter-spacing:.1em;text-transform:uppercase;padding:8px 12px;background:var(--panel2);border:1px solid var(--line)}
+.drsetups{display:grid;gap:6px}
+.drsetups button{display:grid;grid-template-columns:auto 1fr auto;gap:12px;align-items:center;text-align:left;padding:10px 12px;background:var(--panel);border:1px solid var(--line);cursor:pointer;transition:border-color .15s}
+.drsetups button:hover{border-color:var(--mute)}
+.drsetups .mp{font:800 16px/1 var(--f-display);text-transform:uppercase;min-width:64px}
+.drsetups .tt{font-size:14px;color:#d3d8dc;min-width:0}
+.drsetups .sd{font:600 10px/1 var(--f-mono);letter-spacing:.1em;text-transform:uppercase}
+.drvids{display:grid;grid-template-columns:repeat(2,minmax(0,1fr));gap:8px}
+
+/* ---------- MAPS ---------- */
+.maptabs{display:flex;gap:0;overflow-x:auto;scroll-snap-type:x mandatory;border:1px solid var(--line);margin-bottom:24px;scrollbar-width:none}
+.maptabs::-webkit-scrollbar{display:none}
+.maptab{flex:1 0 auto;scroll-snap-align:start;min-width:118px;padding:14px 18px;background:var(--panel);border:0;border-right:1px solid var(--line);cursor:pointer;font:700 18px/1 var(--f-display);letter-spacing:.1em;text-transform:uppercase;color:var(--mute);transition:all .15s;text-align:left}
+.maptab:last-child{border-right:0}
+.maptab small{display:block;font:500 10px/1 var(--f-mono);letter-spacing:.12em;margin-top:6px;color:var(--mute)}
+.maptab[aria-selected="true"]{background:var(--bone);color:var(--ink)}
+.maptab[aria-selected="true"] small{color:#55606b}
+.mapview{display:grid;grid-template-columns:minmax(0,1.35fr) minmax(0,1fr);gap:16px}
+.mapshot{position:relative;min-height:460px;overflow:hidden;background:radial-gradient(circle at 70% 35%,rgba(69,214,197,.10),transparent 45%),repeating-radial-gradient(circle at 70% 35%,transparent 0 22px,rgba(236,232,225,.045) 22px 23px),var(--panel2)}
+.mapshot>img{position:absolute;inset:0;width:100%;height:100%;object-fit:cover;animation:fadein .5s ease both}
+@keyframes fadein{from{opacity:.2}to{opacity:1}}
+.mapshot::after{content:"";position:absolute;inset:0;background:linear-gradient(0deg,rgba(13,19,25,.95),rgba(13,19,25,.1) 55%)}
+.mapshot .cap{position:absolute;left:24px;right:24px;bottom:22px;z-index:2;display:flex;justify-content:space-between;align-items:end;gap:16px;flex-wrap:wrap}
+.mapshot h3{margin:0;font:800 clamp(52px,7vw,88px)/.85 var(--f-display);text-transform:uppercase}
+.mapshot .coord{font:500 12px/1.4 var(--f-mono);color:#c9cfd4;letter-spacing:.06em}
+.minimap{position:absolute;top:18px;right:18px;z-index:2;width:130px;height:130px;background:rgba(13,19,25,.75);border:1px solid var(--line);padding:8px}
+.minimap img{width:100%;height:100%;object-fit:contain;opacity:.9}
+.mapside{display:flex;flex-direction:column;gap:16px;min-width:0}
+.picks{display:grid;grid-template-columns:repeat(4,minmax(0,1fr));gap:8px}
+.pick{text-align:center;min-width:0}
+.pick .av{aspect-ratio:1;background:var(--panel2);overflow:hidden;display:grid;place-items:center}
+.pick .av img{width:100%;height:100%;object-fit:cover}
+.ini{font:800 22px/1 var(--f-display);color:var(--mute)}
+.pick b{display:block;font:700 15px/1.1 var(--f-display);text-transform:uppercase;margin-top:8px;overflow:hidden;text-overflow:ellipsis;white-space:nowrap}
+.pick span{display:block;font:500 10px/1.2 var(--f-mono);color:var(--mute);letter-spacing:.08em;text-transform:uppercase;margin-top:3px}
+.comp{display:flex;gap:6px}
+.comp div{flex:1;aspect-ratio:1;background:var(--panel2);overflow:hidden;display:grid;place-items:center;min-width:0}
+.comp img{width:100%;height:100%;object-fit:cover}
+.complbl{font:500 12px/1.4 var(--f-mono);color:var(--mute);margin-top:10px}
+.sidebar{display:flex;height:10px;margin-top:4px}
+.sidebar .a{background:var(--red)}.sidebar .d{background:var(--cyan)}
+.sidelbl{display:flex;justify-content:space-between;font:600 12px/1 var(--f-mono);margin-top:10px}
+.sidelbl .a{color:var(--red)}.sidelbl .d{color:var(--cyan)}
+.maptips{margin:0;padding:0;list-style:none;display:grid;gap:10px}
+.maptips li{display:grid;grid-template-columns:18px 1fr;gap:8px;color:#d3d8dc;font-size:15px}
+.maptips li::before{content:"";width:8px;height:8px;margin-top:8px;background:var(--red);transform:rotate(45deg)}
+.golink{display:flex;justify-content:space-between;align-items:center;gap:12px;padding:16px 20px;background:var(--red);color:#fff;text-decoration:none;font:700 17px/1 var(--f-display);letter-spacing:.1em;text-transform:uppercase;border:0;cursor:pointer;width:100%}
+.golink:hover{background:#ff5f6c}
+@media (max-width:920px){.mapview{grid-template-columns:1fr}.mapshot{min-height:320px}}
+
+/* ---------- SETUPS ---------- */
+.stools{display:flex;flex-wrap:wrap;gap:10px;justify-content:space-between;align-items:center;margin-bottom:16px}
+.setview{display:grid;grid-template-columns:minmax(0,1.05fr) minmax(0,1fr);gap:16px;align-items:start}
+.board{position:relative;aspect-ratio:1;background:
+  linear-gradient(rgba(236,232,225,.035) 1px,transparent 1px) 0 0/8.333% 8.333%,
+  linear-gradient(90deg,rgba(236,232,225,.035) 1px,transparent 1px) 0 0/8.333% 8.333%,
+  radial-gradient(circle at 50% 50%,#18222c,#10171e 75%);
+  border:1px solid var(--line);overflow:hidden;position:sticky;top:calc(var(--navh) + 16px)}
+.board .hud{position:absolute;inset:10px 12px auto;display:flex;justify-content:space-between;align-items:center;z-index:5;pointer-events:none}
+.board .hud b{font:800 30px/1 var(--f-display);text-transform:uppercase;letter-spacing:.02em}
+.board .hud .tg{pointer-events:auto;font:600 10px/1 var(--f-mono);letter-spacing:.12em;text-transform:uppercase;padding:7px 8px;background:rgba(13,19,25,.8);border:1px solid var(--line);color:var(--mute);cursor:pointer}
+.board .hud .tg[aria-pressed="true"]{color:var(--bone);border-color:var(--mute)}
+.mmwrap{position:absolute;inset:7% 5% 5%}
+.mmwrap>img{position:absolute;inset:0;width:100%;height:100%;object-fit:contain;opacity:.92;animation:fadein .5s both}
+.co{position:absolute;transform:translate(-50%,-50%);font:600 9.5px/1 var(--f-mono);letter-spacing:.02em;color:rgba(236,232,225,.82);text-shadow:0 0 3px #000,0 0 6px #000;white-space:nowrap;pointer-events:none;transition:opacity .2s}
+.board.nocall .co{opacity:0}
+.mk{position:absolute;z-index:3;width:36px;height:36px;margin:-18px 0 0 -18px;border-radius:50%;background:#0d1319;border:2px solid var(--k);display:grid;place-items:center;cursor:pointer;padding:0;box-shadow:0 4px 12px rgba(0,0,0,.6);transition:transform .2s}
+.mk img{width:22px;height:22px}
+.mk .n{position:absolute;top:-7px;right:-7px;min-width:17px;height:17px;padding:0 3px;background:var(--k);color:var(--ink);font:700 10px/17px var(--f-mono);border-radius:9px;text-align:center}
+.mk .fb{font:800 13px/1 var(--f-display);color:var(--k)}
+.mk:hover,.mk.on{transform:scale(1.22);z-index:4}
+.mk.on::after{content:"";position:absolute;inset:-9px;border-radius:50%;border:2px solid var(--k);animation:ping 1.4s ease-out infinite}
+@keyframes ping{from{opacity:.9;transform:scale(.7)}to{opacity:0;transform:scale(1.5)}}
+.mk.def{border-style:dashed}
+.board-off{position:absolute;inset:0;display:grid;place-items:center;text-align:center;padding:40px}
+.board-off b{display:block;font:800 clamp(64px,10vw,120px)/.85 var(--f-display);text-transform:uppercase;color:transparent;-webkit-text-stroke:1.5px rgba(236,232,225,.2)}
+.board-off p{font:500 12px/1.6 var(--f-mono);color:var(--mute);max-width:34ch;margin:14px auto 0}
+.legend{position:absolute;left:12px;bottom:10px;z-index:5;display:flex;flex-wrap:wrap;gap:10px;font:600 10px/1 var(--f-mono);letter-spacing:.1em;text-transform:uppercase;color:var(--mute)}
+.legend span{display:inline-flex;align-items:center;gap:6px}
+.legend i{width:9px;height:9px;border-radius:50%;background:var(--k)}
+.slist{display:grid;gap:10px;min-width:0}
+.sc{display:grid;grid-template-columns:46px minmax(0,1fr);gap:14px;padding:16px;background:var(--panel);border:1px solid var(--line);border-left:3px solid var(--k);cursor:pointer;transition:background .15s,border-color .15s;text-align:left}
+.sc:hover{background:#17212b}
+.sc.on{background:var(--panel2);border-color:var(--k)}
+.sc .ic{position:relative;width:46px;height:46px;background:var(--panel2);display:grid;place-items:center}
+.sc .ic img{width:30px;height:30px}
+.sc .ic .ini{font-size:16px}
+.sc .ic .ag2{position:absolute;right:-6px;bottom:-6px;width:22px;height:22px;border:1px solid var(--line);background:var(--ink)}
+.sc .num{position:absolute;left:-6px;top:-6px;background:var(--k);color:var(--ink);font:700 10px/1 var(--f-mono);padding:3px 4px}
+.sc .tp{display:flex;flex-wrap:wrap;gap:6px 10px;align-items:center;font:600 10px/1 var(--f-mono);letter-spacing:.1em;text-transform:uppercase}
+.sc .kd{color:var(--k)}
+.sc .sd.atk{color:var(--red)}.sc .sd.def{color:var(--cyan)}
+.sc .wh{color:var(--mute)}
+.sc h4{margin:8px 0 0;font:800 21px/1.05 var(--f-display);text-transform:uppercase;letter-spacing:.01em}
+.sc h4 small{display:block;font:600 11px/1.2 var(--f-mono);letter-spacing:.06em;color:var(--mute);text-transform:none;margin-top:6px}
+.sc p{margin:8px 0 0;font-size:14.5px;line-height:1.5;color:#cfd5da}
+.sc .act{display:flex;flex-wrap:wrap;gap:8px;margin-top:12px}
+.sbtn{display:inline-flex;align-items:center;gap:8px;padding:9px 12px;background:transparent;border:1px solid var(--line);font:700 13px/1 var(--f-display);letter-spacing:.12em;text-transform:uppercase;cursor:pointer;text-decoration:none;color:var(--bone)}
+.sbtn:hover{border-color:var(--bone)}
+.sbtn.play{background:var(--red);border-color:var(--red);color:#fff}
+.sbtn.play:hover{background:#ff5f6c}
+.snote{font:500 12px/1.6 var(--f-mono);color:var(--mute);margin:14px 0 0}
+.empty{padding:28px;border:1px dashed var(--line);color:var(--mute);font:500 13px/1.6 var(--f-mono);text-align:center}
+@media (max-width:960px){.setview{grid-template-columns:1fr}.board{position:relative;top:0}}
+
+/* ---------- VIDÉOS ---------- */
+.vfeat{display:grid;grid-template-columns:minmax(0,1.6fr) minmax(0,1fr);gap:12px;margin-bottom:28px;align-items:start}
+.vfeat .side{display:grid;gap:12px;min-width:0}
+.vc{position:relative;display:flex;flex-direction:column;justify-content:flex-start;align-items:stretch;width:100%;padding:0;border:0;background:var(--panel);cursor:pointer;text-align:left;overflow:hidden;border:1px solid var(--line)}
+.vc .th{position:relative;aspect-ratio:16/9;overflow:hidden;background:var(--bgv,linear-gradient(160deg,#2a3542,#141c24))}
+.vc .th img.t{position:absolute;inset:0;width:100%;height:100%;object-fit:cover;transition:transform .4s cubic-bezier(.2,.7,.2,1)}
+.vc:hover .th img.t{transform:scale(1.05)}
+.vc .th::after{content:"";position:absolute;inset:0;background:linear-gradient(0deg,rgba(13,19,25,.85),transparent 55%)}
+.vc .fbk{position:absolute;inset:0;display:grid;place-items:center}
+.vc .fbk span{font:800 clamp(40px,6vw,72px)/.9 var(--f-display);text-transform:uppercase;color:transparent;-webkit-text-stroke:1.2px rgba(236,232,225,.25)}
+.vc .pl{position:absolute;left:14px;bottom:14px;z-index:2;width:44px;height:44px;background:var(--red);display:grid;place-items:center;clip-path:polygon(0 0,calc(100% - 10px) 0,100% 10px,100% 100%,0 100%)}
+.vc .pl::before{content:"";border-left:13px solid #fff;border-top:8px solid transparent;border-bottom:8px solid transparent;margin-left:3px}
+.vc .agb{position:absolute;right:12px;top:12px;z-index:2;width:38px;height:38px;background:rgba(13,19,25,.8);border:1px solid var(--line);display:grid;place-items:center}
+.vc .agb img{width:30px;height:30px}
+.vc .agb .ini{font-size:14px}
+.vc .bd{padding:14px 14px 16px}
+.vc .bd b{display:block;font:800 21px/1.05 var(--f-display);text-transform:uppercase}
+.vc .bd span{display:block;font:600 10.5px/1.3 var(--f-mono);letter-spacing:.1em;text-transform:uppercase;color:var(--mute);margin-top:6px}
+.vfeat .big .bd b{font-size:clamp(26px,3vw,36px)}
+.vfeat .big .pl{width:64px;height:64px}
+.vfeat .big .pl::before{border-left-width:18px;border-top-width:11px;border-bottom-width:11px}
+.vtag{position:absolute;left:14px;top:14px;z-index:2;font:700 11px/1 var(--f-mono);letter-spacing:.12em;text-transform:uppercase;background:var(--gold);color:var(--ink);padding:6px 8px}
+.drvids .vc .fbk span{font-size:30px}
+.vgrid{display:grid;grid-template-columns:repeat(auto-fill,minmax(250px,1fr));gap:12px;margin-top:16px}
+@media (max-width:860px){.vfeat{grid-template-columns:1fr}}
+.vmodal{position:fixed;inset:0;z-index:95;background:rgba(5,8,11,.88);display:grid;place-items:center;padding:max(16px,env(safe-area-inset-top,0px)) max(16px,env(safe-area-inset-right,0px)) max(16px,env(safe-area-inset-bottom,0px)) max(16px,env(safe-area-inset-left,0px))}
+.vm-in{width:min(1100px,100%);background:var(--ink);border:1px solid var(--line)}
+.vm-frame{aspect-ratio:16/9;background:#000}
+.vm-frame iframe{width:100%;height:100%;border:0;display:block}
+.vm-bar{display:flex;align-items:center;gap:12px;padding:12px 14px;flex-wrap:wrap}
+.vm-bar b{font:800 20px/1.1 var(--f-display);text-transform:uppercase;margin-right:auto;min-width:0}
+.vm-bar button{width:40px;height:40px;background:var(--panel);border:1px solid var(--line);cursor:pointer;font-size:16px}
+
+/* ---------- CROSSHAIRS ---------- */
+.xtools{display:flex;flex-wrap:wrap;gap:10px;align-items:center}
+.xtools .lbl{font:600 11px/1 var(--f-mono);letter-spacing:.14em;text-transform:uppercase;color:var(--mute);margin-right:4px}
+.xgrid{display:grid;grid-template-columns:repeat(auto-fill,minmax(280px,1fr));gap:12px}
+.xh{background:var(--panel);border:1px solid var(--line);display:flex;flex-direction:column;min-width:0}
+.xprev{position:relative;height:190px;overflow:hidden;background:var(--xbg);background-size:cover;background-position:center}
+.xprev canvas.real{position:absolute;left:50%;top:50%;transform:translate(-50%,-50%);image-rendering:pixelated}
+.xprev .loupe{position:absolute;right:10px;top:10px;width:96px;height:96px;border:1px solid rgba(236,232,225,.35);box-shadow:0 6px 18px rgba(0,0,0,.45);image-rendering:pixelated;background:#222}
+.xprev .zl{position:absolute;right:10px;top:110px;font:600 10px/1 var(--f-mono);letter-spacing:.08em;color:#fff;text-shadow:0 1px 3px #000;width:96px;text-align:center}
+.xprev .rl{position:absolute;left:10px;bottom:10px;font:600 10px/1 var(--f-mono);letter-spacing:.1em;text-transform:uppercase;color:#fff;background:rgba(13,19,25,.7);padding:5px 6px}
+.xh .bd{padding:16px;display:flex;flex-direction:column;gap:12px;flex:1}
+.xh .who{display:flex;justify-content:space-between;align-items:baseline;gap:8px}
+.xh .who b{font:800 26px/1 var(--f-display);text-transform:uppercase}
+.xh .who span{font:500 11px/1 var(--f-mono);color:var(--mute);letter-spacing:.08em}
+.params{display:grid;grid-template-columns:auto 1fr;gap:6px 12px;margin:0;font:500 12px/1.35 var(--f-mono)}
+.params dt{color:var(--mute);text-transform:uppercase;letter-spacing:.08em;font-size:10.5px;padding-top:1px}
+.params dd{margin:0;color:var(--bone);min-width:0}
+.params .sw{display:inline-block;width:11px;height:11px;vertical-align:-1px;margin-right:6px;border:1px solid rgba(0,0,0,.6);box-shadow:0 0 0 1px rgba(236,232,225,.25)}
+.params .off{color:#5d6976}
+.xh code{display:block;font:500 11.5px/1.5 var(--f-mono);color:#b9c1c9;background:var(--ink);border:1px solid var(--line);padding:10px;word-break:break-all}
+.copy{align-self:flex-start;display:inline-flex;align-items:center;gap:8px;padding:10px 14px;background:transparent;border:1px solid var(--line);font:700 14px/1 var(--f-display);letter-spacing:.12em;text-transform:uppercase;cursor:pointer;transition:all .15s;margin-top:auto}
+.copy:hover{border-color:var(--bone)}
+.copy.ok{background:var(--cyan);color:var(--ink);border-color:var(--cyan)}
+.xtest{display:grid;grid-template-columns:minmax(0,1.2fr) minmax(0,1fr);gap:0;margin-top:16px;padding:0}
+.xtest .xprev{height:auto;min-height:300px}
+.xtest .xprev .loupe{width:150px;height:150px}
+.xtest .xprev .zl{top:166px;width:150px}
+.xtest .in{padding:22px;display:flex;flex-direction:column;gap:14px;border-left:1px solid var(--line);min-width:0}
+.xtest textarea{width:100%;min-height:86px;resize:vertical;background:var(--ink);border:1px solid var(--line);color:var(--bone);font:500 13px/1.5 var(--f-mono);padding:12px}
+.xtest textarea:focus{outline:none;border-color:var(--red)}
+.xtest .msg{font:500 12px/1.4 var(--f-mono);color:var(--mute)}
+.xtest .msg.bad{color:var(--red)}
+@media (max-width:860px){.xtest{grid-template-columns:1fr}.xtest .in{border-left:0;border-top:1px solid var(--line)}}
+.howto{margin-top:20px;font:500 13px/1.6 var(--f-mono);color:var(--mute)}
+.howto b{color:var(--bone);font-weight:600}
+
+/* ---------- SENSI ---------- */
+.sensgrid{display:grid;grid-template-columns:minmax(0,1fr) minmax(0,1.15fr);gap:16px}
+.calc label{display:block;font:600 11px/1 var(--f-mono);letter-spacing:.14em;text-transform:uppercase;color:var(--mute);margin-bottom:8px}
+.calc input{width:100%;background:var(--ink);border:1px solid var(--line);color:var(--bone);font:600 22px/1 var(--f-mono);padding:14px;font-variant-numeric:tabular-nums}
+.calc input:focus{outline:none;border-color:var(--red)}
+.calc .row{display:grid;grid-template-columns:1fr 1fr;gap:12px}
+.out{display:grid;grid-template-columns:1fr 1fr;gap:1px;background:var(--line);margin-top:18px;border:1px solid var(--line)}
+.out div{background:var(--panel2);padding:18px}
+.out b{display:block;font:800 44px/1 var(--f-display);font-variant-numeric:tabular-nums}
+.out span{font:600 11px/1.3 var(--f-mono);letter-spacing:.12em;color:var(--mute);text-transform:uppercase}
+.scale{position:relative;height:38px;margin-top:22px}
+.scale .track{position:absolute;left:0;right:0;top:14px;height:8px;background:linear-gradient(90deg,var(--cyan),#7d8a96 50%,var(--red))}
+.scale .pro{position:absolute;top:10px;height:16px;background:rgba(236,232,225,.18);border:1px dashed rgba(236,232,225,.5)}
+.scale .me{position:absolute;top:4px;width:3px;height:28px;background:var(--bone);transform:translateX(-50%);transition:left .25s}
+.scalelbl{display:flex;justify-content:space-between;font:500 11px/1 var(--f-mono);color:var(--mute)}
+.cs{margin-top:22px;padding-top:18px;border-top:1px solid var(--line)}
+table{width:100%;border-collapse:collapse}
+th,td{text-align:left;padding:13px 10px;border-bottom:1px solid var(--line);font-variant-numeric:tabular-nums}
+th{font:600 11px/1 var(--f-mono);letter-spacing:.12em;text-transform:uppercase;color:var(--mute)}
+td{font:500 15px/1.2 var(--f-mono)}
+td.p{font:800 20px/1 var(--f-display);text-transform:uppercase;letter-spacing:.02em}
+td.e{color:var(--bone);font-weight:600}
+.src{font:500 11px/1.5 var(--f-mono);color:var(--mute);margin-top:12px}
+.tblwrap{overflow-x:auto}
+@media (max-width:880px){.sensgrid{grid-template-columns:1fr}}
+
+/* ---------- ÉCO ---------- */
+.ecogrid{display:grid;grid-template-columns:repeat(4,minmax(0,1fr));gap:1px;background:var(--line);border:1px solid var(--line)}
+.eco{background:var(--panel);padding:22px;min-width:0}
+.eco .v{font:800 40px/1 var(--f-display);font-variant-numeric:tabular-nums}
+.eco .v small{font-size:20px;color:var(--mute);margin-left:2px}
+.eco .k{font:600 11px/1.4 var(--f-mono);letter-spacing:.1em;text-transform:uppercase;color:var(--mute);margin-top:8px}
+.eco.red .v{color:var(--red)}
+@media (max-width:800px){.ecogrid{grid-template-columns:repeat(2,minmax(0,1fr))}}
+
+/* ---------- CONSEILS ---------- */
+.routine{display:grid;grid-template-columns:repeat(4,minmax(0,1fr));border:1px solid var(--line);margin-top:24px}
+.routine div{padding:20px;border-right:1px solid var(--line);background:var(--panel);min-width:0;position:relative}
+.routine div:last-child{border-right:0}
+.routine .t{font:600 11px/1 var(--f-mono);letter-spacing:.12em;color:var(--red)}
+.routine b{display:block;font:800 24px/1 var(--f-display);text-transform:uppercase;margin-top:10px}
+.routine p{margin:8px 0 0;font-size:14px;color:#cfd5da;line-height:1.5}
+.routine .bar{position:absolute;left:0;top:0;height:3px;background:var(--red)}
+@media (max-width:860px){.routine{grid-template-columns:1fr 1fr}.routine div:nth-child(2){border-right:0}.routine div:nth-child(-n+2){border-bottom:1px solid var(--line)}}
+@media (max-width:480px){.routine{grid-template-columns:1fr}.routine div{border-right:0;border-bottom:1px solid var(--line)}}
+.tips{display:grid;grid-template-columns:repeat(2,minmax(0,1fr));gap:16px;margin-top:16px}
+.tip{background:var(--panel);border:1px solid var(--line);padding:26px;min-width:0}
+.tip h3{margin:0;font:800 30px/1 var(--f-display);text-transform:uppercase}
+.tip .tg{font:600 11px/1 var(--f-mono);letter-spacing:.14em;color:var(--red);text-transform:uppercase}
+.tip ul{margin:16px 0 0;padding:0;list-style:none;display:grid;gap:12px}
+.tip li{color:#d0d5da;font-size:15px;padding-left:22px;position:relative}
+.tip li::before{content:"";position:absolute;left:0;top:10px;width:10px;height:2px;background:var(--red)}
+.tip li b{color:var(--bone)}
+@media (max-width:760px){.tips{grid-template-columns:1fr}}
+.ranks{display:flex;gap:10px;overflow-x:auto;padding-bottom:8px;scroll-snap-type:x mandatory}
+.rank{flex:0 0 108px;scroll-snap-align:start;text-align:center;background:var(--panel);border:1px solid var(--line);padding:14px 8px}
+.rank img{width:62px;height:62px;margin:0 auto;object-fit:contain}
+.rank b{display:block;font:700 15px/1.1 var(--f-display);text-transform:uppercase;margin-top:10px}
+
+/* ---------- FOOTER ---------- */
+footer{padding-block:48px calc(48px + env(safe-area-inset-bottom,0px))}
+footer .wrap{display:grid;grid-template-columns:1fr auto;gap:24px;align-items:start}
+footer p{margin:0;max-width:72ch;font-size:13px;color:var(--mute);line-height:1.6}
+footer .sources{margin-top:14px;font:500 12px/1.7 var(--f-mono);color:var(--mute)}
+footer .sources a{color:#b8c0c8}
+@media (max-width:700px){footer .wrap{grid-template-columns:1fr}}
+.toast{position:fixed;left:50%;bottom:calc(24px + env(safe-area-inset-bottom,0px));transform:translateX(-50%);z-index:99;background:var(--bone);color:var(--ink);font:700 15px/1 var(--f-display);letter-spacing:.1em;text-transform:uppercase;padding:14px 20px;opacity:0;pointer-events:none;transition:opacity .2s}
+.toast.on{opacity:1}
+</style>
+</head>
+<body>
+
+<nav class="nav" aria-label="Navigation principale">
+  <div class="wrap">
+    <a class="logo" href="#top" aria-label="Clutch Lab, accueil">
+      <svg width="26" height="26" viewBox="0 0 26 26" aria-hidden="true"><path d="M2 2h9l13 22h-9z" fill="#ff4655"/><path d="M24 2v11l-6.5-11z" fill="#ece8e1"/></svg>
+      <span>Clutch<b>Lab</b></span>
+    </a>
+    <ul>
+      <li><a href="#agents">Agents</a></li>
+      <li><a href="#maps">Maps</a></li>
+      <li><a href="#setups" class="hot">Setups</a></li>
+      <li><a href="#videos">Vidéos</a></li>
+      <li><a href="#crosshairs">Crosshairs</a></li>
+      <li><a href="#sensi">Sensi</a></li>
+      <li><a href="#economie">Économie</a></li>
+      <li><a href="#conseils">Conseils</a></li>
+    </ul>
+    <div class="patch">MÉTA <i>PATCH 13.10</i></div>
+  </div>
+</nav>
+
+<header class="hero" id="top">
+  <div class="hero-bg" id="heroBg"></div>
+  <div class="wrap">
+    <div>
+      <div class="eyebrow">Guide Valorant · V26 Acte 6</div>
+      <h1>Gagne tes<br>rounds <em>avant</em><br>le premier tir.</h1>
+      <p>Les setups et lineups de chaque map sur les minimaps officielles, les vidéos pour les apprendre, les agents à jouer, les crosshairs des pros et la méthode pour passer de Platine à Immortel.</p>
+      <div class="hero-ctas">
+        <a class="btn btn-red cut" href="#setups">Setups &amp; lineups →</a>
+        <a class="btn btn-ghost" href="#videos">Vidéos</a>
+        <a class="btn btn-ghost" href="#crosshairs">Crosshairs</a>
+      </div>
+    </div>
+    <div class="hero-agent" id="heroAgent">
+      <div class="hero-ph" id="heroPh" aria-hidden="true"><i></i><span>Omen</span></div>
+      <div class="hero-tag cut">
+        <div class="k">Agent le plus joué en pro</div>
+        <div class="v" id="heroName">Omen</div>
+        <div class="s">Top pick · 5 maps sur 7</div>
+      </div>
+    </div>
+  </div>
+  <div class="statbar wrap" style="padding-left:0;padding-right:0">
+    <div><b>7</b><span>Maps en ranked</span></div>
+    <div><b id="statAgents">27</b><span>Agents jouables</span></div>
+    <div><b id="statSetups">0</b><span>Setups sur minimap</span></div>
+    <div><b id="statVideos">0</b><span>Vidéos de lineups</span></div>
+  </div>
+</header>
+
+<main>
+<!-- ===================== AGENTS ===================== -->
+<section id="agents">
+  <div class="wrap">
+    <div class="sec-head">
+      <div>
+        <div class="eyebrow">01 · Roster</div>
+        <h2 class="h2">Les agents</h2>
+        <p class="lead">Clique sur un agent : compétences, plan de progression en attaque et en défense, erreur à éviter, exercice, et ses setups sur chaque map. Les barres indiquent la difficulté.</p>
+      </div>
+      <div class="filters" id="roleFilters" role="group" aria-label="Filtrer par rôle"></div>
+    </div>
+    <div class="agents" id="agentGrid"></div>
+  </div>
+</section>
+
+<!-- ===================== MAPS ===================== -->
+<section id="maps">
+  <div class="wrap">
+    <div class="sec-head">
+      <div>
+        <div class="eyebrow">02 · Pool compétitif</div>
+        <h2 class="h2">La méta par map</h2>
+        <p class="lead">Le meilleur choix par rôle en solo queue, la compo des pros, et le côté qui gagne le plus en ranked.</p>
+      </div>
+    </div>
+    <div class="maptabs" id="mapTabs" role="tablist" aria-label="Choisir une map"></div>
+    <div class="mapview" id="mapView"></div>
+  </div>
+</section>
+
+<!-- ===================== SETUPS ===================== -->
+<section id="setups">
+  <div class="wrap">
+    <div class="sec-head">
+      <div>
+        <div class="eyebrow">03 · Utilitaires</div>
+        <h2 class="h2">Setups &amp; lineups</h2>
+        <p class="lead">Où poser tes pièges en défense, où lancer tes smokes et tes mollies en attaque. Chaque marqueur sur la minimap officielle montre où l'utilitaire doit atterrir ; l'endroit exact d'où le lancer est dans la vidéo du lineup.</p>
+      </div>
+    </div>
+    <div class="maptabs" id="sMapTabs" role="tablist" aria-label="Map des setups"></div>
+    <div class="stools">
+      <div class="seg" role="group" aria-label="Côté" id="sSide">
+        <button data-side="all" aria-pressed="true">Tout</button>
+        <button data-side="atk" aria-pressed="false">Attaque</button>
+        <button data-side="def" aria-pressed="false">Défense</button>
+      </div>
+      <div class="filters" id="sKinds" role="group" aria-label="Type d'utilitaire"></div>
+    </div>
+    <div class="setview">
+      <div class="board" id="board"></div>
+      <div>
+        <div class="slist" id="sList"></div>
+        <p class="snote">Astuce : avant ta ranked, lance une partie personnalisée sur la map, active « Utilitaires infinis » et répète chaque lineup 5 fois.</p>
+      </div>
+    </div>
+  </div>
+</section>
+
+<!-- ===================== VIDÉOS ===================== -->
+<section id="videos">
+  <div class="wrap">
+    <div class="sec-head">
+      <div>
+        <div class="eyebrow">04 · Gameplay</div>
+        <h2 class="h2">Vidéos</h2>
+        <p class="lead">Le meilleur niveau du monde pour comprendre les timings, puis les guides de lineups map par map. Les vidéos se lancent directement ici.</p>
+      </div>
+    </div>
+    <div class="vfeat" id="vFeat"></div>
+    <div class="filters" id="vMaps" role="group" aria-label="Filtrer les vidéos par map"></div>
+    <div class="vgrid" id="vGrid"></div>
+  </div>
+</section>
+
+<!-- ===================== CROSSHAIRS ===================== -->
+<section id="crosshairs">
+  <div class="wrap">
+    <div class="sec-head">
+      <div>
+        <div class="eyebrow">05 · Viseur</div>
+        <h2 class="h2">Crosshairs des pros</h2>
+        <p class="lead">Chaque aperçu est dessiné pixel par pixel à partir du code, comme dans le jeu : au centre en taille réelle (1080p), dans la loupe agrandi. Change le fond pour vérifier la visibilité.</p>
+      </div>
+      <div class="xtools"><span class="lbl">Fond</span><div class="filters" id="xBg" role="group" aria-label="Fond de l'aperçu"></div></div>
+    </div>
+    <div class="xgrid" id="xGrid"></div>
+    <div class="box xtest" id="xTest">
+      <div class="xprev" id="xtPrev"><canvas class="real" id="xtReal"></canvas><canvas class="loupe" id="xtZoom"></canvas><div class="zl" id="xtZl"></div><div class="rl">Taille réelle</div></div>
+      <div class="in">
+        <h4 style="margin:0">Teste ton propre code</h4>
+        <textarea id="xtCode" spellcheck="false" aria-label="Code de crosshair"></textarea>
+        <div class="msg" id="xtMsg"></div>
+        <dl class="params" id="xtParams"></dl>
+      </div>
+    </div>
+    <p class="howto">Dans Valorant : <b>Paramètres → Viseur → Profil → icône d'import</b> → colle le code → <b>Importer</b>.</p>
+  </div>
+</section>
+
+<!-- ===================== SENSI ===================== -->
+<section id="sensi">
+  <div class="wrap">
+    <div class="sec-head">
+      <div>
+        <div class="eyebrow">06 · Souris</div>
+        <h2 class="h2">Trouve ta sensi</h2>
+        <p class="lead">La plupart des pros jouent entre 160 et 330 d'eDPI. Une sensi basse aide à viser la tête avec précision ; trop basse, tu perds les duels serrés à côté de toi.</p>
+      </div>
+    </div>
+    <div class="sensgrid">
+      <div class="box calc">
+        <h4>Calculateur</h4>
+        <div class="row">
+          <div><label for="dpi">DPI souris</label><input id="dpi" type="number" inputmode="decimal" value="800" min="100" step="50"></div>
+          <div><label for="sens">Sensi en jeu</label><input id="sens" type="number" inputmode="decimal" value="0.35" min="0.01" step="0.01"></div>
+        </div>
+        <div class="out">
+          <div><b id="edpi">280</b><span>eDPI</span></div>
+          <div><b id="cm360">46,4</b><span>cm pour un 360°</span></div>
+        </div>
+        <div class="scale" aria-hidden="true">
+          <div class="track"></div>
+          <div class="pro" id="proZone"></div>
+          <div class="me" id="meMark"></div>
+        </div>
+        <div class="scalelbl"><span>100 · lent</span><span>Zone des pros</span><span>800 · rapide</span></div>
+        <div class="cs">
+          <label for="cssens">Convertir depuis CS2</label>
+          <input id="cssens" type="number" inputmode="decimal" value="1.1" min="0.01" step="0.01">
+          <p class="src">Sensi Valorant équivalente : <b id="csout" style="color:var(--bone)">0,346</b> (sensi CS2 ÷ 3,18)</p>
+        </div>
+      </div>
+      <div class="box">
+        <h4>Réglages de pros</h4>
+        <div class="tblwrap">
+          <table>
+            <thead><tr><th>Joueur</th><th>DPI</th><th>Sensi</th><th>eDPI</th></tr></thead>
+            <tbody id="proTable"></tbody>
+          </table>
+        </div>
+        <p class="src">Les pros changent souvent de réglages. Relevés : TenZ (prosettings.net, 30/11/2026), Chronicle (sept. 2026), Demon1, Derke, aspas (relevés 2026). Sources en bas de page.</p>
+      </div>
+    </div>
+  </div>
+</section>
+
+<!-- ===================== ÉCONOMIE ===================== -->
+<section id="economie">
+  <div class="wrap">
+    <div class="sec-head">
+      <div>
+        <div class="eyebrow">07 · Crédits</div>
+        <h2 class="h2">Gère l'économie</h2>
+        <p class="lead">Un full buy coûte environ 3 900 crédits (Vandal ou Phantom + bouclier lourd). Si ton équipe ne peut pas tous l'atteindre, économisez ensemble.</p>
+      </div>
+    </div>
+    <div class="ecogrid">
+      <div class="eco red"><div class="v">3 000</div><div class="k">Round gagné</div></div>
+      <div class="eco"><div class="v">1 900<small>→ 2 900</small></div><div class="k">Round perdu (série de défaites)</div></div>
+      <div class="eco"><div class="v">200</div><div class="k">Par élimination</div></div>
+      <div class="eco"><div class="v">300</div><div class="k">Spike posé (toute l'équipe)</div></div>
+      <div class="eco"><div class="v">2 900</div><div class="k">Vandal / Phantom</div></div>
+      <div class="eco"><div class="v">4 700</div><div class="k">Operator</div></div>
+      <div class="eco"><div class="v">1 000</div><div class="k">Bouclier lourd</div></div>
+      <div class="eco"><div class="v">9 000</div><div class="k">Plafond de crédits</div></div>
+    </div>
+  </div>
+</section>
+
+<!-- ===================== CONSEILS ===================== -->
+<section id="conseils">
+  <div class="wrap">
+    <div class="sec-head">
+      <div>
+        <div class="eyebrow">08 · Méthode</div>
+        <h2 class="h2">Monter en rang</h2>
+        <p class="lead">Ce qui sépare les rangs, c'est rarement la visée pure. Ce sont les petites habitudes répétées à chaque round.</p>
+      </div>
+    </div>
+    <div class="ranks" id="ranks" aria-label="Rangs compétitifs"></div>
+    <div class="routine" aria-label="Routine d'échauffement de 20 minutes">
+      <div><i class="bar" style="width:25%"></i><span class="t">00:00 → 05:00</span><b>Champ de tir</b><p>Bots en difficile, 1 balle = 1 tête. Le but : chauffer la main, pas battre un score.</p></div>
+      <div><i class="bar" style="width:75%"></i><span class="t">05:00 → 15:00</span><b>Deathmatch</b><p>Tête uniquement, arrête-toi avant chaque tir. Change d'arme à mi-parcours (Vandal puis Sheriff).</p></div>
+      <div><i class="bar" style="width:40%"></i><span class="t">15:00 → 20:00</span><b>Lineups</b><p>Partie perso sur la map de ta prochaine ranked : répète deux setups de cette page.</p></div>
+      <div><i class="bar" style="width:20%"></i><span class="t">Après la partie</span><b>Revue</b><p>Revois un seul round perdu et note une erreur. Une seule, mais corrigée.</p></div>
+    </div>
+    <div class="tips">
+      <article class="tip"><div class="tg">Visée</div><h3>Le placement d'abord</h3><ul>
+        <li><b>Garde ton viseur à hauteur de tête</b> en permanence, même quand tu marches. Tu n'auras plus qu'à corriger de quelques pixels.</li>
+        <li><b>Arrête-toi avant de tirer.</b> Valorant punit le tir en mouvement : lâche ta touche ou fais un contre-strafe, puis tire.</li>
+        <li><b>Tire en rafales de 2-3 balles</b> au-delà de 15 mètres. Le spray complet ne sert qu'à courte distance.</li>
+        <li><b>Pré-vise les angles</b> que tu vas croiser : ton viseur doit déjà être là où l'ennemi va apparaître.</li>
+      </ul></article>
+      <article class="tip"><div class="tg">Utilitaires</div><h3>Joue avec ton équipe</h3><ul>
+        <li><b>Utilise tes compétences avant le contact,</b> pas après. Une flash après le duel ne sert à rien.</li>
+        <li><b>Entre par deux.</b> Le second joueur doit pouvoir venger le premier dans la seconde : c'est le « trade ».</li>
+        <li><b>Garde un utilitaire pour le post-plant</b> (molly, smoke) : il gagne souvent le round.</li>
+        <li><b>Ne gaspille pas tout en défense</b> au premier bruit : attends l'info réelle.</li>
+      </ul></article>
+      <article class="tip"><div class="tg">Communication</div><h3>Des calls utiles</h3><ul>
+        <li><b>Nombre, position, état :</b> « deux en A long, un touché à 50 ». Rien d'autre.</li>
+        <li><b>Annonce tes utilitaires</b> avant de les lancer : « smoke Heaven dans 2 ».</li>
+        <li><b>Tais-toi quand tu es mort</b> pendant un clutch, sauf info décisive.</li>
+        <li><b>Mute dès le premier message toxique.</b> Ta concentration vaut plus qu'un débat.</li>
+      </ul></article>
+      <article class="tip"><div class="tg">Mental</div><h3>Jouer sur la durée</h3><ul>
+        <li><b>Stoppe après deux défaites d'affilée.</b> Le tilt coûte plus de RR qu'il n'en rapporte.</li>
+        <li><b>Maîtrise 2 ou 3 agents</b> plutôt que tout le roster. Un main par rôle suffit.</li>
+        <li><b>Apprends 2 setups par map</b> pour ton agent : c'est ce qui sépare un Or d'un Diamant.</li>
+      </ul></article>
+    </div>
+  </div>
+</section>
+</main>
+
+<footer>
+  <div class="wrap">
+    <div>
+      <a class="logo" href="#top" style="margin-bottom:16px"><svg width="22" height="22" viewBox="0 0 26 26" aria-hidden="true"><path d="M2 2h9l13 22h-9z" fill="#ff4655"/><path d="M24 2v11l-6.5-11z" fill="#ece8e1"/></svg><span>Clutch<b>Lab</b></span></a>
+      <p>Clutch Lab est un site de fan non officiel. Il n'est ni approuvé ni sponsorisé par Riot Games et ne reflète pas les opinions de Riot Games ou de toute personne impliquée dans la production ou la gestion de ses propriétés. Riot Games, VALORANT et tous les éléments associés sont des marques commerciales ou des marques déposées de Riot Games, Inc. Images, minimaps et callouts officiels chargés depuis valorant-api.com. Vidéos hébergées par YouTube, propriété de leurs créateurs.</p>
+      <div class="sources">Sources méta et réglages :
+        <a href="https://www.strafe.com/articles/read/valorant-active-map-pool/" target="_blank" rel="noopener">Strafe (map pool)</a> ·
+        <a href="https://unplayed.gg/blog/best-valorant-agents-each-map" target="_blank" rel="noopener">Unplayed (agents par map, patch 13.10)</a> ·
+        <a href="https://wecoach.gg/blog/article/best-valorant-crosshair-codes-used-by-pros-in-2026" target="_blank" rel="noopener">WeCoach (crosshairs)</a> ·
+        <a href="https://prosettings.net/players/tenz" target="_blank" rel="noopener">ProSettings</a> ·
+        <a href="https://www.switchbladegaming.com/valorant/chronicle-settings-2026/" target="_blank" rel="noopener">Switchblade Gaming</a>
+      </div>
+    </div>
+    <div class="patch">MAJ <i>DÉC. 2026</i></div>
+  </div>
+</footer>
+
+<div class="drawer" id="drawer" hidden role="dialog" aria-modal="true" aria-labelledby="drName">
+  <div class="drawer-in" id="drawerIn"></div>
+</div>
+<div class="vmodal" id="vmodal" hidden role="dialog" aria-modal="true" aria-label="Lecteur vidéo">
+  <div class="vm-in">
+    <div class="vm-frame" id="vmFrame"></div>
+    <div class="vm-bar"><b id="vmTitle"></b><a class="sbtn" id="vmYt" href="#" target="_blank" rel="noopener">Ouvrir sur YouTube ↗</a><button id="vmClose" aria-label="Fermer la vidéo">✕</button></div>
+  </div>
+</div>
+<div class="toast" id="toast" role="status" aria-live="polite"></div>
+
+<script>
+/* ================================================================
+   DONNÉES ÉDITORIALES (écrites pour Clutch Lab)
+   Images, minimaps, callouts et compétences officielles : valorant-api.com
+   ================================================================ */
+const API = 'https://valorant-api.com/v1';
+const ROLE_FR = { Duelist:'Duelliste', Initiator:'Initiateur', Controller:'Contrôleur', Sentinel:'Sentinelle' };
+
+const FALLBACK_AGENTS = [
+  ['Astra','Controller'],['Breach','Initiator'],['Brimstone','Controller'],['Chamber','Sentinel'],['Clove','Controller'],
+  ['Cypher','Sentinel'],['Deadlock','Sentinel'],['Fade','Initiator'],['Gekko','Initiator'],['Harbor','Controller'],
+  ['Iso','Duelist'],['Jett','Duelist'],['KAY/O','Initiator'],['Killjoy','Sentinel'],['Neon','Duelist'],
+  ['Omen','Controller'],['Phoenix','Duelist'],['Raze','Duelist'],['Reyna','Duelist'],['Sage','Sentinel'],
+  ['Skye','Initiator'],['Sova','Initiator'],['Tejo','Initiator'],['Viper','Controller'],['Vyse','Sentinel'],
+  ['Waylay','Duelist'],['Yoru','Duelist']
+];
+
+// [difficulté 1-3, résumé]
+const AGENT_NOTES = {
+  astra:[3,"Pose tes étoiles pendant la phase d'achat et garde-en une pour le post-plant. Son ultime coupe le son et les balles : parfait pour couper un site en deux."],
+  breach:[2,"Ses flashs passent à travers les murs : lance-les au moment exact où ton duelliste entre. Sa ligne de faille étourdit une large zone, idéale pour reprendre un site."],
+  brimstone:[1,"Trois smokes posées depuis la carte : le contrôleur le plus simple pour débuter. Garde la molly pour empêcher le désamorçage."],
+  chamber:[2,"Sa téléportation lui permet de prendre un duel puis de disparaître. L'arme de son ultime peut gagner un round à elle seule."],
+  clove:[2,"Elle peut encore fumer après sa mort : tu peux jouer agressif. Les kills la soignent, ce qui récompense les entrées."],
+  cypher:[2,"Le roi de l'info : caméra et fils pièges coupent un flanc entier. Change tes placements chaque round pour ne pas être lu."],
+  deadlock:[2,"Sa barrière bloque un passage étroit plusieurs secondes. Son capteur sonore punit les rushs bruyants."],
+  fade:[2,"Son hibou révèle et marque, sa hantise révèle une zone. Lance tes infos avant que ton équipe ne prenne contact. Initiatrice la plus jouée du patch."],
+  gekko:[1,"Ses créatures se récupèrent après usage, et Wingman peut poser ou désamorcer le spike à ta place. Excellent en solo queue."],
+  harbor:[2,"Ses murs d'eau couvrent de très longues lignes : redoutable sur les grandes maps comme Abyss."],
+  iso:[2,"Son bouclier absorbe une balle : c'est toi qui dois prendre le premier duel. Son ultime force un 1v1 dans une arène."],
+  jett:[3,"Le dash te permet de prendre un angle puis de repartir en sécurité. Exigeante : elle récompense une visée très précise."],
+  kayo:[2,"Son couteau supprime les compétences ennemies dans la zone : lance-le juste avant une exécution sur site."],
+  killjoy:[1,"Tourelle et alarmbot tiennent un site presque seuls. Reste à portée de tes gadgets, ils se coupent si tu t'éloignes."],
+  neon:[3,"Sa vitesse lui permet de traverser une ligne de vue avant que l'ennemi réagisse. Très forte sur Haven, Summit et Sunset."],
+  omen:[2,"Pick n°1 des pros : smokes à distance et téléportation courte pour changer d'angle. Joue les flancs pendant que ton équipe attaque."],
+  phoenix:[1,"Ses flashs tournent : il peut aveugler l'adversaire seul pour prendre un angle. Son ultime offre une entrée sans risque."],
+  raze:[2,"Son robot et ses grenades vident les petits espaces. Ses explosifs lui donnent une mobilité énorme pour entrer sur un site."],
+  reyna:[1,"Chaque kill la soigne ou la rend intangible. Égoïste, mais redoutable en ranked si tu gagnes tes duels."],
+  sage:[1,"Son mur bloque un rush ou sert de boost. Sa résurrection retourne des rounds : garde-la pour le bon moment."],
+  skye:[2,"Son loup traque et étourdit, son faucon aveugle. Avec ses soins, c'est une initiatrice très complète."],
+  sova:[3,"Ses flèches de reconnaissance révèlent un site entier. Apprends deux ou trois lineups par map : c'est ce qui fait sa force."],
+  tejo:[2,"Ses frappes guidées délogent les ennemis à distance. Très utile pour sortir un défenseur d'un coin pendant le post-plant."],
+  viper:[3,"Mur et orbe toxiques bloquent la vision longtemps. Son ultime lui permet de tenir un site presque seule. Indispensable en double contrôleur."],
+  vyse:[2,"Ses pièges métalliques coupent les entrées. Son ultime désactive les armes principales des ennemis dans la zone."],
+  waylay:[3,"Duelliste très mobile : elle entre sur un site et se replie aussitôt. Pick phare des pros sur Corrode et Abyss."],
+  yoru:[3,"Sa téléportation et ses faux pas trompent toute l'équipe adverse. Le meilleur agent de flanc entre de bonnes mains."],
+};
+const ROLE_DEFAULT_TIP = {
+  Duelist:"Ton rôle : ouvrir le site et prendre le premier duel. Entre avec un coéquipier pour être vengé si tu tombes.",
+  Initiator:"Ton rôle : donner l'information et préparer l'entrée de ton duelliste avec tes compétences.",
+  Controller:"Ton rôle : bloquer les lignes de vue avec tes smokes pour que ton équipe puisse avancer ou tenir.",
+  Sentinel:"Ton rôle : verrouiller un site ou un flanc et ralentir les attaquants."
+};
+
+// Plan de progression : [attaque, défense, erreur fréquente, exercice]
+const AGENT_GUIDE = {
+  astra:["Pose tes étoiles en phase d'achat vers le site visé, active-les en smokes au moment de l'entrée et garde-en une pour le post-plant.","Une étoile sur l'entrée principale : en Nébuleuse pour couper la vue, en Puits gravitationnel quand ils rushent.","Rester trop longtemps en forme astrale : ton corps est exposé et ton équipe joue à quatre.","En partie perso, chronomètre le temps entre la pose et l'activation de toutes tes étoiles sur un site. Vise moins de 4 secondes."],
+  breach:["Flashe à travers le mur juste avant que ton duelliste pousse l'angle, puis lance ta ligne de faille sur le fond du site.","Garde ta ligne de faille et ton ultime pour le retake : elles étourdissent un site entier.","Flasher sans prévenir. Annonce « flash dans 2 » pour que ton équipe entre au bon moment.","Apprends deux flashs à travers les murs par site dans une partie personnalisée."],
+  brimstone:["Pose tes trois smokes d'un coup en début d'exécution, Stim Beacon pour l'entrée, et garde l'incendiaire pour le post-plant.","Smokes pour le retake, et frappe orbitale sur le spike pour bloquer le désamorçage adverse.","Poser les smokes trop tôt : elles disparaissent avant que ton équipe soit sur le site.","Mémorise un lineup d'incendiaire post-plant par site (voir la section Setups)."],
+  chamber:["Trademark sur ton flanc, Rendezvous près de l'entrée : tu prends un duel puis tu te replies.","Prends un angle long au Headhunter ou à l'ulti, tire une fois, téléporte-toi.","Rester au même endroit après un kill : toute l'équipe adverse sait où tu es.","Deathmatch au Sheriff uniquement : c'est le même tir que Headhunter."],
+  clove:["Entre en deuxième : même morte, tu peux encore fumer pour ton équipe.","Ingérence (Meddle) sur les entrées fait perdre des PV et te donne des duels gagnants.","Jouer en retrait comme un contrôleur classique : Clove est faite pour se battre.","Entraîne-toi à poser tes smokes vite depuis la carte, sans quitter le combat des yeux."],
+  cypher:["Fil sur ton flanc pendant l'attaque, caméra après la prise de site pour couvrir le post-plant.","Change tes fils de place chaque round et regarde ta caméra au moment où l'ennemi approche.","Toujours le même setup : un attaquant qui le connaît le casse en une seconde.","Prépare deux setups par site (voir la section Setups) et alterne-les."],
+  deadlock:["Barrière pour couper une rotation défensive une fois le site pris.","Capteur sonore sur l'entrée de rush, GravNet sur les groupes qui arrivent ensemble.","Poser la barrière en terrain ouvert : elle ne sert que dans les passages étroits.","Repère sur chaque map les 3 passages où ta barrière bloque complètement l'accès."],
+  fade:["Hibou ou Hantise juste avant l'entrée, Rôdeur dans les coins serrés pour aveugler.","Hantise en retake pour révéler les poseurs et l'ennemi qui garde le spike.","Lancer l'info trop tard ou seule : synchronise chaque compétence avec ton duelliste.","Apprends une Hantise par site lancée depuis une position sûre."],
+  gekko:["Dizzy pour aveugler les angles, Wingman pour poser le spike pendant que tu couvres.","Wingman pour désamorcer pendant que tu tiens l'angle.","Oublier de récupérer tes globules : ils te rendent tes compétences gratuitement.","Fais une partie à ne jamais perdre un globule récupérable."],
+  harbor:["Lance tes murs d'eau en ligne pour couper plusieurs angles d'un coup : idéal sur les grandes maps.","Coupe la ligne principale de l'attaque au premier bruit pour gagner du temps de rotation.","Jouer Harbor sur les petites maps : ses murs sont faits pour les longues lignes.","Repère sur Abyss et Summit les lignes où un seul mur coupe tout un site."],
+  iso:["Active ton bouclier avant de prendre le premier duel, puis entre sur le site.","Joue un angle agressif avec bouclier, recule après le premier kill.","Activer le bouclier trop tôt : il doit encaisser la première balle du duel.","Deathmatch : active ton bouclier avant chaque duel, pour automatiser le timing."],
+  jett:["Dash prêt avant d'entrer : pousse un angle, tire, dash vers la sécurité.","Joue l'Operator : un tir, puis un dash pour changer d'angle.","Dasher sans info : tu atterris au milieu de trois ennemis.","10 minutes de Deathmatch au Vandal en ne visant que la tête, puis 10 à l'Operator."],
+  kayo:["Couteau sur le site avant l'entrée pour supprimer les compétences adverses, flash, puis entre.","NULL/cmd en retake : les défenseurs supprimés ne peuvent plus utiliser leurs compétences.","Lancer le couteau seul : il n'a d'intérêt que si ton équipe entre juste derrière.","Apprends un lineup de couteau qui couvre tout le site sur chaque map."],
+  killjoy:["Alarmbot ou tourelle sur ton flanc, nanoessaims sur le spike une fois posé.","Tourelle sur l'entrée principale, alarmbot sur la seconde, nanoessaims cachés sur le spot de plant.","Jouer trop loin de tes gadgets : ils se désactivent quand tu t'éloignes.","Un setup par site et deux lineups de nanoessaim (voir la section Setups)."],
+  neon:["Traverse une ligne de vue avec Fast Lane, puis sprint et glissade dans le site.","Glissade en retrait après un premier kill pour reprendre un angle.","Tirer en courant : arrête-toi avant chaque tir, même avec Neon.","Entraîne-toi à couper ton sprint juste avant de tirer en Deathmatch."],
+  omen:["Smokes à distance pour l'exécution, puis Pas ombragé pour prendre un angle inattendu.","Smokes tardives sur l'entrée, Paranoïa sur les rushs.","Smokes trop courtes ou trop tôt : elles doivent tomber au moment où l'équipe avance.","Mémorise les smokes d'exécution de deux sites par map (voir la section Setups)."],
+  phoenix:["Flash courbe derrière un angle, entre aussitôt. L'ulti te laisse prendre une entrée sans risque.","Mur de feu pour couper une ligne, incendiaire pour retarder.","Se flasher soi-même : apprends dans quel sens courber chaque flash.","Apprends 3 flashs par map qui ne t'aveuglent pas."],
+  raze:["Robot dans l'angle pour l'info, explosif pour entrer vite, grenades dans les petits espaces.","Grenade sur le rush et explosif pour te replier.","Gaspiller tes explosifs en déplacement : garde-en un pour l'entrée.","Apprends deux sauts d'explosif par map pour prendre des angles inattendus."],
+  reyna:["Prends le duel le plus agressif ; un kill te soigne ou te rend intangible pour te replier.","Joue un angle agressif, Œillade (Leer) pour aveugler, puis prends le duel.","Jouer seule : sans trade, tes kills ne servent à rien.","Deathmatch en ne visant que la tête, puis revois tes morts en ranked."],
+  sage:["Mur pour couper une rotation ou faire un boost, orbe de ralentissement pour le post-plant.","Mur sur l'entrée au premier rush, ralentissement pour retarder.","Ressusciter au mauvais moment : vérifie que personne ne vise le corps.","Apprends un mur de blocage par site qui ferme complètement l'entrée."],
+  skye:["Loup traqueur dans les coins serrés, faucon pour aveugler juste avant l'entrée.","Soigne ton équipe entre les rounds, faucon pour reprendre un site.","Flasher trop tôt : le faucon doit exploser au moment de l'entrée.","Apprends à faire exploser le faucon au bon moment dans 3 angles par map."],
+  sova:["Flèche de reco avant l'entrée, drone pour sécuriser un angle, doubles flèches électriques en post-plant.","Flèche de reco sur l'entrée adverse au début du round pour lire l'attaque.","Toujours la même flèche : l'ennemi sait où elle tombe et la casse.","Apprends 2 flèches de reco et 1 post-plant par map (voir la section Setups)."],
+  tejo:["Drone furtif pour révéler, frappe guidée pour sortir un défenseur de son coin.","Frappes pour stopper un rush ou un plant.","Utiliser les frappes sans info : vise là où l'ennemi est vraiment.","Apprends à cibler les spots de plant par défaut depuis une position sûre."],
+  viper:["Mur et orbe en début d'exécution, garde du carburant, ultime pour tenir le post-plant.","Orbe sur l'entrée principale, coupe la ligne au premier bruit.","Laisser mur et orbe actifs sans raison : ton carburant se vide et il ne reste rien pour l'exécution.","Apprends le mur d'exécution de chaque site et une morsure de serpent post-plant."],
+  vyse:["Lianes sur ton flanc pendant l'attaque, Rose d'arc pour aveugler en entrée.","Lianes à l'entrée du site, Shear pour piéger celui qui passe en premier.","Placer les pièges à vue : cache-les derrière un angle pour qu'ils ne soient pas détruits.","Prépare deux setups par site et change à chaque mi-temps."],
+  waylay:["Entre sur le site, tire, puis replie-toi vers ton point de départ.","Joue des angles agressifs avec ta capacité de repli prête.","Entrer sans plan de sortie : Waylay vit de ses replis.","Deathmatch : entraîne-toi à prendre un kill puis à te replier immédiatement."],
+  yoru:["Faux pas dans une direction, téléporteur dans une autre : tu prends le flanc pendant que ton équipe attaque.","Téléporteur pour reprendre un angle derrière l'attaque.","Se téléporter sans info : tu tombes au milieu de l'ennemi.","Apprends 2 positions de téléporteur par map qui te mettent dans le dos de la défense."],
+};
+
+// Méta par map (patch 13.10). atk = % de victoires attaque en ranked.
+const MAPS = [
+  { name:'Abyss', atk:51.5, picks:{Duelist:'Yoru',Initiator:'Sova',Controller:'Harbor',Sentinel:'Cypher'},
+    comp:['Sova','Harbor','Yoru','Waylay','Omen'], compNote:'Astra possible à la place d’Omen',
+    tips:["Il n'y a pas de murs en bord de map : un mauvais pas et tu tombes dans le vide.","Les lignes de vue sont longues : Harbor et Sova y sont au sommet.","Map qui avantage l'attaque en ranked."] },
+  { name:'Bind', atk:48.2, picks:{Duelist:'Raze',Initiator:'Fade',Controller:'Brimstone',Sentinel:'Cypher'},
+    comp:['Viper','Brimstone','Fade','Yoru','Raze'], compNote:'Double contrôleur, très classique sur Bind',
+    tips:["Pas de mid : les téléporteurs servent aux rotations rapides, et aux fausses rotations.","Raze vide les petits espaces comme Hookah et Showers.","La défense gagne le plus souvent : joue patient en défense."] },
+  { name:'Corrode', atk:50.0, picks:{Duelist:'Waylay',Initiator:'Fade',Controller:'Omen',Sentinel:'Vyse'},
+    comp:['Omen','Viper','Fade','Waylay','Vyse'], compNote:'Le double contrôleur Omen + Viper domine',
+    tips:["Waylay et Vyse sont les deux picks phares chez les pros.","Map très équilibrée : aucun côté n'est favori.","Fais une partie personnalisée pour apprendre les callouts avant tes ranked."] },
+  { name:'Haven', atk:50.0, picks:{Duelist:'Neon',Initiator:'Sova',Controller:'Omen',Sentinel:'Chamber'},
+    comp:['Neon','Sova','Omen','Chamber','Yoru'], compNote:'Compo rapide qui exploite les trois sites',
+    tips:["Trois sites : la défense est étirée et les rotations sont longues.","Neon et Sova profitent des longues lignes de A Long et C Long.","Map équilibrée entre attaque et défense."] },
+  { name:'Lotus', atk:51.1, picks:{Duelist:'Raze',Initiator:'Fade',Controller:'Omen',Sentinel:'Chamber'},
+    comp:['Omen','Viper','Fade','Chamber','Raze'], compNote:'Omen est l’agent le plus joué ici',
+    tips:["Trois sites et des portes rotatives bruyantes : écoute-les pour lire les rotations.","Certains murs sont destructibles, vérifie-les avant de t'y adosser.","L'attaque gagne légèrement plus souvent."] },
+  { name:'Summit', atk:48.2, picks:{Duelist:'Neon',Initiator:'Fade',Controller:'Omen',Sentinel:'Sage'},
+    comp:['Neon','Fade','Chamber','Sage','Harbor'], compNote:'Sage revient en force sur cette map',
+    tips:["Nouvelle map du pool : Neon, Fade et Chamber dominent en pro.","La défense gagne le plus souvent : en attaque, groupez vos utilitaires.","Joue quelques customs pour apprendre les callouts."] },
+  { name:'Sunset', atk:48.7, picks:{Duelist:'Neon',Initiator:'Fade',Controller:'Omen',Sentinel:'Cypher'},
+    comp:['Omen','Neon','Fade','Chamber','Sage'], compNote:'Cypher possible à la place de Sage',
+    tips:["Le contrôle du mid décide la plupart des rounds.","Omen et Fade sont les picks les plus joués en pro.","Avantage défense : prends ton temps en attaque."] },
+];
+
+/* ---------- SETUPS ----------
+   m map · a agent · s slot de la compétence (Grenade=C, Ability1=Q, Ability2=E, Ultimate=X)
+   k smoke|molly|trap|recon · sd atk|def · w zone affichée
+   at callouts candidats [superRegion, region] (le premier trouvé dans l'API sert de position)
+   t titre · d explication · v vidéo YouTube liée (ou null : lien de recherche) */
+const SETUPS = [
+  // ABYSS
+  {m:'Abyss',a:'Sova',s:'Ability2',k:'recon',sd:'atk',w:'A Site',at:[['A','Site'],['A','Main']],t:"Flèche de reco sur A avant l'exécution",d:"Tire-la depuis A Main juste avant d'entrer : elle révèle les défenseurs collés au site et ceux de Tower. Ton duelliste entre dès que la flèche scanne.",v:'liTRXcUDWus'},
+  {m:'Abyss',a:'Sova',s:'Ability1',k:'molly',sd:'atk',w:'A Site',at:[['A','Site']],t:"Double flèche électrique sur le spike",d:"Après un plant par défaut sur A, garde tes deux flèches électriques : deux impacts sur le spike suffisent à tuer le défenseur qui désamorce.",v:'liTRXcUDWus'},
+  {m:'Abyss',a:'Sova',s:'Ability2',k:'recon',sd:'atk',w:'B Site',at:[['B','Site'],['B','Main']],t:"Reco sur B depuis B Main",d:"Une flèche qui rebondit au fond du site révèle B et l'angle de Danger. Enchaîne avec le drone si la flèche est détruite.",v:'fmob29RR0CM'},
+  {m:'Abyss',a:'Omen',s:'Ability2',k:'smoke',sd:'atk',w:'A Tower',at:[['A','Tower'],['A','Site']],t:"Smokes Tower + Secret sur A",d:"Deux smokes sur les deux angles défensifs du site A : ton équipe n'a plus qu'un angle à nettoyer en entrant.",v:null},
+  {m:'Abyss',a:'Harbor',s:null,k:'smoke',sd:'atk',w:'B Main',at:[['B','Main'],['B','Site']],t:"Mur d'eau qui coupe B",d:"Lance ton mur depuis B Main pour couper le site en deux : Danger et le fond du site sont bloqués d'un seul coup. Harbor est le contrôleur de référence sur Abyss.",v:null},
+  {m:'Abyss',a:'Cypher',s:'Grenade',k:'trap',sd:'def',w:'Mid',at:[['Mid','Bottom'],['Mid','']],t:"Fil au mid contre les rotations",d:"Un fil en mid bas : tu sais tout de suite si l'attaque passe par le mid pour tourner vers A ou B, et ton équipe tourne en avance.",v:null},
+  {m:'Abyss',a:'Cypher',s:'Ability2',k:'trap',sd:'def',w:'B Main',at:[['B','Main']],t:"Caméra + cage sur l'entrée B",d:"Caméra qui regarde la sortie de B Main, cage prête à couper la vision au moment du rush. Change l'angle de ta caméra chaque round.",v:null},
+
+  // BIND
+  {m:'Bind',a:'Viper',s:'Ability2',k:'smoke',sd:'atk',w:'A Site',at:[['A','Site'],['A','Lobby']],t:"Mur toxique sur A depuis le Lobby",d:"Le mur coupe Tower (Heaven) et Lamps (U-Hall) en une seule ligne : ton équipe entre par Short et le Lobby sans être vue des angles arrière.",v:'vA9nMB8iqcA'},
+  {m:'Bind',a:'Brimstone',s:'Ability2',k:'smoke',sd:'atk',w:'A Lamps',at:[['A','Lamps'],['A','Tower']],t:"Smokes Tower + Lamps sur A",d:"Les deux smokes classiques de l'exécution A. Pose-les au moment où ton duelliste sort de Short, pas avant.",v:null},
+  {m:'Bind',a:'Viper',s:'Grenade',k:'molly',sd:'atk',w:'B Site',at:[['B','Site']],t:"Morsure de serpent sur le spike en B",d:"Plante par défaut, recule dans Hookah ou B Long, et lance ta morsure dès que tu entends le désamorçage.",v:'WxPBZOIL7jo'},
+  {m:'Bind',a:'Brimstone',s:'Ability1',k:'molly',sd:'atk',w:'A Site',at:[['A','Site']],t:"Incendiaire post-plant sur A",d:"Plante derrière la boîte par défaut, puis lance l'incendiaire depuis Short : le défenseur doit attendre qu'elle s'éteigne pour désamorcer.",v:null},
+  {m:'Bind',a:'Viper',s:'Ability1',k:'smoke',sd:'def',w:'B Long',at:[['B','Long']],t:"Orbe en défense sur B Long",d:"Ton orbe posé dans B Long te laisse couper la ligne au premier bruit et gagner les secondes dont ton équipe a besoin pour tourner.",v:'ea_C_wW0opU'},
+  {m:'Bind',a:'Cypher',s:'Grenade',k:'trap',sd:'def',w:'B Hookah',at:[['B','Window'],['B','Hall']],t:"Fil dans Hookah",d:"Le fil à la sortie de Hookah prévient d'un rush B et la cage derrière permet de le stopper. Joue en retrait, pas collé à ton fil.",v:null},
+  {m:'Bind',a:'Cypher',s:'Ability2',k:'trap',sd:'def',w:'A Short',at:[['A','Bath'],['A','Short']],t:"Caméra sur Showers",d:"Une caméra qui voit la sortie de Showers (A Short) : tu as l'info dès qu'ils montent et ton équipe peut tourner tôt.",v:null},
+  {m:'Bind',a:'Fade',s:'Grenade',k:'recon',sd:'atk',w:'B Hookah',at:[['B','Window'],['B','Site']],t:"Rôdeur dans Hookah",d:"Envoie ton rôdeur dans Hookah avant de sortir : il aveugle le défenseur caché dans le coin et ton duelliste entre derrière.",v:null},
+
+  // CORRODE
+  {m:'Corrode',a:'Killjoy',s:'Ability2',k:'trap',sd:'def',w:'A Site',at:[['A','Site']],t:"Setup Killjoy sur A",d:"Tourelle orientée vers l'entrée principale, alarmbot sur la seconde entrée : tu joues en retrait et ce sont eux qui déclenchent tes gadgets.",v:'2MWvn4_XH34'},
+  {m:'Corrode',a:'Killjoy',s:'Grenade',k:'trap',sd:'def',w:'B Site',at:[['B','Site']],t:"Nanoessaims cachés sur B",d:"Deux nanoessaims cachés sur le spot de plant par défaut : active-les au moment du plant pour forcer l'attaque à reculer.",v:'2MWvn4_XH34'},
+  {m:'Corrode',a:'Vyse',s:'Grenade',k:'trap',sd:'def',w:'B Main',at:[['B','Main']],t:"Lianes à la sortie de B Main",d:"Tes lianes ralentissent et blessent le rush. Vyse est un des deux picks phares des pros sur Corrode.",v:null},
+  {m:'Corrode',a:'Fade',s:'Ability2',k:'recon',sd:'atk',w:'A Site',at:[['A','Site'],['A','Main']],t:"Hantise sur A",d:"Lance ta hantise sur le site depuis A Main : elle révèle et marque les défenseurs pendant que ton équipe sort.",v:'5JIjjXbnUBk'},
+  {m:'Corrode',a:'Brimstone',s:'Ability2',k:'smoke',sd:'atk',w:'B Site',at:[['B','Site']],t:"Smokes d'exécution sur B",d:"Trois smokes posées d'un coup sur les angles défensifs de B, Stim Beacon pour l'entrée.",v:'XsxuWI6rmpc'},
+  {m:'Corrode',a:'Brimstone',s:'Ability1',k:'molly',sd:'atk',w:'A Site',at:[['A','Site']],t:"Incendiaire post-plant sur A",d:"Lance l'incendiaire sur le spike posé par défaut, depuis une position sûre hors de vue du site.",v:'9hBz0cEP9QY'},
+  {m:'Corrode',a:'Viper',s:'Ability2',k:'smoke',sd:'atk',w:'Mid',at:[['Mid','']],t:"Mur au mid",d:"Le double contrôleur Omen + Viper domine Corrode : le mur de Viper coupe le mid pendant qu'Omen fume le site.",v:null},
+
+  // HAVEN
+  {m:'Haven',a:'Killjoy',s:'Ability2',k:'trap',sd:'def',w:'C Long',at:[['C','Long'],['C','Site']],t:"Tourelle sur C Long",d:"La tourelle regarde C Long, l'alarmbot couvre Cubby. Tu joues au fond du site et tu tires quand la tourelle touche.",v:'5kCieu20GUs'},
+  {m:'Haven',a:'Killjoy',s:'Grenade',k:'trap',sd:'def',w:'A Site',at:[['A','Site']],t:"Nanoessaims cachés sur A",d:"Deux nanoessaims cachés sur le spot de plant par défaut de A : active-les au moment du plant ou du désamorçage.",v:'0QleJfK4KnE'},
+  {m:'Haven',a:'Killjoy',s:'Grenade',k:'molly',sd:'atk',w:'C Site',at:[['C','Site']],t:"Nanoessaim post-plant sur C",d:"Lance ton nanoessaim sur le spike posé par défaut depuis une position sûre ; il reste invisible jusqu'à l'activation.",v:'LURxbQiC7nE'},
+  {m:'Haven',a:'Sova',s:'Ability2',k:'recon',sd:'atk',w:'C Site',at:[['C','Site'],['C','Long']],t:"Reco sur C depuis C Lobby",d:"Une flèche sur C révèle Cubby et le fond du site. Synchronise-la avec l'entrée par C Long.",v:null},
+  {m:'Haven',a:'Omen',s:'Ability2',k:'smoke',sd:'atk',w:'A Tower',at:[['A','Tower'],['A','Site']],t:"Smokes Heaven + Short sur A",d:"Smoke la tour (Heaven) et A Short : ton équipe entre par A Long et Sewer face à un seul angle.",v:null},
+  {m:'Haven',a:'Omen',s:'Ability2',k:'smoke',sd:'atk',w:'C Link',at:[['C','Link'],['C','Site']],t:"Smokes C Link + Cubby",d:"Coupe la rotation des défenseurs par C Link et l'angle de Cubby avant d'entrer sur C.",v:null},
+  {m:'Haven',a:'Chamber',s:'Grenade',k:'trap',sd:'def',w:'Garage',at:[['Mid','Garage'],['C','Garage'],['Mid','']],t:"Trademark dans Garage",d:"Ton piège ralentit et révèle le flanc par Garage, le passage préféré de l'attaque pour tourner vers C.",v:null},
+
+  // LOTUS
+  {m:'Lotus',a:'Viper',s:'Ability2',k:'smoke',sd:'atk',w:'A Site',at:[['A','Tree'],['A','Site']],t:"Mur sur A depuis A Main",d:"Le mur coupe Tree et Top : ton équipe pose le spike sans être vue du fond du site.",v:'8y0nxcFsrqc'},
+  {m:'Lotus',a:'Viper',s:'Ultimate',k:'smoke',sd:'atk',w:'C Site',at:[['C','Site']],t:"Fosse de Viper pour le post-plant C",d:"Pose le spike puis lance ton ultime : les défenseurs doivent entrer dans le nuage pour désamorcer, et toi tu les vois.",v:'We8Ql3nBbYY'},
+  {m:'Lotus',a:'Omen',s:'Ability2',k:'smoke',sd:'atk',w:'C Hall',at:[['C','Hall'],['C','Site']],t:"Smokes d'exécution sur C",d:"Une smoke sur Hall et une sur le fond du site : ton équipe sort de C Main face à un seul angle.",v:null},
+  {m:'Lotus',a:'Chamber',s:'Grenade',k:'trap',sd:'def',w:'A Rubble',at:[['A','Rubble'],['A','Main']],t:"Trademark sur A Rubble",d:"Ton piège sur Rubble révèle le flanc et ralentit le rush vers A. Écoute aussi la porte rotative.",v:null},
+  {m:'Lotus',a:'Fade',s:'Ability2',k:'recon',sd:'atk',w:'B Site',at:[['B','Site'],['B','Main']],t:"Hantise sur B",d:"B est petit : une seule hantise révèle tout le site avant l'entrée par B Main.",v:null},
+  {m:'Lotus',a:'Sova',s:'Ability2',k:'recon',sd:'atk',w:'A Site',at:[['A','Site']],t:"Reco sur A depuis A Main",d:"Lineup simple sur le fond du site A, à lancer pendant que ton équipe se regroupe en A Main.",v:'iGA1BeLmEqU'},
+  {m:'Lotus',a:'Viper',s:'Ability1',k:'smoke',sd:'def',w:'C Mound',at:[['C','Mound'],['C','Site']],t:"Orbe en défense sur C",d:"Pose ton orbe sur l'entrée de C pour couper la vision au premier bruit de pas.",v:null},
+
+  // SUMMIT
+  {m:'Summit',a:'Viper',s:'Ability2',k:'smoke',sd:'def',w:'A Site',at:[['A','Site']],t:"Setup défensif Viper sur A",d:"Mur placé à l'avance, prêt à couper l'entrée principale de A au premier bruit. Tu tiens le site presque seul pendant la rotation.",v:'DoFq0TyLJrU'},
+  {m:'Summit',a:'Fade',s:'Ability2',k:'recon',sd:'atk',w:'B Site',at:[['B','Site']],t:"Hantise sur B",d:"Révèle le site B juste avant l'entrée. Fade est l'initiatrice la plus jouée sur Summit en pro.",v:'zwwwAiHOpu4'},
+  {m:'Summit',a:'Brimstone',s:'Ability2',k:'smoke',sd:'atk',w:'A Site',at:[['A','Site'],['A','Main']],t:"Smokes d'exécution sur A",d:"Trois smokes sur les angles défensifs de A, posées pendant que ton équipe sort de A Main.",v:'rGuaYFkE6PM'},
+  {m:'Summit',a:'KAY/O',s:'Grenade',k:'molly',sd:'atk',w:'B Site',at:[['B','Site']],t:"Fragment post-plant sur B",d:"Le fragment explose plusieurs fois : lancé sur le spike, il interdit le désamorçage pendant plusieurs secondes.",v:'6mbgwMBnO_s'},
+  {m:'Summit',a:'Gekko',s:'Grenade',k:'molly',sd:'atk',w:'A Site',at:[['A','Site']],t:"Mosh Pit sur le spike",d:"Plante avec Wingman, puis lance ton Mosh Pit sur le spike dès que l'ennemi commence à désamorcer.",v:'iDc90HVufj0'},
+  {m:'Summit',a:'Sova',s:'Ability2',k:'recon',sd:'atk',w:'A Site',at:[['A','Site']],t:"Flèche de reco sur A",d:"Une flèche qui scanne le site avant l'exécution : ton équipe sait combien de défenseurs l'attendent.",v:'ej8mSinpIs4'},
+  {m:'Summit',a:'Chamber',s:'Grenade',k:'trap',sd:'def',w:'Mid',at:[['Mid','']],t:"Trademark au mid",d:"Ton piège au mid ralentit et révèle tout passage. Chamber est un pick majeur des pros sur Summit.",v:null},
+
+  // SUNSET
+  {m:'Sunset',a:'Fade',s:'Ability2',k:'recon',sd:'atk',w:'B Site',at:[['B','Site']],t:"Hantise sur B",d:"Lance ta hantise sur le fond du site B depuis B Main : elle marque les défenseurs pour ton entrée.",v:'ftRFbSVJg3s'},
+  {m:'Sunset',a:'Brimstone',s:'Ability2',k:'smoke',sd:'atk',w:'A Site',at:[['A','Link'],['A','Site']],t:"Smokes d'exécution sur A",d:"Deux smokes sur les entrées défensives du site A, Stim Beacon pour l'entrée de ton duelliste.",v:'_VRT37oV590'},
+  {m:'Sunset',a:'Brimstone',s:'Ability1',k:'molly',sd:'atk',w:'B Site',at:[['B','Site']],t:"Incendiaire post-plant sur B",d:"Lance l'incendiaire sur le spike posé par défaut depuis une position couverte.",v:'_VRT37oV590'},
+  {m:'Sunset',a:'KAY/O',s:'Grenade',k:'molly',sd:'atk',w:'A Site',at:[['A','Site']],t:"Fragment sur le spike en A",d:"Le fragment explose plusieurs fois : lancé sur le spike, il interdit le désamorçage pendant plusieurs secondes.",v:'zL9ZP3JjR5Q'},
+  {m:'Sunset',a:'Viper',s:'Ability2',k:'smoke',sd:'atk',w:'B Market',at:[['B','Market'],['Mid','Market'],['B','Site']],t:"Mur qui coupe Market",d:"Ton mur coupe la rotation par Market : tu entres sur B en ne combattant que le site.",v:'V5212_RxPYQ'},
+  {m:'Sunset',a:'Sova',s:'Ability2',k:'recon',sd:'atk',w:'B Site',at:[['B','Site'],['B','Main']],t:"Reco sur B",d:"Flèche sur B pour savoir si le site est tenu avant d'engager.",v:'QOjR5pcfAd8'},
+  {m:'Sunset',a:'Cypher',s:'Grenade',k:'trap',sd:'def',w:'Mid',at:[['Mid','Bottom'],['Mid','']],t:"Fil sur Mid Bottom",d:"Le contrôle du mid décide les rounds sur Sunset : un fil en mid bas te prévient de chaque passage.",v:null},
+  {m:'Sunset',a:'Sage',s:'Grenade',k:'trap',sd:'def',w:'B Main',at:[['B','Main']],t:"Mur Sage sur B Main",d:"Bloque B Main au premier rush : ton équipe a le temps de tourner avant que le spike soit posé.",v:null},
+];
+const KINDS = { smoke:{l:'Smokes',one:'Smoke'}, molly:{l:'Mollies',one:'Molly'}, trap:{l:'Pièges',one:'Piège'}, recon:{l:'Info',one:'Info'} };
+
+// Vidéos YouTube (titres rédigés par Clutch Lab, vidéos propriété de leurs créateurs)
+const FEATURED = [
+  {id:'AuGgLRT_4H8', t:'Grande finale Champions 2026', s:'LOUD vs Vitality · Temps forts', tag:'Champions 2026'},
+  {id:'85DHX5iZRug', t:'Finale Champions · autres temps forts', s:'LOUD vs Vitality'},
+  {id:'l9VxSMFMlKI', t:'Finale Champions · match complet', s:'LOUD vs Vitality'},
+];
+const VIDEOS = [
+  {id:'liTRXcUDWus', map:'Abyss',  agent:'Sova',      t:'Lineups Sova'},
+  {id:'fmob29RR0CM', map:'Abyss',  agent:'Sova',      t:'Sova en attaque'},
+  {id:'s9fq4CR9fJA', map:'Abyss',  agent:'Sova',      t:'Lineups Sova · vidéo 3'},
+  {id:'WxPBZOIL7jo', map:'Bind',   agent:'Viper',     t:'Lineups Viper'},
+  {id:'vA9nMB8iqcA', map:'Bind',   agent:'Viper',     t:'Viper en attaque'},
+  {id:'ea_C_wW0opU', map:'Bind',   agent:'Viper',     t:'Setups Viper'},
+  {id:'2MWvn4_XH34', map:'Corrode',agent:'Killjoy',   t:'Setups + lineups Killjoy'},
+  {id:'5JIjjXbnUBk', map:'Corrode',agent:'Fade',      t:'Lineups Fade'},
+  {id:'XsxuWI6rmpc', map:'Corrode',agent:'Brimstone', t:'Lineups Brimstone 2026'},
+  {id:'9hBz0cEP9QY', map:'Corrode',agent:'Brimstone', t:'Post-plant Brimstone'},
+  {id:'r3s88EPAQpU', map:'Corrode',agent:'Waylay',    t:'Gameplay Waylay ft. aspas'},
+  {id:'5kCieu20GUs', map:'Haven',  agent:'Killjoy',   t:'Setups défensifs Killjoy'},
+  {id:'0QleJfK4KnE', map:'Haven',  agent:'Killjoy',   t:'Setups Killjoy'},
+  {id:'LURxbQiC7nE', map:'Haven',  agent:'Killjoy',   t:'Lineups Killjoy'},
+  {id:'8y0nxcFsrqc', map:'Lotus',  agent:'Viper',     t:'Lineups Viper'},
+  {id:'We8Ql3nBbYY', map:'Lotus',  agent:'Viper',     t:"Guide de l'ultime de Viper"},
+  {id:'iGA1BeLmEqU', map:'Lotus',  agent:'Sova',      t:'Lineups Sova'},
+  {id:'K8b5qR-bTek', map:'Lotus',  agent:'Sova',      t:'30 lineups Sova'},
+  {id:'ej8mSinpIs4', map:'Summit', agent:'Sova',      t:'Lineups Sova'},
+  {id:'rGuaYFkE6PM', map:'Summit', agent:'Brimstone', t:'Lineups Brimstone'},
+  {id:'DoFq0TyLJrU', map:'Summit', agent:'Viper',     t:'Setups Viper'},
+  {id:'zwwwAiHOpu4', map:'Summit', agent:'Fade',      t:'Lineups Fade'},
+  {id:'6mbgwMBnO_s', map:'Summit', agent:'KAY/O',     t:'Lineups KAY/O'},
+  {id:'iDc90HVufj0', map:'Summit', agent:'Gekko',     t:'Lineups Gekko'},
+  {id:'rfEYg_5YvoQ', map:'Sunset', agent:'Sova',      t:'Lineups Sova'},
+  {id:'QOjR5pcfAd8', map:'Sunset', agent:'Sova',      t:'32 lineups Sova'},
+  {id:'_VRT37oV590', map:'Sunset', agent:'Brimstone', t:'Lineups Brimstone 2026'},
+  {id:'ftRFbSVJg3s', map:'Sunset', agent:'Fade',      t:'Lineups Fade 2026'},
+  {id:'V5212_RxPYQ', map:'Sunset', agent:'Viper',     t:'Lineups Viper'},
+  {id:'zL9ZP3JjR5Q', map:'Sunset', agent:'KAY/O',     t:'Lineups KAY/O'},
+];
+
+const CROSSHAIRS = [
+  { who:'TenZ',    note:'Lignes fines cyan',          code:'0;s;1;P;c;5;o;0;f;0;0l;2;0v;2;0g;1;0o;1;0a;1;0f;0;1b;0' },
+  { who:'aspas',   note:'Point central',              code:'0;s;1;P;o;1;d;1;0b;0;1b;0;S;c;0' },
+  { who:'Demon1',  note:'Croix compacte',             code:'0;p;0;s;1;P;o;1;f;0;0t;1;0l;3;0o;2;0a;1;0f;0;1b;0;A;o;1;0t;1;0l;3;0o;2;0a;1;0f;0;1b;0;S;c;1;o;1' },
+  { who:'Jinggg',  note:'Rose personnalisé',          code:'0;s;1;P;c;8;u;FF99FFFF;o;1;b;1;f;0;0l;3;0o;2;0a;1;0f;0;1b;0;S;c;5;o;1' },
+  { who:'Alfajer', note:'Sans contour',               code:'0;p;0;s;1;P;h;0;f;0;0l;2;0o;2;0a;1;0f;0;1b;0;A;c;5;o;1;d;1;0b;0;1b;0;S;s;0.628;o;1' },
+  { who:'f0rsakeN',note:'Croix serrée',               code:'0;p;0;c;1;s;1;P;h;0;f;0;s;0;0l;3;0v;3;0g;1;0o;0;0a;1;0f;0;1b;0;A;o;1;d;1;0b;0;1b;0;S;d;0' },
+  { who:'Derke',   note:'Croix fine',                 code:'0;P;o;1;0t;1;0l;4;0o;2;0a;1;0f;0;1t;0;1l;1;1o;0;1a;1;1m;0;1f;0' },
+];
+const PROS = [['TenZ',1600,0.204],['aspas',800,0.4],['Derke',400,0.74],['Chronicle',1600,0.125],['Demon1',1600,0.1]];
+
+/* ================================================================
+   OUTILS
+   ================================================================ */
+const $ = s => document.querySelector(s);
+const norm = s => String(s||'').toLowerCase().normalize('NFD').replace(/[̀-ͯ]/g,'').replace(/[^a-z0-9]/g,'');
+const fmt = (n,d=0) => n.toLocaleString('fr-FR',{minimumFractionDigits:d,maximumFractionDigits:d});
+const esc = s => String(s==null?'':s).replace(/[&<>"]/g,c=>({'&':'&amp;','<':'&lt;','>':'&gt;','"':'&quot;'}[c]));
+function toast(msg){ const t=$('#toast'); t.textContent=msg; t.classList.add('on'); clearTimeout(t._h); t._h=setTimeout(()=>t.classList.remove('on'),1800); }
+const ROLE_TINT={Duelist:'#5a2430',Initiator:'#1f4a45',Controller:'#3b2c55',Sentinel:'#4a3f22'};
+function gradient(cols,role){ if(!cols||!cols.length) return `repeating-linear-gradient(-58deg,transparent 0 14px,rgba(236,232,225,.035) 14px 15px),linear-gradient(160deg,${ROLE_TINT[role]||'#2a3542'},#141c24 75%)`;
+  const c=cols.map(h=>'#'+h.slice(0,6)); return `linear-gradient(160deg, ${c[0]}cc, ${c[1]||c[0]}99 45%, ${c[3]||c[2]||c[0]}66)`; }
+function initials(n){ return (n||'?').replace(/[^A-Za-z]/g,'').slice(0,2).toUpperCase(); }
+const kindVar = k => `--k:var(--k-${k})`;
+
+let AGENTS = [], byName = {}, MAPDATA = {}, TIERS = [];
+
+/* ================================================================
+   CHARGEMENT API OFFICIELLE
+   ================================================================ */
+async function getJSON(path){ const r = await fetch(API+path); if(!r.ok) throw new Error(r.status); return (await r.json()).data; }
+function calloutLabel(sr, r){
+  if(/attacker/i.test(sr)) return r==='Spawn' ? 'Spawn ATK' : r;
+  if(/defender/i.test(sr)) return r==='Spawn' ? 'Spawn DÉF' : r;
+  return (sr+' '+r).trim();
+}
+async function loadAll(){
+  const [ag, mp, ti] = await Promise.allSettled([
+    getJSON('/agents?isPlayableCharacter=true&language=fr-FR'),
+    getJSON('/maps'),                       // callouts en anglais, comme en jeu
+    getJSON('/competitivetiers?language=fr-FR')
+  ]);
+  if(ag.status==='fulfilled' && ag.value.length){
+    AGENTS = ag.value.map(a=>({
+      name:a.displayName, role:a.role && a.role.developerName || a.role && a.role.displayName,
+      roleFr:a.role && a.role.displayName, roleIcon:a.role && a.role.displayIcon,
+      icon:a.displayIcon, portrait:a.fullPortraitV2||a.fullPortrait, bust:a.bustPortrait||a.fullPortrait,
+      colors:a.backgroundGradientColors, desc:a.description,
+      abilities:(a.abilities||[]).filter(x=>x.displayIcon || x.slot!=='Passive')
+    })).sort((x,y)=>x.name.localeCompare(y.name,'fr'));
+    byName = {}; AGENTS.forEach(a=>byName[norm(a.name)]=a);
+  }
+  if(mp.status==='fulfilled'){
+    mp.value.forEach(m=>{
+      const ok = typeof m.xMultiplier==='number' && m.xMultiplier!==0;
+      const callouts = ok ? (m.callouts||[]).map(c=>{
+        const x = c.location.y*m.xMultiplier + m.xScalarToAdd, y = c.location.x*m.yMultiplier + m.yScalarToAdd;
+        return {sr:c.superRegionName||'', r:c.regionName||'', x, y, label:calloutLabel(c.superRegionName||'', c.regionName||'')};
+      }).filter(c=>c.x>-0.02&&c.x<1.02&&c.y>-0.02&&c.y<1.02) : [];
+      const key = norm(m.displayName);
+      if(MAPDATA[key] && MAPDATA[key].callouts.length >= callouts.length) return; // garde la meilleure entrée
+      MAPDATA[key] = {splash:m.splash, minimap:m.displayIcon, coords:m.coordinates, callouts};
+    });
+  }
+  if(ti.status==='fulfilled' && ti.value.length){ TIERS = ti.value[ti.value.length-1].tiers || []; }
+}
+
+/* ================================================================
+   HERO
+   ================================================================ */
+function renderHero(){
+  const omen = byName.omen;
+  if(omen && omen.portrait){
+    const img = new Image(); img.alt='Omen'; img.loading='eager';
+    img.onload=()=>{ const ph=$('#heroPh'); if(ph) ph.remove(); $('#heroAgent').prepend(img); };
+    img.src=omen.portrait;
+  }
+  const s = MAPDATA.sunset || MAPDATA.lotus;
+  if(s && s.splash) $('#heroBg').style.backgroundImage = `url("${s.splash}")`;
+  $('#statAgents').textContent = AGENTS.length;
+}
+function renderStats(){ $('#statSetups').textContent = SETUPS.length; $('#statVideos').textContent = VIDEOS.length + FEATURED.length; }
+
+/* ================================================================
+   AGENTS
+   ================================================================ */
+let roleFilter = 'all';
+function renderRoleFilters(){
+  const roles = [['all','Tous',null]];
+  ['Duelist','Initiator','Controller','Sentinel'].forEach(r=>{ const a = AGENTS.find(x=>x.role===r); roles.push([r, ROLE_FR[r], a && a.roleIcon]); });
+  $('#roleFilters').innerHTML = roles.map(([k,l,ic])=>`<button class="chip" data-role="${k}" aria-pressed="${roleFilter===k}">${ic?`<img src="${ic}" alt="">`:''}${l}</button>`).join('');
+}
+function noteOf(a){ return AGENT_NOTES[norm(a.name)] || [2, ROLE_DEFAULT_TIP[a.role]||'']; }
+function setupsOf(key){ return SETUPS.map((s,i)=>({...s,i})).filter(s=>norm(s.a)===key); }
+function renderAgents(){
+  const list = AGENTS.filter(a=>roleFilter==='all'||a.role===roleFilter);
+  $('#agentGrid').innerHTML = list.map(a=>{
+    const [d] = noteOf(a); const n = setupsOf(norm(a.name)).length;
+    return `<button class="ag" data-agent="${norm(a.name)}" aria-label="${esc(a.name)}, ${ROLE_FR[a.role]||''}">
+      <div class="bgfx" style="background:${gradient(a.colors,a.role)}"></div>
+      ${a.bust?`<img class="port" src="${a.bust}" alt="" loading="lazy">`:`<div class="mono-fallback">${initials(a.name)}</div>`}
+      ${n?`<span class="nset">${n} SETUP${n>1?'S':''}</span>`:''}
+      <div class="diff" title="Difficulté">${[1,2,3].map(i=>`<i class="${i<=d?'on':''}"></i>`).join('')}</div>
+      <div class="meta"><div class="nm">${esc(a.name)}</div><div class="rl">${a.roleIcon?`<img src="${a.roleIcon}" alt="">`:''}${ROLE_FR[a.role]||a.roleFr||''}</div></div>
+    </button>`;
+  }).join('');
+}
+const SLOT_KEY = {Grenade:'C', Ability1:'Q', Ability2:'E', Ultimate:'X', Passive:'P'};
+const SLOT_ORDER = ['Grenade','Ability1','Ability2','Ultimate','Passive'];
+function bestMapsFor(a){ const n = norm(a.name); return MAPS.filter(m=>Object.values(m.picks).some(p=>norm(p)===n) || m.comp.some(p=>norm(p)===n)).map(m=>m.name); }
+function openAgent(key){
+  const a = byName[key]; if(!a) return;
+  const [d, tip] = noteOf(a); const g = AGENT_GUIDE[key];
+  const abil = [...(a.abilities||[])].sort((x,y)=>SLOT_ORDER.indexOf(x.slot)-SLOT_ORDER.indexOf(y.slot));
+  const maps = bestMapsFor(a); const sets = setupsOf(key); const vids = VIDEOS.filter(v=>norm(v.agent)===key);
+  $('#drawerIn').innerHTML = `
+    <div class="dr-top">
+      <div class="bgfx" style="background:${gradient(a.colors,a.role)}"></div>
+      ${a.portrait?`<img src="${a.portrait}" alt="">`:''}
+      <button class="dr-close" id="drClose" aria-label="Fermer">✕</button>
+      <div class="dr-title"><div class="eyebrow" style="color:var(--bone)">${ROLE_FR[a.role]||a.roleFr||''} · Difficulté ${d}/3</div><h3 id="drName">${esc(a.name)}</h3></div>
+    </div>
+    <div class="dr-body">
+      <h4>En une phrase</h4>
+      <div class="tipbox">${tip}</div>
+      ${g?`<h4>Plan de progression</h4><div class="plan">
+        <div class="atk"><span>En attaque</span><p>${g[0]}</p></div>
+        <div class="def"><span>En défense</span><p>${g[1]}</p></div>
+        <div class="err"><span>Erreur fréquente</span><p>${g[2]}</p></div>
+        <div class="drill"><span>Exercice</span><p>${g[3]}</p></div></div>`:''}
+      ${sets.length?`<h4>Ses setups sur minimap · ${sets.length}</h4><div class="drsetups">${sets.map(s=>`
+        <button data-goto="${s.i}"><span class="mp">${s.m}</span><span class="tt">${esc(s.t)}</span><span class="sd" style="color:${s.sd==='atk'?'var(--red)':'var(--cyan)'}">${s.sd==='atk'?'ATK':'DÉF'} →</span></button>`).join('')}</div>`:''}
+      ${vids.length?`<h4>Vidéos de lineups</h4><div class="drvids">${vids.map(videoCard).join('')}</div>`:''}
+      ${maps.length?`<h4>Maps où il est méta</h4><div class="bestmaps">${maps.map(m=>`<span>${m}</span>`).join('')}</div>`:''}
+      ${abil.length?`<h4>Compétences</h4>${abil.map(x=>`
+        <div class="abil"><div class="ic">${x.displayIcon?`<img src="${x.displayIcon}" alt="">`:''}<span class="key ${x.slot==='Ultimate'?'x':''}">${SLOT_KEY[x.slot]||''}</span></div>
+        <div><b>${esc(x.displayName)}</b><p>${esc(x.description||'')}</p></div></div>`).join('')}`:''}
+      ${a.desc?`<h4>Profil</h4><p style="color:var(--mute);margin:0">${esc(a.desc)}</p>`:''}
+    </div>`;
+  $('#drawer').hidden = false; document.body.style.overflow='hidden';
+  $('#drClose').onclick = closeAgent; $('#drClose').focus();
+}
+function closeAgent(){ $('#drawer').hidden = true; document.body.style.overflow=''; }
+
+/* ================================================================
+   MAPS
+   ================================================================ */
+let mapIdx = 6;
+function agentThumb(name){ const a = byName[norm(name)]; return a && a.icon ? `<img src="${a.icon}" alt="${esc(name)}" loading="lazy">` : `<span class="ini">${initials(name)}</span>`; }
+function tabsHTML(sel, attr){
+  return MAPS.map((m,i)=>{ const fav = m.atk>50.5?'Attaque':m.atk<49.5?'Défense':'Équilibrée';
+    const n = SETUPS.filter(s=>s.m===m.name).length;
+    return `<button class="maptab" role="tab" ${attr}="${i}" aria-selected="${i===sel}">${m.name}<small>${attr==='data-smap'?n+' setups':fav}</small></button>`; }).join('');
+}
+function renderMapTabs(){ $('#mapTabs').innerHTML = tabsHTML(mapIdx,'data-map'); }
+function renderMap(){
+  const m = MAPS[mapIdx]; const md = MAPDATA[norm(m.name)] || {};
+  const def = +(100-m.atk).toFixed(1); const roles = ['Duelist','Initiator','Controller','Sentinel'];
+  $('#mapView').innerHTML = `
+    <div class="mapshot">
+      ${md.splash?`<img src="${md.splash}" alt="Vue de ${m.name}">`:''}
+      ${md.minimap?`<div class="minimap"><img src="${md.minimap}" alt="Minimap de ${m.name}"></div>`:''}
+      <div class="cap"><div><div class="eyebrow">Map ${mapIdx+1}/7 du pool</div><h3>${m.name}</h3></div><div class="coord">${md.coords||''}</div></div>
+    </div>
+    <div class="mapside">
+      <div class="box"><h4>Meilleur pick par rôle · solo queue</h4>
+        <div class="picks">${roles.map(r=>`<div class="pick"><div class="av">${agentThumb(m.picks[r])}</div><b>${m.picks[r]}</b><span>${ROLE_FR[r]}</span></div>`).join('')}</div></div>
+      <div class="box"><h4>Compo des pros</h4>
+        <div class="comp">${m.comp.map(n=>`<div title="${n}">${agentThumb(n)}</div>`).join('')}</div>
+        <div class="complbl">${m.comp.join(' · ')} — ${m.compNote}</div></div>
+      <div class="box"><h4>Victoires par côté · ranked</h4>
+        <div class="sidebar"><div class="a" style="width:${m.atk}%"></div><div class="d" style="width:${def}%"></div></div>
+        <div class="sidelbl"><span class="a">Attaque ${fmt(m.atk,1)} %</span><span class="d">Défense ${fmt(def,1)} %</span></div></div>
+      <div class="box"><h4>À savoir</h4><ul class="maptips">${m.tips.map(t=>`<li>${t}</li>`).join('')}</ul></div>
+      <button class="golink cut" data-gomap="${mapIdx}">Setups &amp; lineups de ${m.name} <span>→</span></button>
+    </div>`;
+}
+
+/* ================================================================
+   SETUPS — minimap officielle + callouts + marqueurs
+   ================================================================ */
+let sMap = 1, sSide = 'all', sKind = 'all', sActive = null, showCallouts = true;
+function abilityOf(s){
+  const a = byName[norm(s.a)]; if(!a || !s.s) return null;
+  return (a.abilities||[]).find(x=>x.slot===s.s) || null;
+}
+function locate(md, cands){
+  const cos = md.callouts || []; if(!cos.length) return null;
+  for(const [sr,r] of cands){ if(!r) continue; const c = cos.find(c=>norm(c.sr)===norm(sr) && norm(c.r)===norm(r)); if(c) return {x:c.x,y:c.y,exact:true}; }
+  for(const [sr,r] of cands){ if(!r) continue; const c = cos.find(c=>norm(c.sr)===norm(sr) && (norm(c.r).includes(norm(r))||norm(r).includes(norm(c.r)))); if(c) return {x:c.x,y:c.y,exact:true}; }
+  for(const [sr] of cands){ const g = cos.filter(c=>norm(c.sr)===norm(sr)); if(g.length) return {x:g.reduce((s,c)=>s+c.x,0)/g.length, y:g.reduce((s,c)=>s+c.y,0)/g.length, exact:false}; }
+  return null;
+}
+function renderSKinds(){
+  $('#sKinds').innerHTML = [['all','Tout',null],...Object.entries(KINDS).map(([k,v])=>[k,v.l,k])].map(([k,l,kk])=>
+    `<button class="chip" data-kind="${k}" aria-pressed="${sKind===k}" ${kk?`style="${kindVar(kk)}"`:''}>${kk?'<i></i>':''}${l}</button>`).join('');
+}
+function currentSetups(){
+  const m = MAPS[sMap];
+  return SETUPS.map((s,i)=>({...s,i})).filter(s=>s.m===m.name && (sSide==='all'||s.sd===sSide) && (sKind==='all'||s.k===sKind));
+}
+function renderSetups(){
+  $('#sMapTabs').innerHTML = tabsHTML(sMap,'data-smap');
+  document.querySelectorAll('#sSide button').forEach(b=>b.setAttribute('aria-pressed', b.dataset.side===sSide));
+  renderSKinds();
+  const m = MAPS[sMap]; const md = MAPDATA[norm(m.name)] || {};
+  const list = currentSetups();
+  if(sActive!==null && !list.some(s=>s.i===sActive)) sActive = null;
+
+  // positions + écartement des marqueurs superposés
+  const pos = list.map(s=>locate(md, s.at));
+  const groups = {};
+  pos.forEach((p,j)=>{ if(!p) return; const key = Math.round(p.x*40)+'_'+Math.round(p.y*40); (groups[key]=groups[key]||[]).push(j); });
+  Object.values(groups).forEach(g=>{ if(g.length<2) return; g.forEach((j,k)=>{ const ang = (k/g.length)*Math.PI*2 - Math.PI/2; pos[j] = {...pos[j], x:pos[j].x+Math.cos(ang)*0.032, y:pos[j].y+Math.sin(ang)*0.032}; }); });
+
+  const hasBoard = md.minimap;
+  const markers = list.map((s,j)=>{ const p = pos[j]; if(!p) return '';
+    const ab = abilityOf(s); const a = byName[norm(s.a)];
+    const ic = ab && ab.displayIcon ? `<img src="${ab.displayIcon}" alt="">` : a && a.icon ? `<img src="${a.icon}" alt="" style="width:26px;height:26px;border-radius:50%">` : `<span class="fb">${initials(s.a)}</span>`;
+    return `<button class="mk ${s.sd} ${s.i===sActive?'on':''}" data-setup="${s.i}" style="left:${(p.x*100).toFixed(2)}%;top:${(p.y*100).toFixed(2)}%;${kindVar(s.k)}" aria-label="${j+1}. ${esc(s.a)} : ${esc(s.t)}"><span class="n">${j+1}</span>${ic}</button>`; }).join('');
+
+  $('#board').className = 'board' + (showCallouts?'':' nocall');
+  $('#board').innerHTML = `
+    <div class="hud"><b>${m.name}</b>${hasBoard&&md.callouts.length?`<button class="tg" id="tgCall" aria-pressed="${showCallouts}">Callouts</button>`:''}</div>
+    ${hasBoard?`<div class="mmwrap"><img src="${md.minimap}" alt="Minimap officielle de ${m.name}">
+      ${(md.callouts||[]).map(c=>`<span class="co" style="left:${(c.x*100).toFixed(2)}%;top:${(c.y*100).toFixed(2)}%">${esc(c.label)}</span>`).join('')}
+      ${markers}</div>`
+    :`<div class="board-off"><div><b>${m.name}</b><p>La minimap officielle et les callouts s'affichent ici dès que valorant-api.com répond.</p></div></div>`}
+    <div class="legend">${Object.entries(KINDS).map(([k,v])=>`<span style="${kindVar(k)}"><i></i>${v.one}</span>`).join('')}<span>— trait plein ATK · pointillé DÉF</span></div>`;
+
+  $('#sList').innerHTML = list.length ? list.map((s,j)=>{
+    const ab = abilityOf(s); const a = byName[norm(s.a)];
+    const icon = ab && ab.displayIcon ? `<img src="${ab.displayIcon}" alt="">` : a && a.icon ? `<img src="${a.icon}" alt="">` : `<span class="ini">${initials(s.a)}</span>`;
+    const q = encodeURIComponent(`valorant ${s.a} ${s.m} ${s.k==='trap'?'setup':'lineup'} ${s.w}`);
+    return `<article class="sc ${s.i===sActive?'on':''}" data-setup="${s.i}" id="sc${s.i}" style="${kindVar(s.k)}">
+      <div class="ic"><span class="num">${String(j+1).padStart(2,'0')}</span>${icon}${ab&&a&&a.icon?`<img class="ag2" src="${a.icon}" alt="">`:''}</div>
+      <div style="min-width:0">
+        <div class="tp"><span class="kd">${KINDS[s.k].one}</span><span class="sd ${s.sd}">${s.sd==='atk'?'Attaque':'Défense'}</span><span class="wh">${esc(s.w)}</span></div>
+        <h4>${esc(s.a)} · ${esc(s.t)}${ab?`<small>${esc(ab.displayName)} (${SLOT_KEY[ab.slot]||''})</small>`:''}</h4>
+        <p>${esc(s.d)}</p>
+        <div class="act">${s.v?`<button class="sbtn play" data-play="${s.v}">▶ Voir le lineup</button>`:''}<a class="sbtn" href="https://www.youtube.com/results?search_query=${q}" target="_blank" rel="noopener">${s.v?'Autres vidéos':'Chercher la vidéo'} ↗</a></div>
+      </div></article>`; }).join('')
+    : `<div class="empty">Aucun setup pour ce filtre sur ${m.name}. Essaie l'autre côté ou un autre type d'utilitaire.</div>`;
+}
+function activateSetup(i, scrollCard){
+  sActive = i;
+  document.querySelectorAll('.mk').forEach(e=>e.classList.toggle('on', +e.dataset.setup===i));
+  document.querySelectorAll('.sc').forEach(e=>e.classList.toggle('on', +e.dataset.setup===i));
+  if(scrollCard){ const c = document.getElementById('sc'+i); if(c) c.scrollIntoView({block:'nearest',behavior:'smooth'}); }
+}
+function gotoSetup(i){
+  const s = SETUPS[i]; sMap = MAPS.findIndex(m=>m.name===s.m); sSide='all'; sKind='all'; sActive=i;
+  closeAgent(); renderSetups();
+  document.getElementById('setups').scrollIntoView({behavior:'smooth'});
+  setTimeout(()=>activateSetup(i,true), 500);
+}
+
+/* ================================================================
+   VIDÉOS
+   ================================================================ */
+let vMap = 'all';
+function thumb(id, q){ return `https://i.ytimg.com/vi/${id}/${q||'mqdefault'}.jpg`; }
+function videoCard(v){
+  const md = MAPDATA[norm(v.map)]||{};
+  const bg = md.splash ? `url('${md.splash}') center/cover` : 'linear-gradient(160deg,#2a3542,#141c24)';
+  return `<button class="vc" data-play="${v.id}"><div class="th" style="--bgv:${bg}"><div class="fbk"><span>${esc(v.map)}</span></div>
+    <img class="t" src="${thumb(v.id)}" alt="" loading="lazy" onerror="this.remove()"><span class="pl"></span>
+    <span class="agb">${agentThumb(v.agent)}</span></div>
+    <div class="bd"><b>${esc(v.t)}</b><span>${esc(v.agent)} · ${esc(v.map)}</span></div></button>`;
+}
+function renderVideos(){
+  const [f,...rest] = FEATURED;
+  $('#vFeat').innerHTML = `
+    <button class="vc big" data-play="${f.id}"><div class="th"><div class="fbk"><span>Champions</span></div>
+      <img class="t" src="${thumb(f.id,'hqdefault')}" alt="" loading="lazy" onerror="this.remove()"><span class="vtag">${esc(f.tag)}</span><span class="pl"></span></div>
+      <div class="bd"><b>${esc(f.t)}</b><span>${esc(f.s)}</span></div></button>
+    <div class="side">${rest.map(v=>`<button class="vc" data-play="${v.id}"><div class="th"><div class="fbk"><span>Final</span></div>
+      <img class="t" src="${thumb(v.id)}" alt="" loading="lazy" onerror="this.remove()"><span class="pl"></span></div>
+      <div class="bd"><b>${esc(v.t)}</b><span>${esc(v.s)}</span></div></button>`).join('')}</div>`;
+  $('#vMaps').innerHTML = [['all','Toutes les maps'],...MAPS.map(m=>[m.name,m.name])].map(([k,l])=>{
+    const n = k==='all'?VIDEOS.length:VIDEOS.filter(v=>v.map===k).length;
+    return `<button class="chip" data-vmap="${k}" aria-pressed="${vMap===k}">${l} <span class="mono" style="font-size:11px;opacity:.6">${n}</span></button>`; }).join('');
+  $('#vGrid').innerHTML = VIDEOS.filter(v=>vMap==='all'||v.map===vMap).map(videoCard).join('');
+}
+function findVideo(id){ return VIDEOS.find(v=>v.id===id) || FEATURED.find(v=>v.id===id); }
+function openVideo(id){
+  const v = findVideo(id) || {t:'Vidéo'};
+  $('#vmTitle').textContent = v.agent ? `${v.t} · ${v.map}` : v.t;
+  $('#vmYt').href = `https://www.youtube.com/watch?v=${id}`;
+  $('#vmFrame').innerHTML = `<iframe src="https://www.youtube-nocookie.com/embed/${id}?autoplay=1&rel=0&modestbranding=1" title="${esc(v.t)}" allow="autoplay; encrypted-media; picture-in-picture; fullscreen" allowfullscreen referrerpolicy="strict-origin-when-cross-origin"></iframe>`;
+  $('#vmodal').hidden = false; document.body.style.overflow='hidden'; $('#vmClose').focus();
+}
+function closeVideo(){ $('#vmFrame').innerHTML=''; $('#vmodal').hidden = true; if($('#drawer').hidden) document.body.style.overflow=''; }
+
+/* ================================================================
+   CROSSHAIRS — lecture du code et rendu pixel par pixel
+   Valeurs par défaut du jeu : contour 1 px à 50 %, lignes intérieures 6/2/3 à 80 %,
+   lignes extérieures 2/2/10 à 35 %, point central désactivé.
+   ================================================================ */
+const XCOL = ['#ffffff','#00ff00','#7fff00','#dfff00','#ffff00','#00ffff','#ff00ff','#ff0000'];
+const XCOL_FR = ['Blanc','Vert','Vert-jaune','Jaune-vert','Jaune','Cyan','Rose','Rouge','Personnalisée'];
+const XN = 65, XC = 32;
+let xBg = 'map';
+function parseCode(code){
+  const t = String(code||'').trim().split(';'); const out = {G:{},P:{},A:{},S:{}}; let sec='G';
+  for(let i=1;i<t.length;){ const k=t[i];
+    if(k==='P'||k==='A'||k==='S'){ sec=k; i++; continue; }
+    if(k===''){ i++; continue; }
+    out[sec][k]=t[i+1]; i+=2; }
+  return out;
+}
+function xParams(code){
+  const P = parseCode(code).P; const g=(k,d)=>{ const v=parseFloat(P[k]); return isNaN(v)?d:v; };
+  const ci = g('c',0); let col = XCOL[ci] || '#ffffff';
+  if((ci===8 || g('b',0)===1) && P.u) col = '#'+String(P.u).slice(0,6);
+  const line = (i,T,L,O,A)=>{ const l=g(i+'l',L); return {b:g(i+'b',1)===1, t:g(i+'t',T), l, v:g(i+'g',0)===1?g(i+'v',l):l, o:g(i+'o',O), a:g(i+'a',A)}; };
+  return { ci, col, h:g('h',1)===1, t:g('t',1), o:g('o',0.5), d:g('d',0)===1, z:g('z',2), a:g('a',1),
+           L:[line('0',2,6,3,0.8), line('1',2,2,10,0.35)] };
+}
+function xGroups(X){
+  const R=(x0,y0,x1,y1)=>[Math.round(x0),Math.round(y0),Math.round(x1),Math.round(y1)];
+  const groups=[], c=XC;
+  X.L.forEach(L=>{ if(!L.b || L.t<=0) return; const th=L.t, rs=[];
+    if(L.l>0){ rs.push(R(c+L.o, c-th/2, c+L.o+L.l, c+th/2)); rs.push(R(c-L.o-L.l, c-th/2, c-L.o, c+th/2)); }
+    if(L.v>0){ rs.push(R(c-th/2, c-L.o-L.v, c+th/2, c-L.o)); rs.push(R(c-th/2, c+L.o, c+th/2, c+L.o+L.v)); }
+    const ok = rs.filter(r=>r[2]>r[0]&&r[3]>r[1]); if(ok.length && L.a>0) groups.push({rs:ok, a:L.a}); });
+  if(X.d && X.z>0 && X.a>0){ const z=X.z; const r=R(c-z/2,c-z/2,c+z/2,c+z/2); if(r[2]>r[0]) groups.push({rs:[r], a:X.a}); }
+  return groups;
+}
+function rasterCrosshair(X){
+  const cv=document.createElement('canvas'); cv.width=cv.height=XN; const c=cv.getContext('2d');
+  const L=document.createElement('canvas'); L.width=L.height=XN; const l=L.getContext('2d');
+  const groups=xGroups(X); const ot=Math.round(X.t);
+  // 1) contour : toutes les formes élargies, moins les formes elles-mêmes, en une seule couche
+  if(X.h && ot>0 && X.o>0 && groups.length){
+    l.fillStyle='#000';
+    groups.forEach(g=>g.rs.forEach(([x0,y0,x1,y1])=>l.fillRect(x0-ot,y0-ot,x1-x0+2*ot,y1-y0+2*ot)));
+    l.globalCompositeOperation='destination-out';
+    groups.forEach(g=>g.rs.forEach(([x0,y0,x1,y1])=>l.fillRect(x0,y0,x1-x0,y1-y0)));
+    l.globalCompositeOperation='source-over';
+    c.globalAlpha=X.o; c.drawImage(L,0,0); c.globalAlpha=1;
+  }
+  // 2) remplissage : chaque groupe (intérieur, extérieur, point) avec sa propre opacité
+  groups.forEach(g=>{ l.clearRect(0,0,XN,XN); l.fillStyle=X.col; g.rs.forEach(([x0,y0,x1,y1])=>l.fillRect(x0,y0,x1-x0,y1-y0)); c.globalAlpha=g.a; c.drawImage(L,0,0); });
+  c.globalAlpha=1;
+  let ext=0; groups.forEach(g=>g.rs.forEach(r=>{ ext=Math.max(ext,...r.map(v=>Math.abs(v-XC))); }));
+  return {cv, ext: ext + (X.h&&X.o>0?ot:0), empty:!groups.length};
+}
+const LOUPE_BG = {map:'#5d5a54', sky:'#a9c3d8', dark:'#1c2228', gray:'#4a525c'};
+function paintReal(canvas, R){
+  const dpr=Math.max(1,Math.round(window.devicePixelRatio||1));
+  canvas.width=XN*dpr; canvas.height=XN*dpr; canvas.style.width=canvas.style.height=XN+'px';
+  const c=canvas.getContext('2d'); c.imageSmoothingEnabled=false; c.clearRect(0,0,canvas.width,canvas.height); c.drawImage(R.cv,0,0,XN*dpr,XN*dpr);
+}
+function paintZoom(canvas, R, size){
+  const dpr=Math.max(1,Math.round(window.devicePixelRatio||1));
+  const span = Math.max(9, 2*R.ext+4);
+  const z = Math.max(3, Math.min(14, Math.floor(size/span)));
+  const crop = Math.ceil(size/z)+1; const sx = XC - Math.floor(crop/2);
+  canvas.width=size*dpr; canvas.height=size*dpr; canvas.style.width=canvas.style.height=size+'px';
+  const c=canvas.getContext('2d'); c.imageSmoothingEnabled=false;
+  c.fillStyle=LOUPE_BG[xBg]; c.fillRect(0,0,canvas.width,canvas.height);
+  const off = (size - crop*z)/2*dpr;
+  c.drawImage(R.cv, sx, sx, crop, crop, off, off, crop*z*dpr, crop*z*dpr);
+  c.strokeStyle='rgba(255,255,255,.07)'; c.lineWidth=1;
+  for(let i=0;i<=crop;i++){ const p=Math.round(off+i*z*dpr)+.5; c.beginPath(); c.moveTo(p,0); c.lineTo(p,canvas.height); c.stroke(); c.beginPath(); c.moveTo(0,p); c.lineTo(canvas.width,p); c.stroke(); }
+  return z;
+}
+function xBgCSS(){
+  if(xBg==='sky') return 'linear-gradient(180deg,#9ec3e2,#d9e8f2 60%,#c4b59c 60%,#a9967a)';
+  if(xBg==='dark') return 'radial-gradient(circle at 50% 50%,#2a3138,#14191e 80%)';
+  if(xBg==='gray') return '#4a525c';
+  const md = MAPDATA[norm(MAPS[mapIdx].name)] || MAPDATA.sunset;
+  return md && md.splash ? `url('${md.splash}')` : 'linear-gradient(180deg,#7fa6c4 0,#b7cad6 34%,#b59f80 34%,#9b8467 70%,#6f6150 70%)';
+}
+function paramsHTML(X){
+  const pct=v=>Math.round(v*100)+' %';
+  const ln=L=>!L.b||L.t<=0||L.a<=0||(L.l<=0&&L.v<=0)?'<span class="off">Désactivées</span>':`long. ${L.l}${L.v!==L.l?'/'+L.v:''} · ép. ${L.t} · écart ${L.o} · ${pct(L.a)}`;
+  return `<dt>Couleur</dt><dd><span class="sw" style="background:${X.col}"></span>${XCOL_FR[X.ci]||'Blanc'}${X.ci===8||X.col!==XCOL[X.ci]?' · '+X.col.toUpperCase():''}</dd>
+    <dt>Contour</dt><dd>${X.h&&X.o>0&&X.t>0?`${X.t} px · ${pct(X.o)}`:'<span class="off">Aucun</span>'}</dd>
+    <dt>Point</dt><dd>${X.d?`${X.z} px · ${pct(X.a)}`:'<span class="off">Non</span>'}</dd>
+    <dt>Intérieur</dt><dd>${ln(X.L[0])}</dd>
+    <dt>Extérieur</dt><dd>${ln(X.L[1])}</dd>`;
+}
+function renderXBg(){
+  $('#xBg').innerHTML = [['map','Map'],['sky','Ciel clair'],['dark','Sombre'],['gray','Gris']].map(([k,l])=>`<button class="chip" data-xbg="${k}" aria-pressed="${xBg===k}">${l}</button>`).join('');
+}
+function renderCrosshairs(){
+  renderXBg();
+  $('#xGrid').innerHTML = CROSSHAIRS.map((x,i)=>`
+    <article class="xh">
+      <div class="xprev" style="--xbg:${xBgCSS()}"><canvas class="real" id="xr${i}" aria-label="Crosshair de ${x.who} en taille réelle"></canvas><canvas class="loupe" id="xz${i}" aria-hidden="true"></canvas><div class="zl" id="xl${i}"></div><div class="rl">Taille réelle</div></div>
+      <div class="bd">
+        <div class="who"><b>${x.who}</b><span>${x.note}</span></div>
+        <dl class="params">${paramsHTML(xParams(x.code))}</dl>
+        <code id="code${i}">${x.code}</code>
+        <button class="copy" data-copy="${i}">Copier le code</button>
+      </div>
+    </article>`).join('');
+  CROSSHAIRS.forEach((x,i)=>{ const R=rasterCrosshair(xParams(x.code)); paintReal($('#xr'+i),R); const z=paintZoom($('#xz'+i),R,96); $('#xl'+i).textContent='Loupe ×'+z; });
+  renderTester();
+}
+function renderTester(){
+  const code = $('#xtCode').value.trim();
+  $('#xtPrev').style.setProperty('--xbg', xBgCSS());
+  const valid = /^\d+;/.test(code);
+  const X = xParams(code); const R = rasterCrosshair(X);
+  paintReal($('#xtReal'),R); const z = paintZoom($('#xtZoom'),R,150); $('#xtZl').textContent='Loupe ×'+z;
+  $('#xtParams').innerHTML = paramsHTML(X);
+  const msg = $('#xtMsg');
+  if(!code){ msg.className='msg'; msg.textContent='Colle un code exporté depuis Valorant (il commence par « 0; »).'; }
+  else if(!valid){ msg.className='msg bad'; msg.textContent='Ce code ne ressemble pas à un code de crosshair Valorant.'; }
+  else if(R.empty){ msg.className='msg'; msg.textContent='Code valide, mais toutes les lignes et le point sont désactivés.'; }
+  else { msg.className='msg'; msg.textContent='Aperçu du viseur principal (section P du code).'; }
+}
+async function copyCode(i, btn){
+  const txt = CROSSHAIRS[i].code;
+  try{ await navigator.clipboard.writeText(txt); btn.classList.add('ok'); btn.textContent='Copié ✓'; toast('Code de '+CROSSHAIRS[i].who+' copié');
+    setTimeout(()=>{btn.classList.remove('ok');btn.textContent='Copier le code';},1600); }
+  catch{ const r=document.createRange(); r.selectNodeContents(document.getElementById('code'+i)); const s=getSelection(); s.removeAllRanges(); s.addRange(r); toast('Code sélectionné : fais Ctrl+C'); }
+}
+
+/* ================================================================
+   SENSI
+   ================================================================ */
+function renderSens(){
+  const dpi = parseFloat($('#dpi').value)||0, sens = parseFloat($('#sens').value)||0;
+  const e = dpi*sens; const cm = e>0 ? 360/(0.07*e)*2.54 : 0;
+  $('#edpi').textContent = fmt(e, e%1?1:0); $('#cm360').textContent = fmt(cm,1);
+  const pos = v => Math.max(0,Math.min(100,(v-100)/700*100));
+  $('#meMark').style.left = pos(e)+'%';
+  const cs = parseFloat($('#cssens').value)||0; $('#csout').textContent = fmt(cs/3.181818,3);
+}
+function renderPros(){
+  const e = PROS.map(p=>p[1]*p[2]); const lo=Math.min(...e), hi=Math.max(...e);
+  const pos = v => Math.max(0,Math.min(100,(v-100)/700*100));
+  $('#proZone').style.left = pos(lo)+'%'; $('#proZone').style.width = (pos(hi)-pos(lo))+'%';
+  $('#proTable').innerHTML = PROS.map(([n,d,s])=>`<tr><td class="p">${n}</td><td>${d}</td><td>${fmt(s,3).replace(/0+$/,'').replace(/,$/,'')}</td><td class="e">${fmt(d*s,(d*s)%1?1:0)}</td></tr>`).join('');
+}
+
+/* ================================================================
+   RANGS
+   ================================================================ */
+function renderRanks(){
+  if(!TIERS.length){ $('#ranks').hidden = true; return; }
+  const seen = new Set(); const pick = [];
+  TIERS.forEach(t=>{ if(!t.largeIcon) return; const div = t.divisionName; if(seen.has(div)) return; seen.add(div); pick.push(t); });
+  $('#ranks').hidden = false;
+  $('#ranks').innerHTML = pick.map(t=>`<div class="rank"><img src="${t.largeIcon}" alt="" loading="lazy"><b>${(t.divisionName||'').toLowerCase().replace(/^./,c=>c.toUpperCase())}</b></div>`).join('');
+}
+
+/* ================================================================
+   ÉVÉNEMENTS
+   ================================================================ */
+document.addEventListener('click', e=>{
+  const t = e.target;
+  const pl = t.closest('[data-play]'); if(pl){ e.stopPropagation(); openVideo(pl.dataset.play); return; }
+  const go = t.closest('[data-goto]'); if(go){ gotoSetup(+go.dataset.goto); return; }
+  const gm = t.closest('[data-gomap]'); if(gm){ sMap=+gm.dataset.gomap; sActive=null; renderSetups(); document.getElementById('setups').scrollIntoView({behavior:'smooth'}); return; }
+  const ch = t.closest('[data-role]'); if(ch){ roleFilter = ch.dataset.role; renderRoleFilters(); renderAgents(); return; }
+  const ag = t.closest('[data-agent]'); if(ag){ openAgent(ag.dataset.agent); return; }
+  const mt = t.closest('[data-map]'); if(mt){ mapIdx = +mt.dataset.map; renderMapTabs(); renderMap(); if(xBg==='map') renderCrosshairs(); return; }
+  const sm = t.closest('[data-smap]'); if(sm){ sMap = +sm.dataset.smap; sActive=null; renderSetups(); return; }
+  const sd = t.closest('[data-side]'); if(sd){ sSide = sd.dataset.side; renderSetups(); return; }
+  const kd = t.closest('[data-kind]'); if(kd){ sKind = kd.dataset.kind; renderSetups(); return; }
+  if(t.closest('#tgCall')){ showCallouts=!showCallouts; $('#board').classList.toggle('nocall',!showCallouts); $('#tgCall').setAttribute('aria-pressed',showCallouts); return; }
+  const st = t.closest('[data-setup]'); if(st && !t.closest('a')){ const i=+st.dataset.setup; activateSetup(i, st.classList.contains('mk')); return; }
+  const vm = t.closest('[data-vmap]'); if(vm){ vMap = vm.dataset.vmap; renderVideos(); return; }
+  const xb = t.closest('[data-xbg]'); if(xb){ xBg = xb.dataset.xbg; renderCrosshairs(); return; }
+  const cp = t.closest('[data-copy]'); if(cp){ copyCode(+cp.dataset.copy, cp); return; }
+  if(t.id==='drawer') closeAgent();
+  if(t.id==='vmodal' || t.closest('#vmClose')) closeVideo();
+});
+document.addEventListener('keydown', e=>{
+  if(e.key==='Escape'){ if(!$('#vmodal').hidden) closeVideo(); else if(!$('#drawer').hidden) closeAgent(); }
+  const a = document.activeElement;
+  if((e.key==='ArrowRight'||e.key==='ArrowLeft') && a && a.classList.contains('maptab')){
+    const dir = e.key==='ArrowRight'?1:-1;
+    if(a.dataset.smap!==undefined){ sMap=(sMap+dir+MAPS.length)%MAPS.length; sActive=null; renderSetups(); const n=document.querySelector(`[data-smap="${sMap}"]`); n.focus(); n.scrollIntoView({block:'nearest',inline:'nearest'}); }
+    else { mapIdx=(mapIdx+dir+MAPS.length)%MAPS.length; renderMapTabs(); renderMap(); const n=document.querySelector(`[data-map="${mapIdx}"]`); n.focus(); n.scrollIntoView({block:'nearest',inline:'nearest'}); }
+  }
+});
+['dpi','sens','cssens'].forEach(id=>$('#'+id).addEventListener('input', renderSens));
+$('#xtCode').addEventListener('input', renderTester);
+const secs = [...document.querySelectorAll('main section')];
+const links = [...document.querySelectorAll('.nav ul a')];
+const io = new IntersectionObserver(es=>{ es.forEach(en=>{ if(en.isIntersecting){ links.forEach(l=>{ const on = l.getAttribute('href')==='#'+en.target.id; l.classList.toggle('on', on); if(on) l.scrollIntoView({block:'nearest',inline:'nearest'}); }); } }); },{rootMargin:'-45% 0px -50% 0px'});
+secs.forEach(s=>io.observe(s));
+let rz; window.addEventListener('resize', ()=>{ clearTimeout(rz); rz=setTimeout(renderCrosshairs,150); });
+
+/* ================================================================
+   DÉMARRAGE — la page s'affiche tout de suite, les images arrivent ensuite
+   ================================================================ */
+AGENTS = FALLBACK_AGENTS.map(([name,role])=>({name,role,roleFr:ROLE_FR[role],abilities:[]}));
+AGENTS.forEach(a=>byName[norm(a.name)]=a);
+$('#xtCode').value = CROSSHAIRS[0].code;
+renderStats(); renderRoleFilters(); renderAgents(); renderMapTabs(); renderMap(); renderSetups(); renderVideos(); renderCrosshairs(); renderSens(); renderPros();
+loadAll().then(()=>{ renderHero(); renderRoleFilters(); renderAgents(); renderMap(); renderSetups(); renderVideos(); renderCrosshairs(); renderRanks(); }).catch(()=>{});
+</script>
+</body>
+</html>
