@@ -14,6 +14,12 @@ Guide Valorant en français : agents, lineups vidéo, smokes, setups, calculateu
 3. Tracker : ajoute la variable `HENRIK_API_KEY` (clé gratuite sur https://api.henrikdev.xyz/dashboard) dans Railway → Variables, puis redéploie.
    Sans clé, le site marche normalement ; seul le tracker affiche « pas encore activé ».
 
+## Vérifier que tout marche
+Ouvre `https://lvtm.lol/api/status` dans ton navigateur :
+- si tu vois `"serveur": "Clutch Lab OK"`, le nouveau serveur tourne ;
+- `"tracker_cle_valide": "oui"` veut dire que le tracker est prêt.
+Si la page affiche le site ou « Introuvable », Railway utilise encore l'ancien `package.json` : remplace-le.
+
 ## Connexion avec le compte Riot (RSO)
 Le code est prêt ; il s'active tout seul quand ces variables sont dans Railway :
 - `RSO_CLIENT_ID` et `RSO_CLIENT_SECRET` : donnés par Riot après validation de ta demande

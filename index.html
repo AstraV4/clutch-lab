@@ -914,6 +914,25 @@ main section{content-visibility:auto;contain-intrinsic-size:auto 1400px}
   #tracker{contain-intrinsic-size:auto 800px}#economie{contain-intrinsic-size:auto 2100px}#conseils{contain-intrinsic-size:auto 1500px}
 }
 @media (max-width:379px){.nav .patch{display:none!important}}
+
+.tp .fresh{color:var(--cyan);border:1px solid rgba(69,214,197,.45);padding:2px 6px}
+
+/* « Les essentiels » */
+.lvmode{display:grid;grid-template-columns:1fr 1fr;gap:8px;margin-bottom:14px}
+.lvmode button{display:flex;flex-direction:column;align-items:flex-start;gap:4px;padding:14px 16px;background:var(--panel);border:1px solid var(--line);color:var(--mute);cursor:pointer;text-align:left}
+.lvmode button b{font:800 20px/1 var(--f-display);letter-spacing:.04em;text-transform:uppercase}
+.lvmode button small{font:500 12px/1.3 var(--f-mono)}
+.lvmode button[aria-pressed="true"]{border-color:var(--red);background:linear-gradient(90deg,rgba(255,70,85,.14),transparent),var(--panel);color:var(--bone)}
+.lvmode button[aria-pressed="true"] small{color:#c6ccd2}
+.bestnote{margin:0;font:500 13px/1.45 var(--f-body);color:#c6ccd2;max-width:620px}
+.bgh{display:flex;align-items:baseline;gap:10px;padding:14px 2px 6px;border-bottom:1px solid var(--line);margin-top:6px}
+.bgh:first-child{padding-top:0;margin-top:0}
+.bgh b{font:800 22px/1 var(--f-display);text-transform:uppercase}
+.bgh span{font:700 15px/1 var(--f-display);letter-spacing:.08em;text-transform:uppercase;color:var(--gold)}
+.bgh em{margin-left:auto;font:600 11px/1 var(--f-mono);font-style:normal;letter-spacing:.1em;text-transform:uppercase;color:var(--mute)}
+.bgh.atk em{color:var(--red)}.bgh.def em{color:var(--cyan)}
+.chip.ow small{font:600 11px/1 var(--f-mono);opacity:.75;margin-left:4px}
+@media (max-width:620px){.lvmode button{padding:12px}.lvmode button b{font-size:16px}.lvmode button small{font-size:11px}}
 </style>
 </head>
 <body>
@@ -943,7 +962,7 @@ main section{content-visibility:auto;contain-intrinsic-size:auto 1400px}
     <div>
       <div class="eyebrow">Guide Valorant · Console &amp; PC</div>
       <h1>Gagne tes<br>rounds <em>avant</em><br>le premier tir.</h1>
-      <p>Plus de 700 lineups, smokes, pièges, flashs et déplacements, découpés au moment exact dans les vidéos, placés sur les minimaps officielles. Choisis ta map, ton agent, et apprends le lineup en 20 secondes. Un tracker de stats et un conseiller d'achat pour chaque round.</p>
+      <p>Plus de 1 000 lineups, smokes, pièges, flashs et déplacements, découpés au moment exact dans les vidéos, placés sur les minimaps officielles. Choisis ta map, ton agent, et apprends le lineup en 20 secondes. Un tracker de stats et un conseiller d'achat pour chaque round.</p>
       <div class="hero-ctas">
         <a class="btn btn-red cut" href="#setups">Setups &amp; lineups →</a>
         <a class="btn btn-ghost" href="#videos">Vidéos</a>
@@ -2293,6 +2312,477 @@ const AGENT_VIDS = {
   veto:[{id:'TwLtTLwE0mQ', t:'Best VETO Setups For EVERY Map', ch:'Boni', parts:[]}],
 };
 
+/* ---------- v6 : Hush, Chamber, Tejo, Vyse, Brimstone & Sova sur le nouveau Lotus, Viper Abyss/Corrode… ---------- */
+Object.assign(SRC, {
+  'HMyH_iLsTdc':{map:'Abyss',a:'Hush',ch:'Konuma',t:'Hush Tech & Moves on Abyss Attack & Defense'},
+  '4mu9aASIz2E':{map:'Abyss',a:'Chamber',ch:'D3mon',t:'Chamber Setup Guide for Breeze, Pearl & Abyss'},
+  'eDN6z3brnoQ':{map:'Bind',a:'Chamber',ch:'Snapiex',t:'CHAMBER SETUPS BIND (2021)'},
+  'PX1kP6giHSs':{map:'Multi',a:'Tejo',ch:'maxWELL Lineup-Larry',t:'Tejo - Combos on ALL current maps'},
+  'YjsZlMQDraM':{map:'Multi',a:'Cypher',ch:'ItsFlameBTW',t:'The BEST Cypher Setups for EVERY Map'},
+  'VNYjHQrBmoY':{map:'Abyss',a:'Viper',ch:'Tseeky',t:'Viper Abyss Guide (Lineups & Setups)'},
+  'wrMecRo7d-0':{map:'Corrode',a:'Viper',ch:'Tseeky',t:'Viper Corrode Guide (Lineups & Setups)'},
+  '_gnoN1ag4Bs':{map:'Corrode',a:'Fade',ch:'LNX',t:'18 Essential Fade Lineups On Corrode (2026)'},
+  'btuhU6tn1Lc':{map:'Bind',a:'Raze',ch:'TheGlobalGaming',t:'The Best Raze Lineups on Bind'},
+  'uAM4vCMmOz0':{map:'Multi',a:'Raze',ch:'YF04',t:'Raze Lineups 2024 for all Maps'},
+  'Ag-MFMqm2hM':{map:'Abyss',a:'Sage',ch:'AceFury Gamer',t:'Sage Wall Setups for Abyss (Patch 13.04)'},
+  'Er8M0vj0Mh4':{map:'Corrode',a:'Sage',ch:'Sinfy',t:'The BEST Sage Walls on CORRODE'},
+  'LUz3YYsFWPc':{map:'Lotus',a:'Sage',ch:'Sinfy',t:'UPDATED Sage Wall Guide for NEW LOTUS'},
+  'RgYwx--epKw':{map:'Bind',a:'Astra',ch:'Chill Mickelson',t:'The BEST Setups for Astra - BIND'},
+  'GLYuQEYDnS4':{map:'Corrode',a:'Astra',ch:'Rolakek Gaming',t:'BEST Astra Gameplay & Setups on CORRODE'},
+  'p8mPFpn5xOY':{map:'Haven',a:'Deadlock',ch:'Boni',t:'BEST Deadlock Setups For EVERY Map'},
+  'zXL7q-cgggQ':{map:'Summit',a:'Deadlock',ch:'Warlord Psycho',t:'Deadlock Summit Guide: post-plant lineups'},
+  'm0WBgtnNALs':{map:'Haven',a:'Gekko',ch:'Daily Dose Of Lineups',t:'1 Simple Gekko Lineup for Every Map'},
+  'lRKC4U7owlk':{map:'Haven',a:'Gekko',ch:'TheSomnathOP Gaming',t:'Gekko Lineups for Haven A Site'},
+  'G5udnmD_Y4M':{map:'Abyss',a:'Gekko',ch:'TheSomnathOP Gaming',t:'Best Gekko Lineups for Abyss B Site'},
+  '1bZaw2Pj4I4':{map:'Summit',a:'Vyse',ch:'Chef',t:'The ULTIMATE Summit Vyse Guide // Lineups and Setups'},
+  'dSuqFdGn1YE':{map:'Multi',a:'Vyse',ch:'Frost LIVE',t:'BEST Vyse Lineups ALL MAPS 2026'},
+  'uoMXUSplRpE':{map:'Lotus',a:'Brimstone',ch:'BrimCore',t:'Brimstone Molly Lineup Guide for NEW Lotus 2026'},
+  'K8b5qR-bTek':{map:'Lotus',a:'Sova',ch:'maxWELL Lineup-Larry',t:'NEW LOTUS - 30 Sova Lineups'},
+  'P9Osfjk4PiY':{map:'Summit',a:'Killjoy',ch:'CaMbCaMb',t:'Radiant Killjoy Guide on SUMMIT [Setups + Lineups]'},
+  'Fe9RVP0DaIg':{map:'Summit',a:'Cypher',ch:'Team RRQ',t:'THE PRO CYPHER GUIDE ON SUMMIT | RRQ Xffero'},
+  'liSWxxXao-I':{map:'Lotus',a:'Killjoy',ch:'Briiest',t:'New Radiant Killjoy Guide On Lotus (Setups + Lineups)'},
+});
+// vidéos sorties après la refonte de Lotus (mars 2026) : badge « Nouveau Lotus » et affichées en premier
+const FRESH_LOTUS = new Set(['uoMXUSplRpE','K8b5qR-bTek','liSWxxXao-I','LUz3YYsFWPc']);
+L.push(
+  // ===== HUSH · Abyss (Konuma) =====
+  ['HMyH_iLsTdc',null,'move','def','A Main','',"Peek agressif sur A Main et ses variantes",'0:00','0:12'],
+  ['HMyH_iLsTdc',null,'move','def','A Site','',"Outplay en sautant dans le vide sur A",'0:12','0:34'],
+  ['HMyH_iLsTdc',null,'move','def','B Link','',"Jeux sur B Link et la bibliothèque du mid",'0:34','0:44'],
+  ['HMyH_iLsTdc',null,'move','atk','A Site','',"Entrée sur A par le saut dans le vide",'0:44','0:58'],
+  ['HMyH_iLsTdc',null,'move','atk','Mid Catwalk','Mid Bottom',"Du bas du mid jusqu'à Catwalk",'0:58','1:03'],
+  ['HMyH_iLsTdc',null,'move','atk','B Site','B Main',"Entrée sur B depuis B Main",'1:03','1:10'],
+  ['HMyH_iLsTdc',null,'move','atk','A Site','A Main',"Contourner A Main par le vide jusqu'au site",'1:10','1:15'],
+  ['HMyH_iLsTdc',null,'flash','atk','A Site','A Main',"Entrée par A Main en aveuglant tout le site",'1:15',''],
+
+  // ===== CHAMBER =====
+  ['4mu9aASIz2E','Grenade','trap','def','B Site','',"Setups complets sur B (Trademark, Headhunter, TP)",'17:02','20:29'],
+  ['eDN6z3brnoQ','Grenade','trap','def','A Short','',"Trademark sur A Short (vidéo de 2021)",'0:10','0:21'],
+  ['eDN6z3brnoQ','Grenade','trap','def','A Showers','',"Trademark sur A Showers (vidéo de 2021)",'0:21','0:32'],
+  ['eDN6z3brnoQ','Grenade','trap','def','B Hookah','',"Trademark sur Hookah (vidéo de 2021)",'0:32','0:49'],
+  ['eDN6z3brnoQ','Grenade','trap','def','B Elbow','',"Trademark côté B, à l'angle (vidéo de 2021)",'0:49','1:07'],
+  ['eDN6z3brnoQ','Grenade','trap','def','B Long','',"Trademark sur B Long (vidéo de 2021)",'1:07','1:24'],
+  ['eDN6z3brnoQ','Grenade','trap','atk','','',"Meilleur Trademark en attaque pour couvrir le flanc",'1:24','1:46'],
+  ['eDN6z3brnoQ','Grenade','trap','atk','A Lobby','',"Trademark d'attaque vers A",'1:46','2:05'],
+  ['eDN6z3brnoQ','Grenade','trap','atk','','',"Trademarks bonus",'2:05','2:22'],
+  ['eDN6z3brnoQ','Grenade','trap','def','A Site','',"Setup A n°1",'2:22','2:50'],
+  ['eDN6z3brnoQ','Grenade','trap','def','A Site','',"Setup A n°2",'2:50','3:16'],
+  ['eDN6z3brnoQ','Grenade','trap','def','A Site','',"Setup A n°3",'3:16','3:36'],
+  ['eDN6z3brnoQ','Ability2','move','def','','',"Rotation rapide avec le TP",'3:36','4:36'],
+  ['eDN6z3brnoQ','Grenade','trap','def','B Site','',"Setup B",'4:36','4:53'],
+
+  // ===== TEJO · combos (maxWELL) =====
+  ['PX1kP6giHSs','Ability2','molly','atk','','',"Combos de Tejo sur Abyss",'0:32','1:32','Abyss'],
+  ['PX1kP6giHSs','Ability2','molly','atk','','',"Combos de Tejo sur Bind",'1:32','2:33','Bind'],
+  ['PX1kP6giHSs','Ability2','molly','atk','','',"Combos de Tejo sur Haven",'3:34','4:57','Haven'],
+
+  // ===== CYPHER · toutes les maps (2026) + Summit pro =====
+  ['YjsZlMQDraM','Grenade','trap','def','','',"Les meilleurs setups de Cypher sur Abyss",'0:10','0:57','Abyss'],
+  ['YjsZlMQDraM','Grenade','trap','def','','',"Les meilleurs setups de Cypher sur Bind",'2:07','3:03','Bind'],
+  ['YjsZlMQDraM','Grenade','trap','def','','',"Les meilleurs setups de Cypher sur Corrode",'4:08','5:12','Corrode'],
+  ['YjsZlMQDraM','Grenade','trap','def','','',"Les meilleurs setups de Cypher sur Haven",'6:31','8:09','Haven'],
+  ['YjsZlMQDraM','Grenade','trap','def','','',"Les meilleurs setups de Cypher sur Sunset",'14:52','16:28','Sunset'],
+  ['Fe9RVP0DaIg','Grenade','trap','def','','',"Les setups du pro RRQ Xffero sur Summit (vidéo complète)",'0:00',''],
+
+  // ===== VIPER · Abyss (Tseeky) =====
+  ['VNYjHQrBmoY','Ability1','smoke','def','A Site','',"Setup deux sites : one-way sur A + mur sur B",'0:07','0:46'],
+  ['VNYjHQrBmoY','Ability1','smoke','def','A Main','',"Setup A + mid : smoke parfaite sur A Main + mur mid",'0:46','1:14'],
+  ['VNYjHQrBmoY','Ability1','smoke','def','B Site','',"Setup B + mid : one-way sur B + mur mid",'1:14','1:47'],
+  ['VNYjHQrBmoY','Grenade','molly','atk','A Bridge','',"Molly post-plant A Bridge n°1, facile et sûre",'1:47','2:03'],
+  ['VNYjHQrBmoY','Grenade','molly','atk','A Bridge','',"Molly A Bridge : variantes faciles",'2:03','2:30'],
+  ['VNYjHQrBmoY','Grenade','molly','atk','A Bridge','B Lobby',"Molly A Bridge depuis B Lobby (flanc par le mid)",'2:30','2:51'],
+  ['VNYjHQrBmoY','Grenade','molly','atk','A Bridge','',"Molly A Bridge rapide",'2:51','3:04'],
+  ['VNYjHQrBmoY','Grenade','molly','atk','A Site','',"Molly post-plant A par défaut n°1",'3:04','3:22'],
+  ['VNYjHQrBmoY','Grenade','molly','atk','A Site','',"Molly A par défaut n°2 (flanc par le mid)",'3:22','3:47'],
+  ['VNYjHQrBmoY','Grenade','molly','atk','A Site','',"Molly A par défaut n°3, sûre",'3:47','4:06'],
+  ['VNYjHQrBmoY','Grenade','molly','atk','A Site','A Main',"Molly A rapide depuis A Main (parfaite en 1v1)",'4:06','4:21'],
+  ['VNYjHQrBmoY','Grenade','molly','atk','B Site','',"Molly post-plant B par défaut n°1, facile",'4:21','4:36'],
+  ['VNYjHQrBmoY','Grenade','molly','atk','B Site','',"Molly B par défaut n°2, sûre",'4:36','4:51'],
+  ['VNYjHQrBmoY','Grenade','molly','atk','B Site','B Nest',"Molly B par défaut depuis Nest",'4:51','5:03'],
+  ['VNYjHQrBmoY','Grenade','molly','atk','B Site','Mid Bend',"Molly B depuis Mid Bend (flanc par le mid)",'5:03','5:28'],
+  ['VNYjHQrBmoY','Grenade','molly','atk','B Site','',"Molly sur le plant dangereux de B",'5:28','5:46'],
+  ['VNYjHQrBmoY','Grenade','molly','atk','B Site','',"Molly sur l'arrière de B",'5:46','6:02'],
+  ['VNYjHQrBmoY','Grenade','molly','def','A Site','A Heaven',"Anti-plant / retake A depuis Heaven",'6:02','6:16'],
+  ['VNYjHQrBmoY','Grenade','molly','def','A Bridge','Spawn déf',"Anti-plant A Bridge depuis le spawn",'6:16','6:34'],
+  ['VNYjHQrBmoY','Grenade','molly','def','B Site','Spawn déf',"Anti-plant B depuis le spawn",'6:34','6:51'],
+  ['VNYjHQrBmoY','Grenade','molly','def','B Site','B Heaven',"Anti-plant B depuis Heaven",'6:51','7:00'],
+  ['VNYjHQrBmoY','Grenade','molly','def','B Site','B Link',"Anti-plant B depuis B Link",'7:00','7:11'],
+  ['VNYjHQrBmoY','Ability2','smoke','atk','A Site','Mid',"Mur pour prendre A, posé depuis le mid",'7:11','7:31'],
+  ['VNYjHQrBmoY','Ability2','smoke','atk','A Site','A Main',"Mur pour prendre A, posé depuis A Main",'7:31','7:51'],
+  ['VNYjHQrBmoY','Ability2','smoke','atk','A Site','',"Mur qui coupe A en deux (A Heaven ne te voit plus)",'7:51','8:13'],
+  ['VNYjHQrBmoY','Ability2','smoke','atk','B Site','',"Le meilleur mur pour prendre B",'8:13','8:32'],
+  ['VNYjHQrBmoY','Ability2','smoke','def','A Main','',"Le mur « parfait » sur A et A Main",'8:32','8:55'],
+  ['VNYjHQrBmoY','Ability2','smoke','def','A Site','',"Mur A / mid en défense",'8:55','9:13'],
+  ['VNYjHQrBmoY','Ability1','smoke','atk','A Site','',"Smoke simple sur A (pour poser les lineups)",'9:13','9:31'],
+  ['VNYjHQrBmoY','Ability1','smoke','atk','A Site','',"One-way sur A",'9:31','9:56'],
+  ['VNYjHQrBmoY','Ability1','smoke','atk','A Bridge','',"Smoke sur A Bridge",'9:56','10:13'],
+  ['VNYjHQrBmoY','Ability1','smoke','atk','B Heaven','',"Smoke sur B Heaven",'10:13','10:29'],
+  ['VNYjHQrBmoY','Ability1','smoke','atk','B Site','',"Smoke simple sur B (pour poser les lineups)",'10:29','10:45'],
+  ['VNYjHQrBmoY','Ability1','smoke','atk','B Site','',"One-way sur B",'10:45','11:06'],
+  ['VNYjHQrBmoY','Ability1','smoke','atk','B Site','',"One-way sur l'arrière de B (aussi pour le plant dangereux)",'11:06','11:27'],
+  ['VNYjHQrBmoY','Ability1','smoke','def','A Site','',"One-way en défense sur A n°2",'11:27','11:43'],
+  ['VNYjHQrBmoY','Ability1','smoke','def','A Site','',"One-way en défense sur A n°3",'11:43','11:54'],
+  ['VNYjHQrBmoY','Ability1','smoke','def','A Main','',"Smoke de retake sur A Main",'11:54','12:05'],
+  ['VNYjHQrBmoY','Ability1','smoke','def','B Site','',"La smoke parfaite sur B",'12:05','12:26'],
+  ['VNYjHQrBmoY','Ability1','smoke','def','B Site','',"One-way en défense sur B n°2",'12:26','12:42'],
+  ['VNYjHQrBmoY','Ability1','smoke','def','B Site','',"One-way en défense sur B n°3",'12:42',''],
+
+  // ===== VIPER · Corrode (Tseeky) =====
+  ['wrMecRo7d-0','Ability2','smoke','def','A Site','',"Mur A / mid + smoke sur B à travers la map",'0:06','0:45'],
+  ['wrMecRo7d-0','Ability2','smoke','def','B Site','',"Mur B / mid + smoke sur A à travers la map",'0:45','1:28'],
+  ['wrMecRo7d-0','Ability1','smoke','def','B Main','',"One-way rapide sur B Main + mur mid",'1:28','2:04'],
+  ['wrMecRo7d-0','Ability1','smoke','def','A Link','',"One-way sur A Link + ultime sur A Main",'2:04','2:35'],
+  ['wrMecRo7d-0','Ability1','smoke','def','B Link','',"One-way sur B Link + ultime sur B Main",'2:35','3:05'],
+  ['wrMecRo7d-0','Ability1','smoke','def','A Site','',"One-way sur A",'3:05','3:20'],
+  ['wrMecRo7d-0','Ability1','smoke','def','A Elbow','',"One-way sur A Elbow",'3:20','3:37'],
+  ['wrMecRo7d-0','Ability1','smoke','def','A Pocket','',"One-way sur A Pocket",'3:37','3:51'],
+  ['wrMecRo7d-0','Ability1','smoke','def','A Main','',"Smoke du jump spot de A Main (molly + smoke + push)",'3:51','4:13'],
+  ['wrMecRo7d-0','Ability1','smoke','def','A Main','',"Smoke par défaut sur A Main",'4:13','4:28'],
+  ['wrMecRo7d-0','Ability1','smoke','def','A Pocket','',"Smoke pour jouer en rat dans A Pocket",'4:28','4:47'],
+  ['wrMecRo7d-0','Ability1','smoke','def','B Site','',"One-way sur B",'4:47','5:00'],
+  ['wrMecRo7d-0','Ability1','smoke','def','B Site','',"Smoke par défaut sur B",'5:00','5:14'],
+  ['wrMecRo7d-0','Ability2','smoke','atk','A Site','',"Mur pour prendre A n°1",'5:14','5:31'],
+  ['wrMecRo7d-0','Ability2','smoke','atk','A Site','',"Mur qui coupe A en deux (combo avec l'ultime)",'5:31','5:48'],
+  ['wrMecRo7d-0','Ultimate','smoke','atk','A Site','',"Post-plant A : ultime en rat + molly + wallbang",'5:48','6:25'],
+  ['wrMecRo7d-0','Ability2','smoke','atk','B Site','',"Mur B + smoke sur Heaven",'6:25','6:46'],
+  ['wrMecRo7d-0','Ultimate','smoke','atk','B Site','',"Ultime pour pousser B",'6:46','7:01'],
+  ['wrMecRo7d-0','Ability2','smoke','atk','Mid','',"Mur mid (2 variantes)",'7:01','7:29'],
+  ['wrMecRo7d-0','Ability1','smoke','atk','A Yard','',"Smoke qui coupe A Yard",'7:29','7:48'],
+  ['wrMecRo7d-0','Ability1','smoke','atk','Top Mid','',"Smoke sur le haut du mid",'7:48','8:03'],
+  ['wrMecRo7d-0','Ability1','smoke','atk','Mid Stairs','',"Smoke sur les escaliers du mid",'8:03','8:27'],
+  ['wrMecRo7d-0','Grenade','molly','atk','A Site','A Pocket',"Molly post-plant A par défaut depuis Pocket",'8:27','8:39'],
+  ['wrMecRo7d-0','Grenade','molly','atk','A Site','A Main',"Molly post-plant A par défaut depuis A Main",'8:39','8:50'],
+  ['wrMecRo7d-0','Grenade','molly','atk','A Site','A Pocket',"Molly sur le plant derrière la caisse (depuis Pocket)",'8:50','9:03'],
+  ['wrMecRo7d-0','Grenade','molly','atk','B Site','B Main',"Molly post-plant B par défaut n°1",'9:03','9:15'],
+  ['wrMecRo7d-0','Grenade','molly','atk','B Site','B Main',"Molly post-plant B par défaut n°2 (risquée)",'9:15','9:27'],
+  ['wrMecRo7d-0','Grenade','molly','atk','B Site','B Main',"Molly sur le plant sûr de B n°1",'9:27','9:38'],
+  ['wrMecRo7d-0','Grenade','molly','atk','B Site','B Main',"Molly sur le plant sûr de B n°2 (risquée)",'9:38','9:51'],
+  ['wrMecRo7d-0','Grenade','molly','atk','B Site','B Main',"Molly sur le plant Hut n°1",'9:51','10:04'],
+  ['wrMecRo7d-0','Grenade','molly','atk','B Site','B Main',"Molly sur le plant Hut n°2 (risquée)",'10:04','10:17'],
+  ['wrMecRo7d-0','Grenade','molly','atk','B Site','',"Molly d'exécution pour prendre B",'10:17','10:34'],
+  ['wrMecRo7d-0','Grenade','molly','atk','B Site','',"Molly sous B",'10:34','10:57'],
+  ['wrMecRo7d-0','Grenade','molly','atk','B Site','',"Molly sur l'arrière de B",'10:57','11:16'],
+  ['wrMecRo7d-0','Grenade','molly','atk','B Elbow','',"Molly sur B Elbow",'11:16',''],
+
+  // ===== FADE · Corrode (LNX, 2026) =====
+  ['_gnoN1ag4Bs','Ability2','recon','def','A Site','',"Haunt en défense sur A n°1",'0:03','0:20'],
+  ['_gnoN1ag4Bs','Ability2','recon','def','A Site','',"Haunt en défense sur A n°2",'0:20','0:39'],
+  ['_gnoN1ag4Bs','Ability2','recon','def','Mid','A Site',"Haunt sur le mid depuis A",'0:39','0:56'],
+  ['_gnoN1ag4Bs','Ability2','recon','def','A Site','',"Haunt en défense sur A n°3",'0:56','1:17'],
+  ['_gnoN1ag4Bs','Ability2','recon','def','A Site','',"Haunt en défense sur A n°4",'1:17','1:33'],
+  ['_gnoN1ag4Bs','Ability2','recon','def','B Site','',"Haunt en défense sur B n°1",'1:33','1:51'],
+  ['_gnoN1ag4Bs','Ability2','recon','def','B Site','',"Haunt en défense sur B n°2",'1:51','2:11'],
+  ['_gnoN1ag4Bs','Ability2','recon','def','Mid','B Site',"Haunt sur le mid depuis B",'2:11','2:31'],
+  ['_gnoN1ag4Bs','Ability2','recon','def','B Site','',"Haunt en défense sur B n°3",'2:31','2:49'],
+  ['_gnoN1ag4Bs','Ability2','recon','def','B Site','',"Haunt en défense sur B n°4",'2:49','3:07'],
+  ['_gnoN1ag4Bs','Ability2','recon','atk','A Site','',"Haunt pour prendre A n°1",'3:07','3:25'],
+  ['_gnoN1ag4Bs','Ability2','recon','atk','A Site','',"Haunt pour prendre A n°2",'3:25','3:41'],
+  ['_gnoN1ag4Bs','Ability2','recon','atk','B Site','',"Haunt pour prendre B n°1",'3:41','3:57'],
+  ['_gnoN1ag4Bs','Ability2','recon','atk','B Site','',"Haunt pour prendre B n°2",'3:57','4:15'],
+  ['_gnoN1ag4Bs','Ability2','recon','atk','B Site','',"Haunt pour prendre B n°3",'4:15','4:32'],
+  ['_gnoN1ag4Bs','Ability2','recon','atk','Mid','',"Haunt pour prendre le mid n°1",'4:32','4:50'],
+  ['_gnoN1ag4Bs','Ability2','recon','atk','Mid','',"Haunt pour prendre le mid n°2",'4:50','5:09'],
+  ['_gnoN1ag4Bs','Ability2','recon','atk','Mid','',"Haunt pour prendre le mid n°3",'5:09',''],
+
+  // ===== RAZE =====
+  ['btuhU6tn1Lc','Ability2','molly','atk','A Site','',"Grenade pour prendre A n°1",'0:44','1:09'],
+  ['btuhU6tn1Lc','Ability2','molly','atk','A Site','',"Grenade pour prendre A n°2",'1:09','1:37'],
+  ['btuhU6tn1Lc','Ability2','molly','atk','A Site','',"Grenade pour prendre A n°3",'1:37','2:02'],
+  ['btuhU6tn1Lc','Ability2','molly','atk','B Site','',"Grenade pour prendre B n°1",'2:02','2:29'],
+  ['btuhU6tn1Lc','Ability2','molly','atk','A Site','',"Grenade pour prendre A (variante)",'2:29','2:56'],
+  ['btuhU6tn1Lc','Ability2','molly','def','A Site','',"Grenade en défense sur A n°1",'2:56','3:24'],
+  ['btuhU6tn1Lc','Ability2','molly','def','B Site','',"Grenade en défense sur B n°1",'3:24','4:22'],
+  ['btuhU6tn1Lc','Ability2','molly','def','B Site','',"Grenade en défense sur B n°2",'4:22','4:45'],
+  ['btuhU6tn1Lc','Ability2','molly','atk','A Site','',"Grenade pour prendre A n°4",'4:45','5:21'],
+  ['btuhU6tn1Lc','Ability2','molly','atk','B Site','',"Grenade pour prendre B n°2",'5:21','5:45'],
+  ['btuhU6tn1Lc','Ability2','molly','atk','B Site','',"Grenade pour prendre B n°3",'5:45','6:17'],
+  ['btuhU6tn1Lc','Ability2','molly','def','A Site','',"Grenade en défense sur A n°2",'6:17',''],
+  ['uAM4vCMmOz0','Grenade','recon','atk','','',"Lineups de Boom Bot sur Bind",'1:46','2:22','Bind'],
+  ['uAM4vCMmOz0','Ability2','molly','atk','','',"Lineups de grenade sur Bind",'3:25','4:08','Bind'],
+  ['uAM4vCMmOz0','Ability2','molly','atk','','',"Lineup de grenade sur Haven",'5:56','6:04','Haven'],
+
+  // ===== SAGE · murs (vidéos complètes) =====
+  ['Ag-MFMqm2hM','Grenade','trap','def','','',"Murs de Sage en attaque et en défense (patch 13.04)",'0:00',''],
+  ['Er8M0vj0Mh4','Grenade','trap','def','','',"Murs boost et one-way de Sage sur Corrode",'0:00',''],
+  ['LUz3YYsFWPc','Grenade','trap','def','','',"Tous les murs de Sage sur le nouveau Lotus",'0:00',''],
+
+  // ===== ASTRA =====
+  ['RgYwx--epKw','Ability2','smoke','def','A Site','',"Setup de défense A par défaut",'0:44','1:29'],
+  ['RgYwx--epKw','Ability2','smoke','def','A Site','',"Setup de défense A (variante)",'1:29','1:58'],
+  ['RgYwx--epKw','Ability2','smoke','def','A Site','',"Retake de A",'1:58','2:22'],
+  ['RgYwx--epKw','Ability2','smoke','def','B Site','',"Setup de défense B par défaut",'2:22','2:55'],
+  ['RgYwx--epKw','Ability2','smoke','def','B Site','',"Setup de défense B (variante)",'2:55','3:44'],
+  ['RgYwx--epKw','Ability2','smoke','def','B Site','',"Retake de B",'3:44','4:18'],
+  ['RgYwx--epKw','Ability2','smoke','def','A Site','',"Étoiles sur toute la map, jeu côté A",'4:18','4:38'],
+  ['RgYwx--epKw','Ability2','smoke','def','B Site','',"Étoiles sur toute la map, jeu côté B",'4:38','4:54'],
+  ['RgYwx--epKw','Ability2','smoke','atk','A Site','',"Exécution A par défaut",'5:08','5:31'],
+  ['RgYwx--epKw','Ability2','smoke','atk','A Site','',"Exécution A (variante)",'5:31','5:47'],
+  ['RgYwx--epKw','Ability2','smoke','atk','A Site','',"Exécution A (variante 2)",'6:29','6:56'],
+  ['RgYwx--epKw','Ability2','smoke','atk','B Site','',"Exécution B par défaut",'6:56','7:16'],
+  ['RgYwx--epKw','Ability2','smoke','atk','B Site','',"Exécution B (variante)",'7:16','7:33'],
+  ['RgYwx--epKw','Ability2','smoke','atk','B Site','',"Exécution B (variante 2)",'7:33','7:46'],
+  ['RgYwx--epKw','Ability2','smoke','atk','A Site','',"Étoiles sur toute la map, attaque A",'7:46','8:04'],
+  ['RgYwx--epKw','Ability2','smoke','atk','B Site','',"Étoiles sur toute la map, attaque B",'8:04','8:20'],
+  ['GLYuQEYDnS4','Ability2','smoke','def','','',"Setups d'Astra sur A et B, puits de gravité et ultimes (vidéo complète)",'0:00',''],
+
+  // ===== DEADLOCK =====
+  ['p8mPFpn5xOY','Ability1','trap','def','A Site','',"Setup de Deadlock sur A",'4:46','5:59'],
+  ['p8mPFpn5xOY','Ability1','trap','def','B Site','',"Setup de Deadlock sur B",'5:59','6:26'],
+  ['p8mPFpn5xOY','Ability1','trap','def','C Site','',"Setup de Deadlock sur C",'6:26','7:29'],
+  ['zXL7q-cgggQ','Grenade','flash','atk','','',"Lineups de post-plant de Deadlock sur Summit (vidéo complète)",'0:00',''],
+
+  // ===== GEKKO =====
+  ['m0WBgtnNALs',null,'molly','atk','','',"Un lineup simple de Gekko sur Haven",'0:59','1:46'],
+  ['lRKC4U7owlk','Grenade','molly','atk','A Site','',"Wingman, Dizzy et Mosh Pit sur A (vidéo complète)",'0:00',''],
+  ['G5udnmD_Y4M','Grenade','molly','atk','B Site','',"Lineups rapides de Gekko sur B",'0:00',''],
+
+  // ===== VYSE · Summit (Chef, 2026) =====
+  ['1bZaw2Pj4I4','Ability1','trap','def','A Site','',"Setups de Vyse sur A",'0:00','2:36'],
+  ['1bZaw2Pj4I4','Ability1','trap','def','Mid','',"Setups de Vyse au mid",'2:36','3:36'],
+  ['1bZaw2Pj4I4','Ability1','trap','def','B Site','',"Setups de Vyse sur B",'3:36','5:10'],
+  ['1bZaw2Pj4I4','Grenade','molly','def','','',"Lineups en défense",'5:10','6:07'],
+  ['1bZaw2Pj4I4','Ability1','trap','atk','','',"Murs en attaque",'6:07','7:11'],
+  ['1bZaw2Pj4I4','Ability2','flash','atk','','',"Flashs en attaque",'7:11','7:55'],
+  ['1bZaw2Pj4I4','Grenade','molly','atk','A Site','',"Lineups post-plant sur A",'7:55','9:48'],
+  ['1bZaw2Pj4I4','Grenade','molly','atk','B Site','',"Lineups post-plant sur B",'9:48','12:02'],
+  ['1bZaw2Pj4I4','Ultimate','trap','def','','',"Où placer l'ultime",'12:02',''],
+
+  // ===== VYSE · toutes les maps (Frost LIVE) =====
+  ['dSuqFdGn1YE','Grenade','molly','atk','A Site','A Lobby',"Lineup sur A depuis A Lobby",'0:10','0:27','Abyss'],
+  ['dSuqFdGn1YE','Grenade','molly','atk','A Bridge','A Lobby',"Lineup sur A Bridge depuis A Lobby",'0:27','0:44','Abyss'],
+  ['dSuqFdGn1YE','Grenade','molly','atk','A Site','A Main',"Lineup sur l'arrière de A depuis A Main",'0:44','1:02','Abyss'],
+  ['dSuqFdGn1YE','Grenade','molly','atk','B Site','Spawn atk',"Lineup sur B depuis le spawn d'attaque",'1:02','1:23','Abyss'],
+  ['dSuqFdGn1YE','Grenade','molly','atk','B Site','B Lobby',"Lineup sur B depuis B Lobby",'1:23','1:41','Abyss'],
+  ['dSuqFdGn1YE','Grenade','molly','atk','B Site','B Main',"Lineup sur B depuis B Main",'1:41','1:59','Abyss'],
+  ['dSuqFdGn1YE','Grenade','molly','atk','A Site','Spawn atk',"Lineup sur A depuis le spawn d'attaque",'1:59','2:16','Bind'],
+  ['dSuqFdGn1YE','Grenade','molly','atk','A Site','Spawn atk',"Lineup sur A depuis le spawn (autre côté)",'2:16','2:36','Bind'],
+  ['dSuqFdGn1YE','Grenade','molly','atk','A Site','A Lobby',"Lineup sur A depuis A Lobby",'2:36','2:57','Bind'],
+  ['dSuqFdGn1YE','Grenade','molly','atk','B Site','B Long',"Lineup sur B depuis B Long",'2:57','3:14','Bind'],
+  ['dSuqFdGn1YE','Grenade','molly','atk','B Site','B Hookah',"Lineup sur B depuis le côté court",'3:14','3:39','Bind'],
+  ['dSuqFdGn1YE','Grenade','molly','atk','B Site','A Link',"Lineup sur B depuis A Link",'3:39','3:45','Bind'],
+  ['dSuqFdGn1YE','Grenade','molly','atk','A Site','A Main',"Lineup sur A depuis A Main",'3:45','4:02','Corrode'],
+  ['dSuqFdGn1YE','Grenade','molly','atk','A Site','A Yard',"Lineup sur A depuis A Yard",'4:02','4:13','Corrode'],
+  ['dSuqFdGn1YE','Grenade','molly','atk','B Site','Spawn atk',"Lineup sur B depuis le spawn d'attaque",'4:13','4:30','Corrode'],
+  ['dSuqFdGn1YE','Grenade','molly','atk','B Site','Bottom Mid',"Lineup sur B depuis le bas du mid",'4:30','4:44','Corrode'],
+  ['dSuqFdGn1YE','Grenade','molly','atk','B Site','Mid Window',"Lineup sur B depuis la fenêtre du mid",'4:44','5:02','Corrode'],
+  ['dSuqFdGn1YE','Grenade','molly','atk','A Site','A Long',"Lineup sur A depuis A Long",'5:02','5:19','Haven'],
+  ['dSuqFdGn1YE','Grenade','molly','atk','A Site','A Garden',"Lineup sur A depuis A Garden",'5:19','5:36','Haven'],
+  ['dSuqFdGn1YE','Grenade','molly','atk','B Site','Spawn atk',"Lineup sur B depuis le spawn d'attaque",'5:36','5:54','Haven'],
+  ['dSuqFdGn1YE','Grenade','molly','atk','B Site','Mid Doors',"Lineup sur B depuis Mid Doors",'5:54','6:05','Haven'],
+  ['dSuqFdGn1YE','Grenade','molly','atk','C Site','C Long',"Lineup sur C depuis C Long",'6:05','6:21','Haven'],
+  ['dSuqFdGn1YE','Grenade','molly','atk','C Site','C Long',"Lineup sur C depuis C Long (variante)",'6:21','6:36','Haven'],
+  ['dSuqFdGn1YE','Grenade','molly','atk','C Site','Spawn atk',"Lineup sur C depuis le spawn d'attaque",'6:36','6:52','Haven'],
+  ['dSuqFdGn1YE','Grenade','molly','atk','A Site','Spawn atk',"Lineup sur A depuis le spawn d'attaque",'9:02','9:20','Sunset'],
+  ['dSuqFdGn1YE','Grenade','molly','atk','A Site','B Lobby',"Lineup sur l'arrière de A depuis B Lobby",'9:20','9:40','Sunset'],
+  ['dSuqFdGn1YE','Grenade','molly','atk','B Site','B Lobby',"Lineup sur l'arrière de B depuis B Lobby",'9:40','9:52','Sunset'],
+  ['dSuqFdGn1YE','Grenade','molly','atk','B Site','Top Mid',"Lineup sur B depuis le haut du mid",'9:52','10:05','Sunset'],
+
+  // ===== BRIMSTONE · nouveau Lotus (BrimCore, mars 2026) =====
+  ['uoMXUSplRpE','Ability1','molly','atk','A Site','A Door',"Molly post-plant A par défaut depuis A Door",'0:04','0:31'],
+  ['uoMXUSplRpE','Ability1','molly','atk','A Site','A Rubble',"Molly post-plant A par défaut depuis A Rubble",'0:31','0:58'],
+  ['uoMXUSplRpE','Ability1','molly','atk','A Site','A Main',"Molly instantanée sur A depuis A Main",'0:58','1:16'],
+  ['uoMXUSplRpE','Ability1','molly','atk','A Site','A Tree',"Molly post-plant A depuis A Tree",'1:16','1:53'],
+  ['uoMXUSplRpE','Ability1','molly','atk','A Site','A Root',"Molly post-plant A depuis A Root",'1:53','2:23'],
+  ['uoMXUSplRpE','Ability1','molly','atk','A Site','A Root',"Molly sur le plant ouvert de A depuis A Root",'2:23','2:47'],
+  ['uoMXUSplRpE','Ability1','molly','atk','A Site','A Stairs',"Molly sur le plant ouvert de A depuis A Stairs",'2:47','3:05'],
+  ['uoMXUSplRpE','Ability1','molly','atk','A Site','A Top',"Molly sur le plant ouvert de A depuis A Top",'3:05','3:21'],
+  ['uoMXUSplRpE','Ability1','molly','atk','A Site','Spawn déf',"Molly sur le plant ouvert de A depuis le CT n°1",'3:21','3:44'],
+  ['uoMXUSplRpE','Ability1','molly','atk','A Site','Spawn déf',"Molly sur le plant ouvert de A depuis le CT n°2",'3:44','4:10'],
+  ['uoMXUSplRpE','Ability1','molly','atk','B Site','B Main',"Molly post-plant B par défaut depuis B Main",'4:10','4:37'],
+  ['uoMXUSplRpE','Ability1','molly','atk','B Site','C Gravel',"Molly post-plant B depuis C Gravel",'4:37','4:59'],
+  ['uoMXUSplRpE','Ability1','molly','atk','B Site','B Main',"Molly rapide sur B depuis B Main",'4:59','5:17'],
+  ['uoMXUSplRpE','Ability1','molly','atk','B Site','B Pillars',"Molly post-plant B depuis B Pillars",'5:17','5:40'],
+  ['uoMXUSplRpE','Ability1','molly','atk','B Site','A Link',"Molly post-plant B depuis A Link n°1",'5:40','5:59'],
+  ['uoMXUSplRpE','Ability1','molly','atk','B Site','A Link',"Molly post-plant B depuis A Link n°2",'5:59','6:18'],
+  ['uoMXUSplRpE','Ability1','molly','atk','B Site','Spawn déf',"Molly post-plant B depuis le CT",'6:18','6:44'],
+  ['uoMXUSplRpE','Ability1','molly','atk','B Site','C Main',"Molly post-plant B depuis C Main",'6:44','7:13'],
+  ['uoMXUSplRpE','Ability1','molly','atk','B Site','C Waterfall',"Molly post-plant B depuis Waterfall (difficile)",'7:13','7:46'],
+  ['uoMXUSplRpE','Ability1','molly','atk','B Site','A Main',"Molly post-plant B depuis A Main",'7:46','8:19'],
+  ['uoMXUSplRpE','Ability1','molly','atk','B Site','A Rubble',"Molly sur le coin de B depuis A Rubble",'8:19','8:54'],
+  ['uoMXUSplRpE','Ability1','molly','atk','C Site','C Mound',"Molly post-plant C par défaut depuis C Mound",'8:54','9:26'],
+  ['uoMXUSplRpE','Ability1','molly','atk','C Site','C Lobby',"Molly post-plant C depuis C Lobby",'9:26','9:51'],
+  ['uoMXUSplRpE','Ability1','molly','atk','C Site','B Site',"Molly post-plant C depuis le côté B",'9:51','10:18'],
+  ['uoMXUSplRpE','Ability1','molly','atk','C Site','C Hall',"Molly post-plant C depuis C Hall",'10:18','10:40'],
+  ['uoMXUSplRpE','Ability1','molly','atk','C Site','C Main',"Molly post-plant C depuis C Main",'10:40','11:08'],
+  ['uoMXUSplRpE','Ability1','molly','atk','C Site','C Main',"Molly sur le plant pilier de C depuis C Main",'11:08','11:29'],
+  ['uoMXUSplRpE','Ability1','molly','atk','C Site','C Lobby',"Molly sur le coin de C depuis C Lobby",'11:29','11:52'],
+  ['uoMXUSplRpE','Ability1','molly','atk','C Site','C Mound',"Molly sur le coin de C depuis C Mound",'11:52','12:13'],
+  ['uoMXUSplRpE','Ability1','molly','atk','C Site','B Site',"Molly sur le coin de C depuis le côté B",'12:13','12:41'],
+  ['uoMXUSplRpE','Ability1','molly','atk','C Site','C Mound',"Molly rapide sur le coin de C depuis C Mound",'12:41','13:11'],
+  ['uoMXUSplRpE','Ability1','molly','atk','C Site','C Waterfall',"Molly sur le coin de C depuis Waterfall",'13:11','13:20'],
+
+  // ===== SOVA · nouveau Lotus (maxWELL, mars 2026) =====
+  ['K8b5qR-bTek','Ability2','recon','atk','A Main','A Lobby',"Recon sur A Main depuis A Lobby",'0:05','0:32'],
+  ['K8b5qR-bTek','Ability2','recon','atk','A Tree','A Root',"Recon sur A Tree depuis A Root",'0:32','0:55'],
+  ['K8b5qR-bTek','Ability2','recon','atk','A Site','',"Recon sur l'arrière de A (depuis l'orbe)",'0:55','1:23'],
+  ['K8b5qR-bTek','Ability2','recon','atk','A Site','A Tree',"Recon sur A depuis A Tree",'1:23','1:47'],
+  ['K8b5qR-bTek','Ability1','molly','atk','A Site','A Root',"Shock darts sur le plant par défaut de A depuis A Root",'1:47','2:22'],
+  ['K8b5qR-bTek','Ability1','molly','atk','A Site','A Main',"Shock dart sur A depuis A Main",'2:22','2:44'],
+  ['K8b5qR-bTek','Ability2','recon','atk','B Main','B Lobby',"Recon sur B Main depuis B Lobby",'2:44','3:09'],
+  ['K8b5qR-bTek','Ability2','recon','atk','B Site','B Lobby',"Recon sur B depuis B Lobby",'3:09','3:35'],
+  ['K8b5qR-bTek','Ability1','molly','atk','B Site','A Rubble',"Shock dart sur le plant par défaut de B depuis A Rubble",'3:35','4:07'],
+  ['K8b5qR-bTek','Ability1','molly','atk','B Site','B Lobby',"Shock dart sur B Pit depuis B Lobby",'4:07','4:27'],
+  ['K8b5qR-bTek','Ability2','recon','atk','C Mound','A Lobby',"Recon sur C Mound depuis A Lobby",'4:27','4:50'],
+  ['K8b5qR-bTek','Ability2','recon','atk','C Mound','C Lobby',"Recon sur C Mound depuis C Lobby",'4:50','5:08'],
+  ['K8b5qR-bTek','Ability2','recon','atk','C Site','C Lobby',"Recon sur C depuis C Lobby",'5:08','5:44'],
+  ['K8b5qR-bTek','Ability2','recon','atk','C Site','C Mound',"Recon sur C depuis C Mound",'5:44','6:11'],
+  ['K8b5qR-bTek','Ability1','molly','atk','C Site','C Mound',"Shock darts sur le plant par défaut de C depuis C Mound",'6:11','6:52'],
+  ['K8b5qR-bTek','Ability2','recon','def','A Root','A Site',"Recon sur A Root depuis l'arrière de A",'6:53','7:19'],
+  ['K8b5qR-bTek','Ability2','recon','def','A Main','A Site',"Recon sur A Main depuis l'arrière de A",'7:19','7:45'],
+  ['K8b5qR-bTek','Ability2','recon','def','A Rubble','B Site',"Recon sur A Rubble depuis B",'7:45','8:12'],
+  ['K8b5qR-bTek','Ability1','molly','def','A Rubble','B Site',"Shock darts sur A Rubble depuis B",'8:12','8:45'],
+  ['K8b5qR-bTek','Ability2','recon','def','A Main','A Tree',"Recon sur A Main depuis A Tree",'8:45','9:19'],
+  ['K8b5qR-bTek','Ability2','recon','def','A Main','B Site',"Recon sur A Main depuis B",'9:19','9:54'],
+  ['K8b5qR-bTek','Ability2','recon','def','A Main','C Mound',"Recon sur A Main depuis C Mound",'9:54','10:23'],
+  ['K8b5qR-bTek','Ability1','molly','def','A Site','Spawn déf',"Shock dart de retake sur A depuis le CT",'10:23','10:48'],
+  ['K8b5qR-bTek','Ability2','recon','def','A Site','A Heaven',"Recon sur A depuis A Heaven",'10:48','11:15'],
+  ['K8b5qR-bTek','Ability2','recon','def','C Mound','A Heaven',"Recon sur C Mound depuis A Heaven",'11:15','11:54'],
+  ['K8b5qR-bTek','Ability2','recon','def','C Mound','A Site',"Recon sur C Mound depuis A",'11:54','12:24'],
+  ['K8b5qR-bTek','Ability1','molly','def','C Main','A Site',"Shock darts sur l'entrée de C depuis A",'12:24','12:56'],
+  ['K8b5qR-bTek','Ability2','recon','def','C Mound','B Site',"Recon sur C Mound depuis B",'12:56','13:28'],
+  ['K8b5qR-bTek','Ability2','recon','def','C Mound','C Waterfall',"Recon sur C Mound depuis Waterfall",'13:28','13:58'],
+  ['K8b5qR-bTek','Ability1','molly','def','C Site','C Waterfall',"Shock darts anti-plant sur C depuis Waterfall",'13:58',''],
+
+  // ===== KILLJOY · Summit (CaMbCaMb, 2026) =====
+  ['P9Osfjk4PiY','Ability2','trap','def','A Site','',"Setups de Killjoy sur A",'0:50','4:48'],
+  ['P9Osfjk4PiY','Ability2','trap','def','B Site','',"Setups de Killjoy sur B",'4:48','7:20'],
+  ['P9Osfjk4PiY','Ultimate','trap','def','','',"Où placer le Lockdown",'7:20','9:27'],
+  ['P9Osfjk4PiY','Grenade','molly','atk','B Site','',"Nanoswarms post-plant sur B",'9:27','10:32'],
+  ['P9Osfjk4PiY','Grenade','molly','atk','A Site','',"Nanoswarm post-plant sur A",'10:32','12:01'],
+  ['P9Osfjk4PiY','Ability1','trap','atk','','',"Surveiller le flanc en attaque",'12:01',''],
+
+  // ===== KILLJOY · nouveau Lotus (Briiest, avril 2026) =====
+  ['liSWxxXao-I','Ability2','trap','def','A Site','',"Où poser la tourelle sur A",'0:16','0:59'],
+  ['liSWxxXao-I','Ability2','trap','def','B Site','',"Où poser la tourelle sur B",'0:59','1:35'],
+  ['liSWxxXao-I','Ability2','trap','def','C Site','',"Où poser la tourelle sur C",'1:35','2:03'],
+  ['liSWxxXao-I','Ability1','trap','def','A Site','',"Setups complets sur A",'2:03','4:02'],
+  ['liSWxxXao-I','Ability1','trap','def','B Site','',"Setups complets sur B",'4:02','5:04'],
+  ['liSWxxXao-I','Ability1','trap','def','C Site','',"Setups complets sur C",'5:04','6:31'],
+  ['liSWxxXao-I','Grenade','molly','atk','A Site','',"Nanoswarms post-plant sur A",'6:31','7:30'],
+  ['liSWxxXao-I','Grenade','molly','atk','B Site','',"Nanoswarms post-plant sur B",'7:30','8:30'],
+  ['liSWxxXao-I','Grenade','molly','atk','C Site','',"Nanoswarms post-plant sur C",'8:30','9:02'],
+  ['liSWxxXao-I','Grenade','molly','atk','A Site','',"Combo avec un initiateur pour prendre A",'9:02','9:31'],
+  ['liSWxxXao-I','Grenade','molly','atk','C Site','',"Combo avec un initiateur pour prendre C",'9:31','10:30'],
+  ['liSWxxXao-I','Ultimate','trap','def','','',"Où placer le Lockdown",'10:30',''],
+);
+// vidéos par map entière : pas de marqueur précis sur la minimap
+['PX1kP6giHSs','YjsZlMQDraM','Fe9RVP0DaIg','uAM4vCMmOz0','Ag-MFMqm2hM','Er8M0vj0Mh4','LUz3YYsFWPc','GLYuQEYDnS4','zXL7q-cgggQ','m0WBgtnNALs'].forEach(id=>NOPOS.add(id));
+['1bZaw2Pj4I4|5:10','1bZaw2Pj4I4|6:07','1bZaw2Pj4I4|7:11','1bZaw2Pj4I4|12:02','P9Osfjk4PiY|7:20','P9Osfjk4PiY|12:01','liSWxxXao-I|10:30',
+ 'eDN6z3brnoQ|1:24','eDN6z3brnoQ|2:05','eDN6z3brnoQ|3:36'].forEach(k=>NOPOS_CH.add(k));
+AGENT_VIDS.waylay = [{id:'UxscTDClGB8', t:'A Waylay Guide To ALL Maps', ch:'almond', parts:[]}];
+AGENT_VIDS.hush = [...(AGENT_VIDS.hush||[]), {id:'HMyH_iLsTdc', t:'Hush Tech & Moves on Abyss', ch:'Konuma', parts:[['Défense','0:00','0:44'],['Attaque','0:44','1:30']]}];
+
+/* ---------- v6 (suite) : KAY/O Summit & Haven, Miks Bind, Neon Bind ---------- */
+Object.assign(SRC, {
+  'P3FbvaUcB-A':{map:'Summit',a:'KAY/O',ch:'maxWELL Lineup-Larry',t:'Summit - KAY/O Lineups'},
+  'pJKjcCuR0Ok':{map:'Haven',a:'KAY/O',ch:'nano6',t:'KAYO LINEUPS and SETUPS Guide on ALL MAPS! (UPDATED)'},
+  'br2L71Vbot4':{map:'Bind',a:'Miks',ch:'d_favkes',t:'New agent MIKS all BIND LINEUPS u need to know'},
+  'ILvvsKGShI8':{map:'Haven',a:'Miks',ch:'NocturnOwl_',t:'Miks Haven - Line ups and play Ideas'},
+  'K3SqM15jXjg':{map:'Bind',a:'Neon',ch:'Slick',t:'How To Play NEON On BIND! Stun Lineups, Executes, and Setups!'},
+});
+L.push(
+  // ===== KAY/O · Summit (maxWELL, juillet 2026) =====
+  ['P3FbvaUcB-A','Ability2','recon','atk','A Site','A Lobby',"ZERO/point sur A depuis A Lobby",'0:05','0:31'],
+  ['P3FbvaUcB-A','Ability2','recon','atk','Bottom Mid','Tiles',"ZERO/point sur le bas du mid depuis Tiles",'0:31','0:54'],
+  ['P3FbvaUcB-A','Ability2','recon','atk','B Site','B Lobby',"ZERO/point sur B depuis B Lobby",'0:54','1:19'],
+  ['P3FbvaUcB-A','Ability2','recon','atk','Drop','B Lobby',"ZERO/point sur Drop depuis B Lobby",'1:19','1:41'],
+  ['P3FbvaUcB-A','Ability1','flash','atk','A Site','A Main',"FLASH/drive sur A depuis A Main",'1:41','1:57'],
+  ['P3FbvaUcB-A','Ability1','flash','atk','A Garden','A Main',"FLASH/drive sur A Garden depuis A Main",'1:57','2:17'],
+  ['P3FbvaUcB-A','Ability1','flash','atk','A Site','A Site',"FLASH/drive sur l'arrière de A",'2:17','2:34'],
+  ['P3FbvaUcB-A','Ability1','flash','atk','Bottom Mid','Mid',"FLASH/drive sur le bas du mid",'2:34','2:52'],
+  ['P3FbvaUcB-A','Ability1','flash','atk','B Site','B Main',"FLASH/drive sur B depuis B Main",'2:52','3:10'],
+  ['P3FbvaUcB-A','Ability1','flash','atk','B Site','B Lobby',"FLASH/drive sur B depuis B Lobby",'3:10','3:27'],
+  ['P3FbvaUcB-A','Grenade','molly','atk','A Site','A Main',"FRAG/ment sur A depuis A Main",'3:27','3:38'],
+  ['P3FbvaUcB-A','Grenade','molly','atk','A Garden','A Main',"FRAG/ment sur A Garden depuis A Main",'3:38','3:58'],
+  ['P3FbvaUcB-A','Grenade','molly','atk','A Site','A Lobby',"FRAG/ment sur le plant par défaut de A depuis A Lobby",'3:58','4:20'],
+  ['P3FbvaUcB-A','Grenade','molly','atk','B Site','B Lobby',"FRAG/ment sur l'arrière de B depuis B Lobby",'4:20','4:40'],
+  ['P3FbvaUcB-A','Grenade','molly','atk','B Hut','B Main',"FRAG/ment sur B Hut depuis B Main",'4:40','4:57'],
+  ['P3FbvaUcB-A','Ability2','recon','def','A Main','A Site',"ZERO/point sur A Main depuis A",'4:57','5:13'],
+  ['P3FbvaUcB-A','Ability2','recon','def','A Site','A Link',"ZERO/point sur A depuis A Link",'5:13','5:30'],
+  ['P3FbvaUcB-A','Ability2','recon','def','B Main','A Site',"ZERO/point sur B Main depuis l'arrière de A",'5:30','5:54'],
+  ['P3FbvaUcB-A','Ability2','recon','def','B Main','B Site',"ZERO/point sur B Main depuis B",'5:54','6:09'],
+  ['P3FbvaUcB-A','Ability2','recon','def','A Garden','B Site',"ZERO/point sur A Garden depuis B",'6:09','6:33'],
+  ['P3FbvaUcB-A','Ability1','flash','def','A Main','A Garden',"FLASH/drive sur A Main depuis A Garden",'6:33','6:51'],
+  ['P3FbvaUcB-A','Ability1','flash','def','A Garden','A Link',"FLASH/drive sur A Garden depuis A Link",'6:51','7:08'],
+  ['P3FbvaUcB-A','Ability1','flash','def','A Site','A Cave',"FLASH/drive de retake sur A depuis A Cave",'7:08','7:26'],
+  ['P3FbvaUcB-A','Ability1','flash','def','B Lobby','B Main',"FLASH/drive sur B Lobby depuis B Main",'7:26','7:47'],
+  ['P3FbvaUcB-A','Ability1','flash','def','B Site','B Link',"FLASH/drive de retake sur B depuis B Link",'7:47','8:04'],
+  ['P3FbvaUcB-A','Ability1','flash','def','B Site','B Gym',"FLASH/drive de retake sur B depuis Gym",'8:04','8:23'],
+  ['P3FbvaUcB-A','Grenade','molly','def','A Main','A Art',"FRAG/ment sur A Main depuis Art",'8:23','8:37'],
+  ['P3FbvaUcB-A','Grenade','molly','def','A Main','A Garden',"FRAG/ment sur A Main depuis A Garden",'8:37','8:50'],
+  ['P3FbvaUcB-A','Grenade','molly','def','B Main','B Link',"FRAG/ment sur B Main depuis B Link",'8:50','9:06'],
+  ['P3FbvaUcB-A','Grenade','molly','def','Drop','B Gym',"FRAG/ment sur Drop depuis Gym",'9:06',''],
+
+  // ===== KAY/O · Haven (nano6) =====
+  ['pJKjcCuR0Ok',null,'recon','atk','A Site','',"Lineups et setups pour attaquer A",'24:20','26:47'],
+  ['pJKjcCuR0Ok',null,'recon','def','A Site','',"Lineups et setups pour défendre A",'26:47','27:38'],
+  ['pJKjcCuR0Ok',null,'recon','atk','B Site','',"Lineups et setups sur B",'27:38','28:25'],
+  ['pJKjcCuR0Ok',null,'recon','atk','C Site','',"Lineups et setups pour attaquer C",'28:25','30:28'],
+  ['pJKjcCuR0Ok',null,'recon','def','C Site','',"Lineups et setups pour défendre C",'30:28','31:46'],
+
+  // ===== MIKS · Bind (d_favkes, mars 2026) =====
+  ['br2L71Vbot4','Grenade','flash','def','A Site','',"M-Pulse soin sur l'arrière de A",'0:33','0:54'],
+  ['br2L71Vbot4','Grenade','flash','def','B Site','',"M-Pulse soin sur l'arrière de B",'0:54','1:22'],
+  ['br2L71Vbot4','Grenade','flash','def','A Short','',"M-Pulse sur la caisse de A Short",'1:22','1:45'],
+  ['br2L71Vbot4','Grenade','flash','def','A Showers','',"M-Pulse sur la sortie de Showers",'1:45','2:07'],
+  ['br2L71Vbot4','Grenade','flash','def','A Site','Spawn déf',"M-Pulse sur le banc de A depuis le spawn",'2:07','2:30'],
+  ['br2L71Vbot4','Grenade','flash','def','A Site','Spawn déf',"M-Pulse au milieu de A depuis le spawn",'2:30','2:55'],
+  ['br2L71Vbot4','Grenade','flash','def','B Garden','Spawn déf',"M-Pulse sur la sortie de Garden depuis le spawn",'2:55','3:18'],
+  ['br2L71Vbot4','Grenade','flash','def','B Elbow','Spawn déf',"M-Pulse sur la descente de la fenêtre B depuis le spawn",'3:18','3:41'],
+  ['br2L71Vbot4','Grenade','flash','def','B Site','',"M-Pulse de retake sur l'arrière de B",'3:41','4:10'],
+  ['br2L71Vbot4','Grenade','flash','atk','B Garden','',"M-Pulse pour prendre Garden",'4:10','4:36'],
+  ['br2L71Vbot4','Grenade','flash','atk','B Hookah','',"M-Pulse pour prendre Hookah",'4:36','4:54'],
+  ['br2L71Vbot4','Grenade','flash','atk','B Elbow','',"M-Pulse pour prendre Elbow",'4:54','5:17'],
+  ['br2L71Vbot4','Grenade','flash','atk','B Site','',"Double M-Pulse sur l'arrière de B",'5:17','5:51'],
+  ['br2L71Vbot4','Grenade','flash','atk','B Site','',"M-Pulse sur l'arrière de B",'5:51','6:10'],
+  ['br2L71Vbot4','Grenade','flash','atk','A Lamps','',"M-Pulse sur Lamps",'6:10','6:35'],
+  ['br2L71Vbot4','Grenade','flash','atk','A Site','',"M-Pulse au milieu de A",'6:35','7:01'],
+  ['br2L71Vbot4','Grenade','flash','atk','A Site','',"M-Pulse sur le banc de A",'7:01','7:25'],
+  ['br2L71Vbot4','Grenade','flash','atk','A Site','',"M-Pulse sur les trois caisses de A",'7:25','7:47'],
+  ['br2L71Vbot4','Grenade','molly','atk','B Site','',"Lineup post-plant sur B",'7:47','8:11'],
+  ['br2L71Vbot4','Grenade','molly','atk','A Site','',"Lineup post-plant sur A",'8:11','8:30'],
+  ['ILvvsKGShI8','Grenade','flash','atk','','',"Lineups et idées de jeu avec Miks sur Haven (vidéo complète)",'0:00',''],
+
+  // ===== NEON · Bind (Slick) =====
+  ['K3SqM15jXjg','Ability1','flash','atk','A Short','',"Relay Bolt sur A Short",'0:12','1:20'],
+  ['K3SqM15jXjg','Ability1','flash','atk','A Showers','',"Relay Bolt sur Showers (A Bath)",'1:20','2:13'],
+  ['K3SqM15jXjg','Grenade','smoke','atk','A Short','',"Fast Lane pour prendre A Short",'2:13','2:40'],
+  ['K3SqM15jXjg','Grenade','smoke','atk','A Showers','',"Fast Lane pour prendre Showers",'2:40','3:55'],
+  ['K3SqM15jXjg','Ability1','flash','atk','B Hookah','',"Relay Bolt sur Hookah",'3:55','5:18'],
+  ['K3SqM15jXjg','Ability1','flash','atk','B Long','',"Relay Bolt sur B Long",'5:18','8:07'],
+  ['K3SqM15jXjg','Grenade','smoke','atk','B Hookah','',"Fast Lane pour prendre Hookah",'8:07','9:35'],
+  ['K3SqM15jXjg','Grenade','smoke','atk','B Long','',"Fast Lane pour prendre B Long",'9:35','11:04'],
+  ['K3SqM15jXjg','Ability1','flash','def','A Site','',"Défendre A avec Neon",'11:04','13:35'],
+  ['K3SqM15jXjg','Ability1','flash','def','B Site','',"Défendre B avec Neon",'13:35','17:47'],
+);
+['pJKjcCuR0Ok','ILvvsKGShI8'].forEach(id=>NOPOS.add(id));
+['K3SqM15jXjg|11:04','K3SqM15jXjg|13:35'].forEach(k=>NOPOS_CH.add(k));
+AGENT_VIDS.phoenix = [...(AGENT_VIDS.phoenix||[]), {id:'r4dY4LFFQf8', t:'How to do BROKEN Phoenix Flashes (In-Depth Guide)', ch:'xtr', parts:[['Bien utiliser ses flashs','2:21','4:08'],['Chaque flash expliquée','4:09','11:16'],['Commandes et exécution','11:17','12:55']]}];
+AGENT_VIDS.hush = [...(AGENT_VIDS.hush||[]), {id:'tTg91Kn1R7o', t:'Hush Has INSANE Tech (New Valorant Agent Guide)', ch:'Berate', parts:[]}];
+AGENT_VIDS.harbor = [...(AGENT_VIDS.harbor||[]), {id:'aOF8eRF7YTM', t:'Harbor Guide That Will Change Your Rank (2026)', ch:'pixelManav', parts:[]}];
+
+/* ---------- v6 (suite 2) : one-ways ---------- */
+Object.assign(SRC, {
+  'qH7ZIczFUzo':{map:'Multi',a:'Omen',ch:'maxWELL Lineup-Larry',t:'8 OMEN ONE-WAYS for every map'},
+  '_aiIguo8FmM':{map:'Multi',a:'Cypher',ch:'ItsFlameBTW',t:'Best Cypher One Ways for Every Map (2026)'},
+  '17LgJqpp9sk':{map:'Abyss',a:'Omen',ch:'LotharHS VALORANT Laboratory',t:'Guide for NEW Abyss 11.08 - smokes, plant spots and one-ways (Clove, Omen, Brimstone, Astra)'},
+});
+L.push(
+  ['qH7ZIczFUzo','Ability2','smoke','def','','',"One-ways d'Omen sur Bind",'1:22','2:29','Bind'],
+  ['qH7ZIczFUzo','Ability2','smoke','def','','',"One-ways d'Omen sur Haven",'3:36','4:53','Haven'],
+  ['qH7ZIczFUzo','Ability2','smoke','def','','',"One-ways d'Omen sur Lotus",'4:53','6:15','Lotus'],
+  ['qH7ZIczFUzo','Ability2','smoke','def','','',"One-ways d'Omen sur Sunset",'7:32','','Sunset'],
+  ['_aiIguo8FmM','Ability1','smoke','def','','',"Cages one-way de Cypher sur Haven",'6:39','8:40','Haven'],
+  ['_aiIguo8FmM','Ability1','smoke','def','','',"Cages one-way de Cypher sur Lotus",'8:40','10:34','Lotus'],
+  ['17LgJqpp9sk','Ability2','smoke','atk','','',"Smokes d'attaque sur le nouvel Abyss (Omen, Clove, Brimstone, Astra)",'3:50','8:08'],
+  ['17LgJqpp9sk','Ability2','smoke','def','','',"Smokes de défense et one-ways sur le nouvel Abyss",'8:08','11:06'],
+);
+['qH7ZIczFUzo','_aiIguo8FmM','17LgJqpp9sk'].forEach(id=>NOPOS.add(id));
+// sources récentes (2025-2026) et anciennes (2020-2023) : servent au classement des « essentiels »
+const FRESH_SRC = new Set([...FRESH_LOTUS,'HMyH_iLsTdc','4mu9aASIz2E','PX1kP6giHSs','YjsZlMQDraM','wrMecRo7d-0','_gnoN1ag4Bs','Ag-MFMqm2hM','Er8M0vj0Mh4','GLYuQEYDnS4','zXL7q-cgggQ',
+  'lRKC4U7owlk','G5udnmD_Y4M','1bZaw2Pj4I4','dSuqFdGn1YE','P9Osfjk4PiY','Fe9RVP0DaIg','P3FbvaUcB-A','br2L71Vbot4','ILvvsKGShI8','_aiIguo8FmM','17LgJqpp9sk','oXi8SvpXrSw','2XWLETtVHOk','Nfs7RCp1qgQ','1d0jQUnGqRY','IvmVxV-5nYI']);
+const OLD_SRC = new Set(['eDN6z3brnoQ','RgYwx--epKw','btuhU6tn1Lc','K3SqM15jXjg','pJKjcCuR0Ok','m0WBgtnNALs','qH7ZIczFUzo']);
+
 /* ---------- PLANS DE SMOKES ----------
    Les spots de smoke classiques de chaque site, valables pour tous les contrôleurs qui smokent depuis la carte
    (Brimstone, Omen, Astra, Clove) et pour Harbor. ref = extrait vidéo qui montre ces smokes. */
@@ -2386,6 +2876,11 @@ function calloutLabel(sr, r){
   if(/defender/i.test(sr)) return r==='Spawn' ? 'Spawn DÉF' : r;
   return (sr+' '+r).trim();
 }
+// valorant-api nomme les rôles « Assault / Breaker / Strategist / Sentinel » en interne : on les ramène aux 4 rôles du jeu
+const ROLE_KEYS = {assault:'Duelist', duelist:'Duelist', duelliste:'Duelist', breaker:'Initiator', initiator:'Initiator', initiateur:'Initiator',
+  strategist:'Controller', controller:'Controller', controleur:'Controller', sentinel:'Sentinel', sentinelle:'Sentinel'};
+function roleKey(r){ if(!r) return ''; const k = s => String(s||'').toLowerCase().normalize('NFD').replace(/[\u0300-\u036f]/g,'');
+  return ROLE_KEYS[k(r.developerName)] || ROLE_KEYS[k(r.displayName)] || r.displayName || ''; }
 async function loadAll(){
   const [ag, mp, ti] = await Promise.allSettled([
     getJSON('/agents?isPlayableCharacter=true&language=fr-FR'),
@@ -2394,7 +2889,7 @@ async function loadAll(){
   ]);
   if(ag.status==='fulfilled' && ag.value.length){
     AGENTS = ag.value.map(a=>({
-      name:a.displayName, role:a.role && a.role.developerName || a.role && a.role.displayName,
+      name:a.displayName, role:roleKey(a.role),
       roleFr:a.role && a.role.displayName, roleIcon:a.role && a.role.displayIcon,
       icon:a.displayIcon, portrait:a.fullPortraitV2||a.fullPortrait, bust:a.bustPortrait||a.fullPortrait,
       colors:a.backgroundGradientColors, desc:a.description,
@@ -2447,7 +2942,7 @@ function renderStats(){ $('#statSetups').textContent = N_VIDEO_LINEUPS; $('#stat
 /* ================================================================
    AGENTS
    ================================================================ */
-let roleFilter = 'all';
+let roleFilter = ['all','Duelist','Initiator','Controller','Sentinel'].includes(store.get('cl-role','all')) ? store.get('cl-role','all') : 'all';
 function renderRoleFilters(){
   const roles = [['all','Tous',null]];
   ['Duelist','Initiator','Controller','Sentinel'].forEach(r=>{ const a = AGENTS.find(x=>x.role===r); roles.push([r, ROLE_FR[r], a && a.roleIcon]); });
@@ -2549,7 +3044,7 @@ function renderMap(){
 /* ================================================================
    LINEUPS — vue réutilisable (section Setups + fiche agent)
    ================================================================ */
-const LV = { setups:{map:1, agent:'all', side:'all', kind:'all', active:null}, drawer:{map:0, agent:null, side:'all', kind:'all', active:null} };
+const LV = { setups:{map:1, agent:'all', side:'all', kind:'all', active:null, mode:(store.get('cl-lvmode','best')==='all'?'all':'best')}, drawer:{map:0, agent:null, side:'all', kind:'all', active:null} };
 const ALIAS = {
   bind:{'b hookah':[['B','Window'],['B','Hookah']], 'a showers':[['A','Bath']], 'b fountain':[['B','Fountain'],['*','Fountain']], 'b elbow':[['B','Elbow'],['*','Elbow']], 'a link':[['A','Link'],['*','Link']]},
 };
@@ -2600,13 +3095,59 @@ function descOf(l){
   };
   return T[l.k+' '+l.sd] || '';
 }
+
+/* ---------- « Les essentiels » : les meilleurs lineups de chaque site, choisis automatiquement ---------- */
+function siteOf(l){
+  const w = String(l.w || '').trim();
+  if(l.plan) return /^(A|B|C)$/i.test(w) ? w.toUpperCase() : /mid/i.test(w) ? 'Mid' : null;
+  let m = w.match(/^(A|B|C)\b/i); if(m) return m[1].toUpperCase();
+  if(/\bmid\b|catwalk|tiles|drop/i.test(w)) return 'Mid';
+  if(/hookah|garden|elbow|fountain|window|long/i.test(w) && l.m==='Bind') return 'B';
+  if(/showers|bath|lamps|tower|short/i.test(w) && l.m==='Bind') return 'A';
+  return null;
+}
+function bestScore(l){
+  if(l.plan) return 100;
+  let s = 0; const t = l.t || '';
+  const dur = l.en!=null ? l.en - l.st : null;
+  if(dur!=null && dur <= 90) s += 3; else if(dur!=null && dur <= 240) s += 1; else s -= 3;
+  if(l.w) s += 1; if(l.w && l.from) s += 1;
+  if(/d[ée]faut|default/i.test(t)) s += 2;
+  if(/one.?way/i.test(t)) s += l.k==='smoke' ? 4 : 1;
+  if(/post-plant|anti-plant|retake|setup/i.test(t)) s += 1;
+  if(/rapide|facile|simple|instantan|sûre|parfait|meilleur|complet/i.test(t)) s += 1;
+  if(/difficile|risqu|bonus|variante|\(2021\)|\(2022\)|vidéo de 20(20|21|22)/i.test(t)) s -= 2;
+  if(FRESH_SRC.has(l.v)) s += 2; if(OLD_SRC.has(l.v)) s -= 3;
+  if(l.m==='Lotus' && !FRESH_SRC.has(l.v) && /a link/i.test(t + ' ' + l.w)) s -= 4;
+  return s;
+}
+const BEST_KINDS = { atk:[['smoke','Smokes'],['flash','Flashs'],['recon','Info'],['molly','Post-plant']], def:[['smoke','Smokes'],['trap','Pièges'],['recon','Info'],['molly','Anti-plant']] };
+function bestList(map, S){
+  const sides = S.side==='all' ? ['atk','def'] : [S.side];
+  const pool = LINEUPS.filter(l=>l.m===map && (S.agent==='all' || norm(l.a)===S.agent || (l.plan && S.agent==='all')) && l.k!=='move');
+  const sites = ['A','B','C','Mid'].filter(st=>pool.some(l=>siteOf(l)===st));
+  const out = [], seenPlan = new Set();
+  sides.forEach(sd=>sites.forEach(st=>BEST_KINDS[sd].forEach(([k,lab])=>{
+    let c = pool.filter(l=>l.sd===sd && l.k===k && siteOf(l)===st);
+    c = c.filter(l=>{ if(!l.plan) return true; if(S.agent!=='all' && norm(l.a)!==S.agent) return false; const key = l.pid; if(seenPlan.has(key)) return false; return true; });
+    c.sort((a,b)=>bestScore(b)-bestScore(a) || (a.en!=null?a.en-a.st:999)-(b.en!=null?b.en-b.st:999));
+    const pick = [], ags = new Set();
+    for(const l of c){ if(pick.length >= (k==='smoke' ? 3 : 2)) break; if(l.plan){ if(pick.some(x=>x.plan)) continue; seenPlan.add(l.pid); pick.push(l); continue; }
+      if(S.agent==='all' && ags.has(l.a)) continue; if(bestScore(l) < 0) continue; ags.add(l.a); pick.push(l); }
+    pick.forEach((l,ix)=>out.push(Object.assign(Object.create(l), {grp: ix===0 ? {sd, st, lab} : null})));
+  })));
+  return out;
+}
 function lvList(id){
   const S = LV[id]; const m = MAPS[S.map].name;
+  if(id==='setups' && S.mode==='best') return bestList(m, S);
   const seen = new Set();
-  const list = LINEUPS.filter(l=>l.m===m && (id==='drawer' ? norm(l.a)===S.agent : (S.agent==='all'||norm(l.a)===S.agent)) && (S.side==='all'||l.sd===S.side) && (S.kind==='all'||l.k===S.kind))
+  const list = LINEUPS.filter(l=>l.m===m && (id==='drawer' ? norm(l.a)===S.agent : (S.agent==='all'||norm(l.a)===S.agent)) && (S.side==='all'||l.sd===S.side) && (S.kind==='all'||l.k===S.kind||(S.kind==='oneway'&&/one.?way/i.test(l.t||''))))
     .filter(l=>{ if(!l.plan || !(id==='setups' && S.agent==='all')) return true; if(seen.has(l.pid)) return false; seen.add(l.pid); return true; });
   // plans de smokes en premier, puis lineups vidéo
-  return [...list.filter(l=>l.plan), ...list.filter(l=>!l.plan)];
+  const vids = list.filter(l=>!l.plan);
+  if(m==='Lotus') vids.sort((x,y)=>(FRESH_LOTUS.has(y.v)?1:0)-(FRESH_LOTUS.has(x.v)?1:0));
+  return [...list.filter(l=>l.plan), ...vids];
 }
 const clipIds = id => lvList(id).filter(l=>l.v).map(l=>l.i);
 const isPhone = () => !!(window.matchMedia && matchMedia('(max-width:760px)').matches);
@@ -2643,9 +3184,15 @@ function renderLV(id){
     </div>`;
   }
 
-  const kinds = [['all','Tout',null],...Object.entries(KINDS).map(([k,v])=>[k,v.l,k])].map(([k,l,kk])=>{
+  const best = id==='setups' && S.mode==='best';
+  const nOw = pool.filter(x=>x.m===m.name && /one.?way/i.test(x.t||'') && (id==='drawer'||S.agent==='all'||norm(x.a)===S.agent)).length;
+  const kinds = best ? '' : [['all','Tout',null],...Object.entries(KINDS).map(([k,v])=>[k,v.l,k])].map(([k,l,kk])=>{
     const n = (kk? pool.filter(x=>x.m===m.name && x.k===kk && (id==='drawer'||S.agent==='all'||norm(x.a)===S.agent)).length : 1);
-    return `<button class="chip" data-lv="${id}" data-lvkind="${k}" aria-pressed="${S.kind===k}" ${kk?`style="${kindVar(kk)}"`:''} ${!n?'disabled':''}>${kk?'<i></i>':''}${l}</button>`; }).join('');
+    return `<button class="chip" data-lv="${id}" data-lvkind="${k}" aria-pressed="${S.kind===k}" ${kk?`style="${kindVar(kk)}"`:''} ${!n?'disabled':''}>${kk?'<i></i>':''}${l}</button>`; }).join('')
+    + (nOw ? `<button class="chip ow" data-lv="${id}" data-lvkind="oneway" aria-pressed="${S.kind==='oneway'}" style="${kindVar('smoke')}"><i></i>One-ways <small>${nOw}</small></button>` : '');
+  const modeRow = id==='setups' ? `<div class="lvmode" role="group" aria-label="Affichage">
+      <button data-lvmode="best" aria-pressed="${best}"><b>★ Les essentiels</b><small>les meilleurs lineups de chaque site</small></button>
+      <button data-lvmode="all" aria-pressed="${!best}"><b>Tous les lineups</b><small>tout, avec les filtres</small></button></div>` : '';
 
   // positions + écartement
   const pos = list.map(l=>l.plan ? null : locate(md, cands(m.name, l.w)));
@@ -2669,11 +3216,12 @@ function renderLV(id){
   const showCo = id==='setups' ? showCallouts : false;
 
   root.innerHTML = `
+    ${modeRow}
     <div class="maptabs" role="tablist" aria-label="Map">${tabs}</div>
     ${agentsRow}
     <div class="stools">
       <div class="seg" role="group" aria-label="Côté">${[['all','Tout'],['atk','Attaque'],['def','Défense']].map(([k,l])=>`<button data-lv="${id}" data-lvside="${k}" data-side="${k}" aria-pressed="${S.side===k}">${l}</button>`).join('')}</div>
-      <div class="filters">${kinds}</div>
+      <div class="filters">${best ? `<p class="bestnote">Les 2 ou 3 meilleurs lineups de chaque site et de chaque type : extraits courts, vidéos récentes, plants par défaut et one-ways d'abord.${S.agent!=='all'?'':' Choisis ton agent au-dessus pour avoir les siens.'}</p>` : kinds}</div>
     </div>
     <div class="setview${id==='drawer'?' one':''}">
       <div class="board${showCo?'':' nocall'}">
@@ -2684,7 +3232,7 @@ function renderLV(id){
         :`<div class="board-off"><div><b>${m.name}</b><p>La minimap officielle et les callouts s'affichent ici dès que valorant-api.com répond.</p></div></div>`}
         <div class="legend">${Object.entries(KINDS).map(([k,v])=>`<span style="${kindVar(k)}"><i></i>${v.one}</span>`).join('')}</div>
       </div>
-      <div class="slist">${list.length ? list.slice(0, lim).map((l,j)=>lineupCard(l,j,id)).join('') + (list.length>lim ? `<button class="sbtn more" data-lvmore="${id}">Voir ${Math.min(PAGE_LU, list.length-lim)} de plus <small>${list.length-lim} restant${list.length-lim>1?'s':''}</small></button>` : '') : `<div class="empty">Aucun lineup pour ce filtre sur ${m.name}. Change de côté ou de type d'utilitaire.</div>`}</div>
+      <div class="slist">${list.length ? list.slice(0, best ? list.length : lim).map((l,j)=>(l.grp?`<div class="bgh ${l.grp.sd}"><b>${l.grp.st==='Mid'?'Mid':'Site '+l.grp.st}</b><span>${l.grp.lab}</span><em>${l.grp.sd==='atk'?'Attaque':'Défense'}</em></div>`:'')+lineupCard(l,j,id)).join('') + (list.length>lim ? `<button class="sbtn more" data-lvmore="${id}">Voir ${Math.min(PAGE_LU, list.length-lim)} de plus <small>${list.length-lim} restant${list.length-lim>1?'s':''}</small></button>` : '') : `<div class="empty">Aucun lineup pour ce filtre sur ${m.name}. Change de côté ou de type d'utilitaire.</div>`}</div>
     </div>`;
 }
 function planCard(l, j, id){
@@ -2710,7 +3258,7 @@ function lineupCard(l, j, id){
   return `<article class="sc ${l.i===LV[id].active?'on':''}" data-lv="${id}" data-lu="${l.i}" id="lu-${id}-${l.i}" style="${kindVar(l.k)}">
     <div class="ic"><span class="num">${String(j+1).padStart(2,'0')}</span>${lineupIcon(l)}${ab&&a&&a.icon?`<img class="ag2" src="${a.icon}" alt="">`:''}</div>
     <div style="min-width:0">
-      <div class="tp"><span class="kd">${KINDS[l.k].one}</span><span class="sd ${l.sd}">${l.sd==='atk'?'Attaque':'Défense'}</span><span class="wh">${l.w?'→ '+esc(l.w):'Toute la map'}</span>${l.from?`<span class="wh">depuis ${esc(l.from)}</span>`:''}</div>
+      <div class="tp"><span class="kd">${KINDS[l.k].one}</span><span class="sd ${l.sd}">${l.sd==='atk'?'Attaque':'Défense'}</span><span class="wh">${l.w?'→ '+esc(l.w):'Toute la map'}</span>${FRESH_LOTUS.has(l.v)&&l.m==='Lotus'?'<span class="wh fresh">Nouveau Lotus</span>':''}${l.from?`<span class="wh">depuis ${esc(l.from)}</span>`:''}</div>
       <h4>${esc(l.a)} · ${esc(l.t)}${ab?`<small>${esc(ab.displayName)} (${SLOT_KEY[ab.slot]||''})</small>`:''}</h4>
       <p>${esc(descOf(l))}</p>
       <div class="act">
@@ -3023,9 +3571,10 @@ document.addEventListener('click', e=>{
     if(lvb.dataset.lu!==undefined && !t.closest('a')){ activateLineup(id, +lvb.dataset.lu, lvb.classList.contains('mk')); return; }
   }
   if(t.closest('[data-tgcall]')){ showCallouts=!showCallouts; renderLV('setups'); return; }
-  const ch = t.closest('[data-role]'); if(ch){ roleFilter = ch.dataset.role; renderRoleFilters(); renderAgents(); return; }
+  const ch = t.closest('[data-role]'); if(ch){ roleFilter = ch.dataset.role; store.set('cl-role', roleFilter); renderRoleFilters(); renderAgents(); return; }
   const ag = t.closest('[data-agent]'); if(ag){ openAgent(ag.dataset.agent); return; }
   const mt = t.closest('[data-map]'); if(mt){ mapIdx = +mt.dataset.map; renderMapTabs(); renderMap(); if(xBg==='map'){ renderCrosshairs(); renderBuilder(); } return; }
+  const md0 = t.closest('[data-lvmode]'); if(md0){ LV.setups.mode = md0.dataset.lvmode; store.set('cl-lvmode', LV.setups.mode); LV.setups.active = null; renderLV('setups'); return; }
   const lm = t.closest('[data-lvmore]'); if(lm){ const S = LV[lm.dataset.lvmore]; S.show = (lm.parentElement.querySelectorAll('[data-lu]').length) + PAGE_LU; renderLV(lm.dataset.lvmore); return; }
   if(t.closest('[data-vmore]')){ VSHOW.n = $('#vGrid').querySelectorAll('[data-play]').length + PAGE_VID*2; renderVideos(); return; }
   const vm = t.closest('[data-vmap]'); if(vm){ vMap = vm.dataset.vmap; renderVideos(); return; }

@@ -243,6 +243,14 @@ const API = { '/api/tracker': [tracker, 8], '/api/leaderboard': [leaderboard, 10
 const server = http.createServer(async (req, res) => {
   try {
     const url = new URL(req.url, 'http://localhost');
+    if (url.pathname === '/api/status') {                       // diagnostic : ouvre lvtm.lol/api/status dans ton navigateur
+      const st = { serveur: 'Clutch Lab OK (node server.js)', tracker_cle_presente: !!KEY, connexion_riot_active: rsoOn() };
+      if (KEY) { const t = await henrik('/valorant/v1/version/eu');
+        st.tracker_cle_valide = (t.status === 200 || t.status === 404) ? 'oui' : (t.status === 401 || t.status === 403) ? 'non : clé refusée par HenrikDev, vérifie-la' : t.status === 429 ? 'limite atteinte, réessaie dans une minute' : 'HenrikDev ne répond pas (' + t.status + ')';
+        if (budget.remaining != null) st.requetes_restantes_cette_minute = budget.remaining; }
+      else st.aide = "Ajoute la variable HENRIK_API_KEY dans Railway (onglet Variables) puis redéploie.";
+      return send(req, res, 200, JSON.stringify(st, null, 2), 'application/json; charset=utf-8');
+    }
     if (url.pathname.startsWith('/auth/') || url.pathname === '/api/me') { const r = await auth(req, res, url); if (r !== false) return; return send(req, res, 404, {error:'NOT_FOUND'}); }
     const api = API[url.pathname];
     if (api) {
