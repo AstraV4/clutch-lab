@@ -2,9 +2,9 @@
   "name": "clutch-lab",
   "version": "1.0.0",
   "private": true,
-  "description": "Clutch Lab - guide Valorant",
+  "description": "Clutch Lab - guide Valorant (lineups, économie, tracker)",
   "scripts": {
-    "start": "serve . -l tcp://0.0.0.0:${PORT:-3000}"
+    "start": "node server.js"
   },
   "dependencies": {
     "serve": "14.2.4"

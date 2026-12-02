@@ -1,0 +1,22 @@
+{
+  "name": "Clutch Lab — guide Valorant",
+  "short_name": "Clutch Lab",
+  "description": "Lineups, smokes et setups par agent et par map, calculateur d'économie et tracker de stats. PC et console.",
+  "lang": "fr",
+  "start_url": "/?source=appli",
+  "scope": "/",
+  "display": "standalone",
+  "orientation": "portrait",
+  "background_color": "#0d1319",
+  "theme_color": "#0d1319",
+  "icons": [
+    {"src": "/icon-192.png", "sizes": "192x192", "type": "image/png", "purpose": "any"},
+    {"src": "/icon-512.png", "sizes": "512x512", "type": "image/png", "purpose": "any"},
+    {"src": "/icon-maskable-512.png", "sizes": "512x512", "type": "image/png", "purpose": "maskable"}
+  ],
+  "shortcuts": [
+    {"name": "Setups", "url": "/#setups"},
+    {"name": "Tracker", "url": "/#tracker"},
+    {"name": "Économie", "url": "/#economie"}
+  ]
+}
